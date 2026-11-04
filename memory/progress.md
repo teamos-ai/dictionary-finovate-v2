@@ -1,5 +1,11 @@
 # Progress
 
+## 2026-11-05 (later) — Polish batch v2 pushed + deployed
+- 7-item batch (Pipelines rename · Current/Proposed switcher · dynamic headers · wider viewport · full-width Pipelines ·
+  full-screen InfinityBoard + stacked dict · white/blue proposed theme incl. hero) committed **31bb855** + pushed to `main`.
+- Vercel auto-deployed: prod deployment `dpl_vZsyFb4rtKstKy8UaL4FyKJh7Kb6` = SHA 31bb855, state READY. Production alias
+  https://dictionary-finovate-v2.vercel.app returns 200 + serves the new bundle. `tsc` clean, console clean, both planes verified.
+
 ## 2026-11-05 — Shipped to GitHub + Vercel
 - Created private repo **teamos-ai/dictionary-finovate-v2** (git init; fixed `.gitignore` so node_modules/dist/.tmp/.env/.vercel
   stay out — verified 66 files, ~3MB, no secrets; build green) and pushed `main`.

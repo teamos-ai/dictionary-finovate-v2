@@ -100,7 +100,7 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   (client's gen-* + scrape imagery, framed). **All 7 redesign points now addressed.** See `memory/next-actions.md`.
 - **SHIPPED (2026-11-05):** GitHub (private) **teamos-ai/dictionary-finovate-v2** + Vercel (Team OS, git-connected) live at
   **https://dictionary-finovate-v2.vercel.app** — push to `main` auto-deploys. (Vercel ops via the CLI, not the MCP — it 403s.)
-- **Polish batch v2 DONE (2026-11-05, NOT yet pushed):** (1) all "Lines"→"Pipelines" copy; (2) switcher "Current State"/
+- **Polish batch v2 DONE + PUSHED + DEPLOYED (2026-11-05, commit `31bb855`):** (1) all "Lines"→"Pipelines" copy; (2) switcher "Current State"/
   "Proposed State"; (3) dynamic header — hero `Your Current Ecosystem`/`The Proposed Ecosystem`, overview `Your CRM, as it
   runs today.`/`…rebuilt in five layers.`; (4) `--maxw` 1240→1560, nav logo 38px ≈ switcher 39px, split widened; (5) Pipelines
   = full-width preview, NO dictionary (`.solo` branch in AreaPage); (6) Workflows = full-width preview + "Full screen" launcher
@@ -112,4 +112,4 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   "exactly like the example" identity — a grey card-index on a blueprint desk); say if you want a white/blue drawer variant on
   `after`. Item-6 InfinityBoard is STRUCTURE-first: Broker Onboarding flow is real (WF-01→07), Asset Finance is an empty "soon"
   lane to be mapped later. Minor: a few folder names in ContactsPreview's folder rail still ellipsis-truncate.
-- **Last updated:** 2026-11-05 by Claude — polish batch v2 (7 items) built + verified, awaiting push
+- **Last updated:** 2026-11-05 by Claude — polish batch v2 (7 items) built, verified, pushed (`31bb855`) + auto-deployed to Vercel

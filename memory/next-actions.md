@@ -1,7 +1,8 @@
 # Next Actions (read first to resume)
 
-**State:** Polish batch **v2** (7 items) is BUILT + VERIFIED, **not yet pushed**. Single-page audit site, `npm run dev` → :5297.
-`tsc` clean, console clean, both planes verified in a fresh tab. The repo + Vercel are live (git-connected → a push auto-deploys).
+**State:** Polish batch **v2** (7 items) is BUILT, VERIFIED, **PUSHED (`31bb855`) + DEPLOYED**. Single-page audit site,
+`npm run dev` → :5297. `tsc` clean, console clean, both planes verified in a fresh tab. Live at
+**https://dictionary-finovate-v2.vercel.app** (prod deploy `dpl_vZsy…` READY). Git-connected → a push auto-deploys.
 
 **Polish batch v2 (2026-11-05) — all done:**
 1. ✅ "Lines" → "Pipelines" everywhere (nav label, copy, previews). Nav/anchor KEY stays `lines`.
