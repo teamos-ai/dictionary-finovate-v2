@@ -164,13 +164,11 @@
 .vpv-note--warn {
   background: var(--amber-soft);
   color: var(--amber-text);
-  box-shadow: inset 2px 0 0 var(--amber);
 }
 .vpv-note--warn .vpv-note-ic { color: var(--amber-text); }
 .vpv-note--good {
   background: var(--success-soft);
   color: var(--success);
-  box-shadow: inset 2px 0 0 var(--success);
 }
 .vpv-note--good .vpv-note-ic { color: var(--success); }
 
@@ -282,7 +280,6 @@
 /* proposed (after only) — glowing new links */
 .vpv-row.is-new {
   background: var(--accent-ghost);
-  box-shadow: inset 3px 0 0 var(--accent);
 }
 .vpv-row.is-new:hover { background: var(--accent-soft); }
 .vpv-row.is-new .vpv-name { color: var(--ink); font-weight: 600; }

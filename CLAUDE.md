@@ -112,4 +112,20 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   "exactly like the example" identity — a grey card-index on a blueprint desk); say if you want a white/blue drawer variant on
   `after`. Item-6 InfinityBoard is STRUCTURE-first: Broker Onboarding flow is real (WF-01→07), Asset Finance is an empty "soon"
   lane to be mapped later. Minor: a few folder names in ContactsPreview's folder rail still ellipsis-truncate.
-- **Last updated:** 2026-11-05 by Claude — polish batch v2 (7 items) built, verified, pushed (`31bb855`) + auto-deployed to Vercel
+- **Design round 3 DONE in code (2026-11-05, NOT yet pushed; final VISUAL pass pending):** (1) removed EVERY coloured
+  left-accent banner — the `inset 2–3px 0 0 <accent>` bars in preview-contacts/values + the `border-left` accents in
+  preview-tags; state now shown by tinted bg / full border / shadow. **Design rule: never use a left-accent bar again**
+  (see global memory `no-left-accent-banner`). (2) Dictionary category tabs = a **full colour system** — `hueFor()` in
+  DictionaryDrawer gives each category its own hue; drawer.css `.fq-tab` is a coloured chip with the FULL name (no more
+  180px ellipsis cut-off; stations now 0.03/0.24/0.46). (3) Previews much bigger — `--panel-h` → `clamp(560px,80vh,900px)`,
+  solo/stack previews `clamp(620px,86vh,1040px)` with `flex:none` (fills most of a 16:10); the **Workflows area is plain
+  white, no grid** (BG_MAP `#workflows`→`"plain"`; rhythm.css `data-bg="plain"` + after-plane override) so the full-screen
+  board's grid reads as "stepping into" a drafting surface. (4) Overview rebuilt as **5 on-brand GLASS FOLDERS**
+  (`GlassFolder.tsx` — the component Tumai supplied, art engine intact; Atlas-Blue `BRAND_AFTER` recipes + a tired `GREY`
+  for before; files = real section items; width measured to 5-across; `key={a.key+plane}` so they re-assemble + recolour on
+  switch). tsc clean; structural checks pass (5 folders render art-ready, tags coloured + full, previews 812px, banners gone).
+- **VISUAL verify still owed:** the Browser pane was hidden (background page → IntersectionObserver + CSS transitions
+  throttled), so the white/blue + plain-white-workflow backgrounds and the folder/tag aesthetics weren't screenshot-checked.
+  Do a visible-pane pass (both planes) before trusting the look. Folder VARIATIONS: Tumai asked to "run it past me" + is
+  sending brand images/gradients to drop into the folders (swap into `image=` / the recipes when they arrive).
+- **Last updated:** 2026-11-05 by Claude — design round 3 (4 items) built + tsc/structural-verified, awaiting visual pass + push

@@ -22,7 +22,7 @@ const BG_MAP: [string, string][] = [
   ["#values", "grid"],
   ["#tags", "warm"],
   ["#lines", "grid"],
-  ["#workflows", "paper"],
+  ["#workflows", "plain"],
   [".cta", "warm"],
 ];
 

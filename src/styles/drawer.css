@@ -192,20 +192,22 @@
 .fq-tab {
   position: absolute;
   bottom: 100%;
-  left: clamp(6px, calc(var(--tab-at, 0) * 100%), calc(100% - 128px));
-  max-width: 180px;
+  left: clamp(6px, calc(var(--tab-at, 0) * 100%), calc(100% - 230px));
+  max-width: calc(100% - 20px);
   height: 18px;
-  padding: 2px 10px 0;
+  padding: 2px 11px 0;
   border-radius: 5px 5px 0 0;
-  background: var(--fq-fibre), var(--fq-paper);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 -4px 7px -4px var(--fq-drop);
-  font: 400 9.5px/15px var(--fq-type-face);
-  letter-spacing: 0.07em;
+  /* a coloured index tab — one readable hue per category (hueFor in DictionaryDrawer) */
+  background: hsl(var(--tab-h, 214) 46% 93%);
+  box-shadow:
+    inset 0 1px 0 hsl(var(--tab-h, 214) 44% 97%),
+    inset 0 0 0 1px hsl(var(--tab-h, 214) 42% 80%),
+    0 -4px 7px -4px var(--fq-drop);
+  font: 600 9.5px/15px var(--fq-type-face);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--fq-type-2);
+  color: hsl(var(--tab-h, 214) 56% 30%);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   pointer-events: none;
 }
 

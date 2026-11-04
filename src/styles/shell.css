@@ -108,6 +108,8 @@
 .overview-title { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
 .overview-sub { color: var(--muted); font-size: 15px; }
 .overview-sub b.accent { font-weight: 700; }
+/* the five section folders, sitting horizontally; wrap on narrow screens */
+.overview-folders { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 18px; margin-top: 10px; }
 .overview-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .ov-card {
   display: flex; flex-direction: column; align-items: flex-start; gap: 11px; padding: 18px 18px 16px; text-align: left;
@@ -153,9 +155,9 @@
 
 /* full-width layouts: solo (pipelines, no dictionary) + stacked (workflows) */
 .solo { padding-bottom: 76px; }
-.solo .preview { height: var(--panel-h); }
+.solo .preview { height: clamp(620px, 86vh, 1040px); flex: none; }
 .stack { display: flex; flex-direction: column; gap: 20px; padding-bottom: 76px; }
-.stack .preview { height: var(--panel-h); }
+.stack .preview { height: clamp(620px, 86vh, 1040px); flex: none; }
 .stack-dict {
   display: flex; flex-direction: column; height: var(--panel-h); min-height: 0;
   border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-sm);

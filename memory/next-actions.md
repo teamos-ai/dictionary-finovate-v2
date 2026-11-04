@@ -1,8 +1,25 @@
 # Next Actions (read first to resume)
 
-**State:** Polish batch **v2** (7 items) is BUILT, VERIFIED, **PUSHED (`31bb855`) + DEPLOYED**. Single-page audit site,
-`npm run dev` → :5297. `tsc` clean, console clean, both planes verified in a fresh tab. Live at
-**https://dictionary-finovate-v2.vercel.app** (prod deploy `dpl_vZsy…` READY). Git-connected → a push auto-deploys.
+**State:** Design round **3** (4 items) is BUILT in code + tsc/structural-verified, **NOT yet pushed** — a final VISUAL
+pass is owed (the Browser pane was hidden → background page throttles the IntersectionObserver + CSS transitions, so the
+theme backgrounds + folder/tag aesthetics weren't screenshot-checked). Prior **v2** (7 items) is live at
+**https://dictionary-finovate-v2.vercel.app** (git-connected → a push auto-deploys). `npm run dev` → :5297.
+
+**Round 3 (2026-11-05) — all 4 done in code:**
+1. ✅ Removed EVERY coloured LEFT-ACCENT banner (preview-contacts/values `inset 2–3px 0 0` bars + preview-tags `border-left`).
+   **Rule: never use a left-accent bar again** — global memory `no-left-accent-banner`. State now = tinted bg / full border / shadow.
+2. ✅ Dictionary category tabs = full COLOUR system (`hueFor()` in `DictionaryDrawer.tsx`, `.fq-tab` coloured chip in
+   `drawer.css`) showing the FULL category name — dropped the 180px + ellipsis cut-off; stations now 0.03/0.24/0.46.
+3. ✅ Previews bigger (`--panel-h` → `clamp(560px,80vh,900px)`; solo/stack previews `clamp(620px,86vh,1040px)` + `flex:none`);
+   Workflows area PLAIN WHITE, no grid (BG_MAP `#workflows`→`"plain"`; rhythm.css plain + after-plane rules reordered so the
+   proposed-plane white wins the specificity tie, workflow grid stays off via the 0,4,0 rule).
+4. ✅ Overview = 5 on-brand GLASS FOLDERS (`GlassFolder.tsx` — Tumai's component, art engine intact; `BRAND_AFTER` Atlas-Blue
+   recipes + tired `GREY` for before; files = real section items; width measured 5-across; `key={a.key+plane}` → recolour +
+   re-assemble on plane switch). `.overview-folders` flex row in shell.css.
+
+**OWED:** a visible-pane visual pass on BOTH planes (white/blue + plain-white-workflow backgrounds, folder + tag look);
+folder VARIATIONS to run past Tumai; he's sending brand images/gradients to drop into the folders (swap into GlassFolder
+`image=` or the recipes when they arrive).
 
 **Polish batch v2 (2026-11-05) — all done:**
 1. ✅ "Lines" → "Pipelines" everywhere (nav label, copy, previews). Nav/anchor KEY stays `lines`.

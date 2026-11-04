@@ -13,8 +13,20 @@ import { Icon } from "./Icon";
  */
 
 /** Subject tabs sit at three stations along the top edge, like a filing clerk staggers them. */
-const STATIONS = [0.04, 0.37, 0.7];
+const STATIONS = [0.03, 0.24, 0.46];
 const cardNo = (i: number) => `F.${String(i + 1).padStart(2, "0")}`;
+
+/* A full colour system for the subject tabs: each category keeps its own hue, so
+ * the tags read like real coloured index tabs (no more brown-on-brown that can't
+ * be told apart). A curated, evenly-spaced hue set, picked deterministically from
+ * the category name so the same category is always the same colour. */
+const TAB_HUES = [214, 158, 32, 268, 338, 190, 46, 128, 288, 8, 236, 96];
+function hueFor(cat?: string): number {
+  if (!cat) return 214;
+  let h = 0;
+  for (let i = 0; i < cat.length; i++) h = (Math.imul(h, 31) + cat.charCodeAt(i)) >>> 0;
+  return TAB_HUES[h % TAB_HUES.length];
+}
 
 function Card({ it, i, name }: { it: Item; i: number; name: string }) {
   const [copied, setCopied] = useState(false);
@@ -22,7 +34,11 @@ function Card({ it, i, name }: { it: Item; i: number; name: string }) {
   const New = isProposed(it);
   const copyable = copyableOf(it);
   return (
-    <details className="fq-card" name={name} style={{ "--tab-at": STATIONS[i % 3] } as CSSProperties}>
+    <details
+      className="fq-card"
+      name={name}
+      style={{ "--tab-at": STATIONS[i % 3], "--tab-h": hueFor(it.category) } as CSSProperties}
+    >
       <summary className="fq-edge">
         {it.category ? <span className="fq-tab">{it.category}</span> : null}
         <span className="fq-no">{cardNo(i)}</span>

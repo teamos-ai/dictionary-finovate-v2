@@ -143,16 +143,16 @@
   color: var(--ink-2);
 }
 .cpv-rail-item.is-active {
-  background: var(--paper-2);
-  border-color: var(--rule-strong);
+  background: var(--accent-ghost);
+  border-color: var(--accent-200);
   color: var(--ink);
-  box-shadow: inset 2px 0 0 var(--accent), var(--shadow-sm);
+  box-shadow: var(--shadow-sm);
 }
 .cpv-rail-item.is-new {
   color: var(--accent-text);
 }
 .cpv-rail-item.is-new.is-active {
-  box-shadow: inset 2px 0 0 var(--accent), var(--shadow-sm);
+  box-shadow: var(--shadow-sm);
 }
 .cpv-rail-top {
   display: flex;
@@ -285,7 +285,6 @@
 .cpv-row--spine {
   background: var(--accent-ghost);
   border-radius: var(--r-md);
-  box-shadow: inset 2px 0 0 var(--accent);
 }
 .cpv-row-label {
   flex: 1 1 46%;

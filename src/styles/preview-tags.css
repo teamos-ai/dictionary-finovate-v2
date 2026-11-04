@@ -167,13 +167,11 @@
   background-color: var(--paper-2);
   background-image: var(--notebook);
   border: 1px solid var(--rule-strong);
-  border-left: 3px solid var(--rule-strong);
   border-radius: var(--r-md);
   transition: border-color var(--dur-base) var(--ease-out);
 }
 .tpv-inspect.is-new {
   border-color: var(--accent);
-  border-left-color: var(--accent);
 }
 .tpv-inspect.is-empty {
   flex-direction: row;
@@ -393,7 +391,7 @@ button.tpv-chip:focus-visible {
   animation: tpv-rise var(--dur-base) var(--ease-out) both;
 }
 .tpv-cluster.is-proposed {
-  border-left: 3px solid var(--accent);
+  border-color: var(--accent-200);
 }
 .tpv-cluster:nth-child(2) {
   animation-delay: 40ms;
