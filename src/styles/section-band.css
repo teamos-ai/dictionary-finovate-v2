@@ -1,0 +1,56 @@
+/* ============================================================================
+ * section-band.css — the transition band BETWEEN data sections: a ruled eyebrow
+ * naming what's next + a row of the client's own imagery as an expanding gallery
+ * (hover → the card grows, the others yield). The images carry Finovate's brand
+ * colour, so they're framed as neat exhibits and slightly muted at rest to sit
+ * with our Atlas-Blue theme, resolving to full colour on hover.
+ * ========================================================================== */
+.band {
+  padding: 26px 0 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.band-rule { display: flex; align-items: center; gap: 16px; }
+.band-rule::before,
+.band-rule::after { content: ""; height: 1px; flex: 1; background: var(--rule); }
+.band-eyebrow {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: var(--subtle);
+}
+
+.band-gallery { display: flex; gap: 10px; height: 170px; }
+.band-card {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 46px;
+  margin: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(20, 22, 27, 0.1), var(--shadow-sm);
+  transition: flex-grow 500ms var(--ease-out);
+  cursor: pointer;
+}
+.band-card:hover { flex-grow: 5; }
+.band-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: saturate(0.82) contrast(1.02);
+  transition: filter 500ms var(--ease-out), transform 2400ms var(--ease-out);
+}
+.band-card:hover img { filter: none; transform: scale(1.04); }
+
+@media (max-width: 760px) {
+  .band-gallery { height: 126px; }
+  .band-card:nth-child(n + 4) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .band-card, .band-card img { transition: none; }
+  .band-card:hover img { transform: none; }
+}

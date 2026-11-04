@@ -1,0 +1,21 @@
+import React from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import "./styles/tokens.css";
+import "./styles/shell.css";
+import "./styles/variations.css";
+import "./styles/preview-contacts.css";
+import "./styles/preview-values.css";
+import "./styles/preview-tags.css";
+import "./styles/preview-lines.css";
+import "./styles/preview-workflows.css";
+import "./styles/container.css";
+import "./styles/drawer.css";
+import "./styles/rhythm.css";
+import "./styles/section-band.css";
+
+createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);

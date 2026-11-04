@@ -1,0 +1,101 @@
+# finovate-dictionary-ecosystem
+
+<!-- Project Constitution. One per folder. Read before touching code.
+     Keep under ~200 lines. Voice/tone is NOT here — that lives in ~/.claude/CLAUDE.md. -->
+
+## How to drive this project (commands)
+
+- `/brainstorm` — read `memory/`, catch up, then think it through (one question at a time).
+- `/save` — checkpoint: update progress, decisions, next-actions + the Current State block below.
+- `/handoff` — write a portable brief to paste into ChatGPT or another agent.
+
+## 1. What this folder is
+
+A **presentation layer** for the Finovate GoHighLevel audit. It takes the real 723-entry
+dictionary (every custom field, object, value, tag, pipeline, workflow in their CRM) and turns
+it into a **before → after ecosystem experience** a client watches during the audit. It is a
+re-think of the older `audit-finovate/dictionary` (repo `teamos-ai/dictionary-finovate`), whose
+search-first layout couldn't show a buyer the *shape* of their current system vs the proposed one.
+
+This repo holds **three layout variations** of that experience. Tumai picks one; then we build
+the real data depth into the winner and retire the other two.
+
+## 2. The Goal (North Star)
+
+**Finovate sees the gap and says yes to the Finance OS build — during the audit.**
+This is a **decision artefact**, not a reference tool. The before/after transform does the
+selling; the 723-entry catalogue is the *proof behind* it (depth on a click), not the opener.
+"Done" for THIS phase = three distinct, verified layouts running locally for Tumai to choose from.
+
+## 3. Stack
+
+Vite 5 · React 18 · TypeScript · framer-motion 11 · **plain CSS** (no Tailwind) · no backend.
+Data is a static `public/library.json` fetched at runtime. Deploys to Vercel (after sign-off).
+
+- Install: `npm install`
+- Run: `npm run dev` → http://localhost:5297  (launch config: `finovate-ecosystem`)
+- Build: `npm run build`   ·   Preview: `npm run preview`
+
+One app, three variations, switched by a segmented control + hash route (`#/split`, `#/map`,
+`#/scorecard`). All three share one data model, one token system, one before/after engine.
+
+## 4. Data Schema  (define before coding)
+
+- **Input:** `public/library.json` — the `Library` shape ported verbatim from the old dictionary
+  (`meta{counts,pipelines,palette}`, `objectLabels`, `categories`, `items: Item[]`). Each `Item`
+  has `object`, `name`, `fieldKey`, `mergeTag`, `category`, `status`, `note`, relational refs.
+- **Before/after axis:** `status` — `built`/`live` = exists in their CRM *today*; `recommended`/`gap`
+  = the proposed Finance OS layer (shown only on the AFTER plane, glowing as "new").
+- **Derived model:** `src/ecosystem.ts` turns items into (a) per-object nav counts + before→after
+  deltas, (b) a curated, legible **ecosystem graph** (zones · nodes · edges, labelled with real
+  counts), (c) a per-object **scorecard** (before→after, qualitative headline + real numbers).
+  We curate the graph (don't auto-plot 723 nodes = noise); every label/number traces to real data.
+- **Output / Payload:** a desktop-first, mobile-responsive web app on Vercel. No writes anywhere.
+
+## 5. Decisions (don't re-litigate)
+
+- **North Star = decision artefact** (locked with Tumai, 2026-11-04). Reference depth is subordinate.
+- **Build all three variations** (A Split Ledger · B System Map · C Audit Scorecard) in one app.
+- **Lead with the ecosystem, not a search box** — the old search-first opening is why it couldn't
+  help a buyer decide. Search is depth-on-demand here.
+- **Reuse the real 723-entry `library.json`** (not invented samples) + the proven Vite config
+  (single clean `tsconfig`, avoids the old from-scratch Vercel `tsconfig.node` bug).
+- **No invented claims.** Every before/after number traces to the audit data.
+- **Finance OS DNA** for AFTER (Atlas Blue `#33488F`, Spline Sans + Anonymous Pro, soft shadows,
+  small radii); desaturated/tired greys for BEFORE. Default load = BEFORE.
+- **Stop at "pick a layout."** Full data build + deploy need Tumai's go.
+
+## 6. Memory Map  (what lives where)
+- `memory/task_plan.md` — the Blueprint + phase checklist
+- `memory/findings.md` — the real audit numbers + data/structure gotchas
+- `memory/progress.md` — what's done, errors hit, verifications run
+- `memory/decisions.md` — architecture choices + the reason
+- `memory/next-actions.md` — current focus / next step (**read first** to resume)
+
+## 7. References
+- Old dictionary (lineage + data source): `../audit-finovate/dictionary/` · repo `teamos-ai/dictionary-finovate` · https://dictionary-finovate.vercel.app
+- Audit engagement: `../audit-finovate/` (CHECKPOINT.md, findings/, report/)
+- Context handoff doc: `~/Desktop/finovate-dictionary-context.md`
+- Base-app lineage: `teamos-ai/cf-finance-os`
+
+---
+## ▶ Current State  — the handoff (update this when you stop)
+- **What it is now:** v3 — a **single-page scroll** audit site in the **"Survey" theme** (Furrow cartography recoloured
+  to Atlas Blue). Nav = anchor jumps + scrollspy + deep-link; the magic button recolours the whole page grey↔Atlas Blue.
+  Real **OS logo** (nav/favicon/footer); architect **grid** threaded through the scroll. See `memory/build-spec.md`.
+- **The 5 interactive GHL panels are BUILT, wired & verified** (both planes): `ContactsPreview` (live Relationship-Type
+  dropdown), `ValuesPreview`, `TagsPreview`, `LinesPreview` kanban, `WorkflowsPreview` WF-01→07 flow. Dispatched by
+  `AreaPreview` in `src/pages/AreaPage.tsx`; CSS in `src/main.tsx` (`preview-*.css`). **`tsc` clean, console clean.**
+- **Polish pass DONE (2026-11-04 eve):** Lines proposed-lines-first on `after` (`tabRank`); CTA auto-plays
+  `public/walkthrough.mp4` when present, client-safe placeholder until then; Contacts dropdown given `:active` press
+  feedback to match siblings. `tsc` clean, console clean, all re-verified in-browser both planes.
+- **Next (await Tumai):** drop `walkthrough.mp4` into `public/` (plays automatically); then commit → GitHub → Vercel on his OK.
+- **Don't:** commit/push/deploy without Tumai's OK. Don't touch `../audit-finovate/`.
+- **Grounding:** `scratchpad/research/01-04`. Render source = `public/library.json`. Fonts = Spline Sans + Anonymous Pro.
+- **Dictionary = TACTILE CARD-INDEX DRAWER** now (`DictionaryDrawer.tsx` + `drawer.css`; Geist Mono via Google
+  Fonts; matches Tumai's supplied FaqDrawer reference; deliberately off-theme grey, his explicit call). Right panel
+  stays the live GHL screen. (Superseded the A/B/C/D container variations.) See `memory/next-actions.md`.
+- **Rhythm/flow DONE** (point 1 + 6/7): a fixed background stage cross-fades tone + grid per section (data-bg via a
+  bg-spy), the hard divider line is gone, and an expanding image-gallery transition band sits between each data section
+  (client's gen-* + scrape imagery, framed). **All 7 redesign points now addressed.** See `memory/next-actions.md`.
+- **Last updated:** 2026-11-04 (night) by Claude — rhythm/flow

@@ -1,0 +1,41 @@
+/* ============================================================================
+ * container.css — the two split panels.
+ *   LEFT  (dictionary) → hosts the tactile CARD-INDEX DRAWER (styles/drawer.css);
+ *          here we only keep its fixed-height box neat + rounded, the drawer fills it.
+ *   RIGHT (preview)    → the live GoHighLevel screen: a clean frame + a green LIVE dot.
+ * Imported after shell/variations so these win by source order. Heights stay
+ * locked to --panel-h; the drawer's tray and the preview body scroll inside.
+ * ========================================================================== */
+
+/* LEFT · neat rounded shell for the drawer */
+.split-left {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* RIGHT · the live GoHighLevel screen */
+.split-right .preview {
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.split-right .preview .pane-tab {
+  position: relative;
+  padding-left: 32px;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--rule);
+}
+/* a green LIVE dot before the GoHighLevel label */
+.split-right .preview .pane-tab::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px var(--success-soft);
+}

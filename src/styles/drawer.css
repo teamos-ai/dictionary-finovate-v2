@@ -1,0 +1,278 @@
+/* ============================================================================
+ * drawer.css — the Dictionary rendered as a TACTILE CARD-INDEX DRAWER.
+ * Built to match the card-index drawer reference Tumai supplied (a slim recessed
+ * tray of warm index cards with staggered subject tabs, a drawer front with a
+ * label holder and a cup pull; pull a card to read its face). Adapted here to:
+ *   • load Geist Mono via Google Fonts (not a ~3MB embedded font),
+ *   • fill our fixed-height split panel and SCROLL through the real 220 fields,
+ *   • carry a search slot, and map each field to a card (name on the edge,
+ *     category on the tab, details on the ruled face).
+ * The aluminium "Tactile UI Kit" token values are the reference's own.
+ * ========================================================================== */
+
+.fq {
+  color-scheme: light;
+  --tui-desk: #d8d7d2;
+  --tui-face: #e6e6e2;
+  --tui-face-hi: #f2f2ef;
+  --tui-face-lo: #cbccc8;
+  --tui-well: #d3d4d0;
+  --tui-ink: #1b1c1e;
+  --tui-ink-2: #4b4d51;
+  --tui-rule: rgb(27 28 30 / 0.16);
+  --tui-cap: #1e1f21;
+  --tui-cap-hi: #2d2e31;
+  --tui-cap-ink: #efede8;
+  --tui-hl: rgb(255 255 255 / 0.9);
+  --tui-sh: 24 25 28;
+  --tui-sh-a: 0.24;
+  --tui-grain: 0.5;
+  --tui-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --tui-well-fill: linear-gradient(to bottom, color-mix(in oklab, var(--tui-well) 86%, rgb(var(--tui-sh))), var(--tui-well) 55%);
+  --tui-raised:
+    inset 0 1px 0 var(--tui-hl),
+    0 0 0 1px rgb(var(--tui-sh) / calc(var(--tui-sh-a) * 0.35)),
+    0 1px 1.5px rgb(var(--tui-sh) / calc(var(--tui-sh-a) * 1.2)),
+    0 5px 12px -5px rgb(var(--tui-sh) / var(--tui-sh-a));
+  --tui-inset:
+    inset 0 3px 3px -2px rgb(var(--tui-sh) / calc(var(--tui-sh-a) * 2.6)),
+    inset 0 9px 12px -9px rgb(var(--tui-sh) / calc(var(--tui-sh-a) * 1.8)),
+    inset 0 0 0 1px rgb(var(--tui-sh) / calc(var(--tui-sh-a) * 0.45)),
+    inset 0 -1px 0 color-mix(in oklab, var(--tui-hl) 60%, transparent),
+    0 1px 0 var(--tui-hl);
+  --tui-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --fq-paper: #f3f0e7;
+  --fq-type: #26251f;
+  --fq-type-2: #5d5b53;
+  --fq-rule: rgb(38 37 31 / 0.13);
+  --fq-rule-2: rgb(38 37 31 / 0.34);
+  --fq-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .35 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --fq-drop: rgb(24 25 28 / 0.3);
+  --fq-type-face: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --fq-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  interpolate-size: allow-keywords;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--tui-desk);
+  color: var(--tui-ink);
+  font: 400 15px/1.55 var(--fq-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.fq *, .fq *::before, .fq *::after { box-sizing: border-box; }
+
+/* ----- the search slot (our addition): a recessed well on the desk -------- */
+.fq-search {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 14px 4px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  background: var(--tui-well-fill) var(--tui-well);
+  box-shadow: var(--tui-inset);
+  color: var(--tui-ink-2);
+}
+.fq-search svg { flex: 0 0 auto; color: var(--tui-ink-2); opacity: 0.7; }
+.fq-search input {
+  flex: 1; min-width: 0; border: none; background: none; outline: none;
+  font: 400 13px/1.3 var(--fq-type-face); color: var(--tui-ink); letter-spacing: 0.01em;
+}
+.fq-search input::placeholder { color: var(--tui-ink-2); opacity: 0.7; }
+.fq-count { flex: 0 0 auto; font: 700 11px/1 var(--fq-type-face); letter-spacing: 0.04em; color: var(--tui-ink-2); white-space: nowrap; }
+.fq-count b { color: var(--fq-type); }
+
+/* ----- the drawer box: metal sides framing the tray ----------------------- */
+.fq-drawer {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 6px 12px 12px;
+  padding: 12px 12px 0;
+  border-radius: 14px;
+  background: var(--tui-face);
+  box-shadow: var(--tui-raised);
+}
+.fq-drawer::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  background: var(--tui-noise), linear-gradient(170deg, rgb(255 255 255 / 0.06), transparent 40%);
+  opacity: var(--tui-grain);
+  pointer-events: none;
+}
+
+/* ----- the tray: a slim recess the cards stand in (SCROLLS) --------------- */
+.fq-tray {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  padding: 34px 12px 16px;
+  border-radius: 9px 9px 4px 4px;
+  background: var(--tui-well-fill) var(--tui-well);
+  box-shadow: var(--tui-inset);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--tui-ink) 24%, transparent) transparent;
+}
+.fq-tray::-webkit-scrollbar { width: 9px; }
+.fq-tray::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--tui-ink) 22%, transparent); border-radius: 9px; border: 3px solid transparent; background-clip: content-box; }
+
+.fq-empty { margin: 24px auto; color: var(--tui-ink-2); font: 400 13px var(--fq-type-face); }
+
+/* ----- a card: an index card standing in the tray ------------------------ */
+.fq-card {
+  position: relative;
+  border-radius: 4px 4px 1px 1px;
+  background: var(--fq-fibre), var(--fq-paper);
+  color: var(--fq-type);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 2px 0 rgb(0 0 0 / 0.05),
+    0 -1px 0 rgb(0 0 0 / 0.1),
+    0 -7px 10px -5px var(--fq-drop);
+  transition: transform 220ms var(--tui-ease), box-shadow 220ms var(--tui-ease), margin 220ms var(--tui-ease);
+}
+.fq-card:first-child { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 -1px 0 rgb(0 0 0 / 0.08); }
+.fq-card:not([open]):hover { transform: translateY(-3px); }
+.fq-card[open] {
+  z-index: 2;
+  margin-top: 9px;
+  transform: translateY(-10px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 -5px 9px -5px var(--fq-drop),
+    0 20px 28px -16px var(--fq-drop),
+    0 2px 3px rgb(0 0 0 / 0.12);
+}
+
+/* the top edge: subject tab, the index, the field name typed along it */
+.fq-edge {
+  display: grid;
+  grid-template-columns: 5.4ch minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 12px;
+  padding: 15px 16px 20px;
+  list-style: none;
+  cursor: pointer;
+  font: 400 14px/20px var(--fq-type-face);
+  border-radius: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.fq-edge::-webkit-details-marker { display: none; }
+.fq-edge::marker { content: ""; }
+.fq-edge:focus-visible { outline: 2px solid var(--fq-type); outline-offset: -5px; }
+.fq-no { font-size: 11px; letter-spacing: 0.03em; color: var(--fq-type-2); }
+.fq-q { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fq-card[open] .fq-q { white-space: normal; overflow: visible; text-wrap: pretty; }
+
+/* the open/closed mark (a plus that becomes a minus) */
+.fq-mark { width: 12px; height: 12px; align-self: center; position: relative; }
+.fq-mark::before, .fq-mark::after { content: ""; position: absolute; left: 1px; right: 1px; top: 5.25px; height: 1.5px; background: var(--fq-type-2); }
+.fq-mark::after { transform: rotate(90deg); transition: transform 220ms var(--tui-ease); }
+.fq-card[open] .fq-mark::after { transform: rotate(0deg); }
+
+/* a small "New" marker for proposed fields (after plane) */
+.fq-new {
+  align-self: center;
+  padding: 1px 6px; border-radius: 3px;
+  font: 700 9px/1.5 var(--fq-type-face); letter-spacing: 0.08em; text-transform: uppercase;
+  color: #2f4a2f; background: rgb(14 107 73 / 0.14); box-shadow: inset 0 0 0 1px rgb(14 107 73 / 0.3);
+}
+
+/* the subject tab standing up from the card's top edge at its station */
+.fq-tab {
+  position: absolute;
+  bottom: 100%;
+  left: clamp(6px, calc(var(--tab-at, 0) * 100%), calc(100% - 128px));
+  max-width: 180px;
+  height: 18px;
+  padding: 2px 10px 0;
+  border-radius: 5px 5px 0 0;
+  background: var(--fq-fibre), var(--fq-paper);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 -4px 7px -4px var(--fq-drop);
+  font: 400 9.5px/15px var(--fq-type-face);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--fq-type-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+/* the face: details typed on ruled stock, under a double heading rule */
+.fq-card::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 300ms var(--tui-ease), content-visibility 300ms allow-discrete;
+}
+.fq-card[open]::details-content { block-size: auto; }
+.fq-face {
+  margin: -6px 16px 0;
+  padding: 15px 0 20px calc(5.4ch + 12px);
+  border-top: 3px double var(--fq-rule-2);
+  font: 400 13px/25px var(--fq-type-face);
+  color: var(--fq-type);
+  background: repeating-linear-gradient(to bottom, transparent 0 24px, var(--fq-rule) 24px 25px) 0 19px / 100% calc(100% - 40px) no-repeat;
+}
+.fq-a { max-width: 58ch; margin: 0; }
+.fq-metaline { margin: 6px 0 0; color: var(--fq-type-2); }
+.fq-metaline b { color: var(--fq-type); font-weight: 400; }
+.fq-copy {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+  padding: 6px 10px; border-radius: 4px; cursor: pointer;
+  background: color-mix(in oklab, var(--fq-paper) 70%, #000 4%);
+  box-shadow: inset 0 0 0 1px var(--fq-rule-2), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  font: 400 12px/1.3 var(--fq-type-face); color: var(--fq-type);
+  transition: transform 70ms var(--tui-ease), box-shadow 120ms var(--tui-ease);
+}
+.fq-copy:hover { box-shadow: inset 0 0 0 1px var(--fq-type-2), inset 0 1px 0 rgb(255 255 255 / 0.7); }
+.fq-copy:active { transform: translateY(1px); }
+.fq-copy svg { flex: 0 0 auto; }
+.fq-filed { margin: 18px 0 0; font-size: 11px; letter-spacing: 0.05em; color: var(--fq-type-2); text-align: right; }
+
+/* ----- the drawer front: a label holder + a cup pull --------------------- */
+.fq-front {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  margin: 0 -12px;
+  padding: 14px 0 16px;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--tui-face-hi) 70%, var(--tui-face)), var(--tui-face));
+  box-shadow:
+    inset 0 1px 0 var(--tui-hl),
+    inset 0 2px 0 rgb(var(--tui-sh) / calc(var(--tui-sh-a) * 0.6)),
+    0 -1px 0 rgb(var(--tui-sh) / calc(var(--tui-sh-a) * 0.9));
+}
+.fq-holder {
+  padding: 3px; border-radius: 3px;
+  background: linear-gradient(var(--tui-face-lo), var(--tui-face-hi));
+  box-shadow: 0 0 0 1px rgb(var(--tui-sh) / calc(var(--tui-sh-a) * 1.2)), 0 1px 0 var(--tui-hl), inset 0 1px 1px rgb(0 0 0 / 0.25);
+}
+.fq-holder-card {
+  display: block; min-width: 150px; padding: 3px 14px 2px; border-radius: 1px;
+  background: var(--fq-fibre), var(--fq-paper);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25);
+  font: 400 11px/16px var(--fq-type-face); letter-spacing: 0.07em; text-align: center; text-transform: uppercase; color: var(--fq-type);
+}
+.fq-pull {
+  width: 108px; height: 20px; border-radius: 3px 3px 54px 54px / 3px 3px 20px 20px;
+  background: var(--tui-well-fill) var(--tui-well); box-shadow: var(--tui-inset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fq-card, .fq-mark::after, .fq-card::details-content, .fq-copy { transition: none; }
+  .fq-card:not([open]):hover { transform: none; }
+}

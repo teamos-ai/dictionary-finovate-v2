@@ -1,0 +1,373 @@
+/* ============================================================================
+ * Custom Values preview — a GoHighLevel "Settings · Custom Values" screen that
+ * floats on the blueprint grid of .preview-body. All colour via tokens; the
+ * --accent auto-flips grey(before) → Atlas Blue(after). Prefix: vpv-
+ * ========================================================================== */
+
+.vpv-root {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 560px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+/* ------------------------------- header ---------------------------------- */
+.vpv-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+.vpv-head-id { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.vpv-head-ic {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+.vpv-head-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.vpv-crumb {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.vpv-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-size: 18px;
+  color: var(--ink);
+}
+.vpv-count {
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.vpv-count-u {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+/* ------------------------------- toolbar --------------------------------- */
+.vpv-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+.vpv-search {
+  flex: 1 1 180px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.vpv-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.vpv-search-ic { flex: 0 0 auto; color: var(--subtle); }
+.vpv-search:focus-within .vpv-search-ic { color: var(--accent); }
+.vpv-search-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: none;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+}
+.vpv-search-in::placeholder { color: var(--subtle); }
+.vpv-search-x {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-sm);
+  color: var(--subtle);
+  transition: color var(--dur-fast), background var(--dur-fast);
+}
+.vpv-search-x:hover { color: var(--ink); background: var(--paper-3); }
+
+/* decorative GHL "Add" affordance — flips grey→blue with the plane */
+.vpv-add {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+  box-shadow: var(--shadow-sm);
+  transition: background var(--dur-base) var(--ease-out);
+}
+.vpv-add svg { color: var(--accent-ink); }
+
+/* ------------------------------- note ------------------------------------ */
+.vpv-note {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 14px;
+  font-size: 12px;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--rule);
+}
+.vpv-note-ic { flex: 0 0 auto; margin-top: 1px; }
+.vpv-note--warn {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  box-shadow: inset 2px 0 0 var(--amber);
+}
+.vpv-note--warn .vpv-note-ic { color: var(--amber-text); }
+.vpv-note--good {
+  background: var(--success-soft);
+  color: var(--success);
+  box-shadow: inset 2px 0 0 var(--success);
+}
+.vpv-note--good .vpv-note-ic { color: var(--success); }
+
+/* ------------------------------- table ----------------------------------- */
+.vpv-table {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+.vpv-table::-webkit-scrollbar { width: 9px; }
+.vpv-table::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: var(--r-lg);
+  border: 3px solid var(--paper-2);
+}
+.vpv-table::-webkit-scrollbar-track { background: transparent; }
+
+.vpv-colhead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--rule-strong);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+/* ------------------------------- rows ------------------------------------ */
+.vpv-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--rule);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.vpv-row:hover { background: var(--accent-ghost); }
+
+.vpv-cell-name {
+  flex: 1 1 150px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.vpv-spark { flex: 0 0 auto; color: var(--accent-text); }
+.vpv-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.vpv-badge {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+}
+
+/* the copyable merge tag — the product */
+.vpv-copy {
+  flex: 0 1 auto;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  background: var(--paper-3);
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.vpv-copy:hover { border-color: var(--rule-strong); background: var(--paper-2); }
+.vpv-copy:active { transform: translateY(1px); }
+.vpv-tag {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.vpv-copy-ic { flex: 0 0 auto; color: var(--subtle); }
+.vpv-copy:hover .vpv-copy-ic { color: var(--accent); }
+
+/* proposed (after only) — glowing new links */
+.vpv-row.is-new {
+  background: var(--accent-ghost);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.vpv-row.is-new:hover { background: var(--accent-soft); }
+.vpv-row.is-new .vpv-name { color: var(--ink); font-weight: 600; }
+.vpv-copy.is-new {
+  background: var(--paper-2);
+  border-color: var(--accent-200);
+  color: var(--accent-text);
+}
+.vpv-copy.is-new .vpv-copy-ic { color: var(--accent); }
+.vpv-copy.is-new:hover { border-color: var(--accent); }
+
+/* retiring (review rows on the after plane) */
+.vpv-row.is-retire { opacity: 0.62; }
+.vpv-row.is-retire .vpv-name { text-decoration: line-through; color: var(--muted); }
+.vpv-copy.is-mute { opacity: 0.85; }
+
+/* copied feedback */
+.vpv-copy.is-copied {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+}
+.vpv-copy.is-copied .vpv-copy-ic { color: var(--success); }
+
+/* ------------------------- review-template group ------------------------- */
+.vpv-review { border-bottom: 1px solid var(--rule); }
+.vpv-review-sum {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--paper-3);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  text-align: left;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.vpv-review-sum:hover { background: var(--paper-sunk); color: var(--ink-2); }
+.vpv-review-caret {
+  flex: 0 0 auto;
+  color: var(--subtle);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.vpv-review.is-open .vpv-review-caret { transform: rotate(90deg); }
+.vpv-review-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vpv-review-label.is-strike { text-decoration: line-through; }
+.vpv-review-n { flex: 0 0 auto; color: var(--subtle); font-variant-numeric: tabular-nums; }
+.vpv-retire {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.vpv-review-body { background: var(--paper); }
+.vpv-review-body .vpv-row:last-child { border-bottom: none; }
+
+/* ------------------------------- empty ----------------------------------- */
+.vpv-empty {
+  padding: 28px 14px;
+  text-align: center;
+  color: var(--subtle);
+  font-size: 13px;
+}
+
+/* ------------------------- narrow column (container) --------------------- */
+@container (max-width: 430px) {
+  .vpv-add { display: none; }
+  .vpv-head { padding: 11px 12px; }
+  .vpv-toolbar { padding: 9px 12px; }
+  .vpv-row { padding: 9px 12px; }
+  .vpv-colhead { padding: 8px 12px; }
+  .vpv-title { font-size: 16px; }
+}
+@container (max-width: 360px) {
+  .vpv-cell-name { flex-basis: 100%; }
+  .vpv-copy { margin-left: 23px; }
+}

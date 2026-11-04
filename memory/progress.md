@@ -1,0 +1,126 @@
+# Progress
+
+## 2026-11-04 (night) — Rhythm/flow: background stage cross-fades + image transition bands (points 1, 6, 7)
+- Background STAGE: fixed `.bg-stage` (solid tone, 750ms colour cross-fade) + `.bg-grid` (notebook grid, 750ms opacity
+  fade, radial-masked). A bg-spy (IntersectionObserver, viewport-centre band) sets `data-bg` on <html> per section →
+  CSS cross-fades: hero/contacts/workflows=paper, overview/values/lines=grid(paper-2), tags/cta=warm(paper-3). Removed
+  the hard `.area-section + .area-section` border-top line + the per-section grid + section fills (`styles/rhythm.css`).
+- Transition BAND between each data section (`components/SectionBand.tsx` + `styles/section-band.css`): a ruled
+  "Next · <section>" eyebrow + 3 image cards as an expanding gallery (hover → flex-grow 5, others yield; images
+  saturate 0.82 at rest → full colour + slow zoom on hover). 4 bands interleaved in App.tsx's AREAS.map (Fragment).
+- Images: copied ds-finovate `gen-*` (team/documents/keys/cover-navy) + scrape (car/boat/comparison) → `public/img/`
+  (~570KB). The client's own brand assets, framed as exhibits + muted so their navy/teal/coral sit with Atlas Blue.
+- Verified (tsc clean, console clean): 4 bands / 12 cards, images load, data-bg tracks scroll (hero→paper→grid),
+  grid opacity 0↔1, stage tone paper↔paper-2↔paper-3. **Completes all 7 points of the redesign brief.**
+
+## 2026-11-04 (night) — Dictionary → tactile CARD-INDEX DRAWER (matches the FaqDrawer reference)
+- Tumai supplied a tactile card-index "FaqDrawer" component and asked for the dictionary to look EXACTLY like it.
+  Built `components/DictionaryDrawer.tsx` + `styles/drawer.css`: the reference's `.fq-*` aluminium drawer system
+  (recessed tray, warm Geist-Mono index cards with staggered subject tabs, drawer front with label holder + cup pull),
+  adapted to (a) load Geist Mono via Google Fonts (not the ~3MB embed), (b) fill our 640px panel and SCROLL the real
+  220 fields, (c) carry a search slot, (d) map each field to a card (name on the edge, category on the tab; note +
+  Area/Type + copyable merge tag + "Filed under …" on the ruled face), (e) show a "New" badge on proposed fields.
+  Native `<details name>` → one card open at a time.
+- Wired into AreaPage (left = DictionaryDrawer; dropped the pane-tab + ink-card). Rewrote container.css to just the
+  rounded left shell + the right live-GHL-screen rules. Added Geist Mono + Instrument Sans to index.html Google Fonts.
+- Verified (FRESH tab; tsc clean; console clean): before plane 192 cards; after plane 220 + 28 "New" badges; open
+  card shows the full ruled face + merge-tag copy; exclusivity works; heights 640/640; Geist Mono rendering.
+- Deliberate: the LEFT dictionary panel departs from the Atlas-Blue theme (grey tactile drawer) per Tumai's explicit
+  "exactly like the example." Right panel unchanged (live GHL screen). Old Dictionary.tsx + variations.css `.dict-*`
+  now unused (deletable).
+- Vite gotcha (recurred): deleting ChromePicker.tsx mid-session wedged the dev server's HMR graph (stale
+  SHOW_CHROME_PICKER 404 replaying on old tabs). A dev-server restart + a FRESH browser tab cleared it.
+
+## 2026-11-04 (eve) — Polish pass (Tumai chose "polish first")
+- **Lines proposed-first:** added `tabRank` in `LinesPreview.tsx` so the `after` tab bar leads with Broker Onboarding
+  (active + fully visible) then Asset Finance, then the 6 live lines (stable sort keeps live order). Verified in browser:
+  tab bar order correct, Broker active; re-read stage wiring from the DOM — accurate (01→partner-prospect/WF-01,
+  03→WF-02, 04→partner-docs-outstanding/WF-03, 05→WF-04, 06→partner-approved/WF-05, 07→partner-engaged/WF-06/07, 08→partner-on-hold).
+- **CTA video wired:** `CTA.tsx` is now a client component that HEAD-probes `${BASE_URL}walkthrough.mp4` on mount and
+  renders `<video controls playsInline preload=metadata>` only when it's served as `video/*` (so Vite's dev index.html
+  fallback for a missing file doesn't show a broken player). Placeholder is now **client-safe** — caption "Your 2-minute
+  Finance OS build walkthrough." (dev instruction moved to a code comment) and the play glyph is a non-interactive `<span>`,
+  not a dead button. Added `.video-el` CSS; removed the misleading hover-scale on the static glyph. Verified DOM state
+  (placeholder present, no video-el, span) + visual.
+- **Feel pass (make-interfaces-feel-better, quick mode):** audited all 5 preview CSS files — already clean (no
+  `transition: all`, exact-property transitions, `:active` press states, tabular-nums throughout, Tags stagger guarded by
+  `prefers-reduced-motion`). One consistency gap closed: the Contacts dropdown (`cpv-dd-btn` + `cpv-menu-item`) had hover
+  but no `:active` press feedback its siblings all have → added `transform: translateY(1px)` (+ `transform` in the
+  transition list). Re-verified the signature dropdown: opens with 4 options, selecting **Client** updates the value AND
+  the record header chip.
+- **`tsc --noEmit` clean. Console clean** (verified in a fresh 1440×900 tab across Lines/Tags/Contacts/CTA, both planes).
+- Nothing committed/deployed (awaiting Tumai's OK). Drop `walkthrough.mp4` into `public/` and the CTA plays it, no code change.
+
+## 2026-11-04 (eve) — Single-page + 5 interactive GHL panels (multi-agent build)
+- Converted to a ONE-PAGE scroll: nav items are anchor jumps (`#contacts`…`#workflows`) with smooth scroll, a
+  scrollspy active-highlight, sticky-nav offset (`scroll-margin`), and a deep-link mount-scroll (in `App.tsx`).
+  `AreaPage` is now `<section id={area.key} className="page area-section">`.
+- Wired the real **OS logo**: `public/os-logo-square.png` (nav + favicon) + `os-logo-rect.png` (footer), from
+  `~/Desktop/Organise/OS Logo Icon` / `Finance OS Logo`.
+- **Architect grid** threaded behind the overview + every area section (subtle 46px grid) + the notebook grid inside panels.
+- Built the **5 interactive GHL preview panels** via a 5-agent workflow (`wf_fa53db7d-356`, 1.1M tokens), each its own
+  component + `preview-<key>.css` (unique class prefix, tokens only, no hardcoded colour). Integrated via an
+  `AreaPreview` dispatcher in `AreaPage` + 5 CSS imports in `main.tsx`:
+  - **ContactsPreview** — GHL contact record (folder rail + rows), **interactive Relationship Type dropdown**
+    (Prospect/Referrer Partner/Client/Other), Document-Checklist status chips; before = scattered free-text.
+  - **ValuesPreview** — GHL custom-values table; 5 new links pinned + copyable, 59 review templates collapsed/retiring.
+  - **TagsPreview** — before = tag soup (detects the real `unsubcribed`/`unsubscribed` typo); after = 6 governed groups, hover = what-it-drives.
+  - **LinesPreview** — GHL kanban + pipeline tabs; after adds Broker Onboarding + Asset Finance, stages wired to tag+WF, sample cards.
+  - **WorkflowsPreview** — before = 62-workflow tangle by 11 categories; after = WF-01→07 connected flow + click → Trigger/Action/Stop.
+- Added `src/vite-env.d.ts` (fixes `import.meta.env` types). **`tsc --noEmit` clean. Console clean** (verified in a fresh tab).
+- Verified in-browser both planes: hero recolour, jump-nav, deep-link, all 5 panels, the live dropdown.
+
+### Minor polish left (optional)
+- Lines (after): tab bar lists live pipelines first, so the active Broker-Onboarding tab starts scrolled off — consider proposed-first on after.
+- `walkthrough.mp4` still a placeholder in the CTA. Nothing committed/deployed (needs Tumai's OK).
+
+## 2026-11-04 (pm) — v2 rebuild: the "Survey" website (Furrow × Finance OS)
+Tumai picked Split Ledger, then redefined it (see `build-spec.md`): one centred, website-style, multi-page
+audit with the Furrow cartographic theme recoloured to Atlas Blue. Research workflow (4 agents, 819k tokens)
+read the recommendation / db-finovate / finance-os-design-system / Furrow repos → reports in `scratchpad/research/`.
+**Built & verified the FOUNDATION:**
+- `styles/tokens.css` — "Survey" theme: warm paper substrate, Atlas-Blue plane-flip (`[data-plane]`, default before),
+  Spline Sans + Anonymous Pro, 8px radius cap, no-ribbons, notebook grid, shadows + ink-ring.
+- `map/contourMap.ts` — ported Furrow map engine (marching-squares contours + value labels + grain + vignette +
+  the vector-re-render **loupe**), recolourable grey↔blue, `@ts-nocheck` (hand-rolled canvas math).
+- Shell: `nav.ts` (5 areas), `components/PlaneToggle` (the magic button, sliding knob), `components/Hero`
+  (contour canvas + loupe, centred text), `components/Overview` (5 area cards; Lines shows pipeline count 6→8),
+  `pages/AreaPage` (centred header + 50/50 split: `Dictionary` + preview), `components/CTA` (video slot +
+  next-step actions), rewrote `App.tsx` (sticky centred neatline nav, hash routes `#/` + 5 areas, logo top-right,
+  sweep flourish). Overwrote `shell.css` + `variations.css` (dict + boards restyled). Extended `Icon` (play/calendar/etc).
+- Fixed: Dictionary `key` now unique (`id#i`) — library.json has duplicate ids. contourMap hides cursor on the
+  canvas only (not over hero buttons).
+**Verified in browser (:5297):** home grey↔blue (contour map recolours, counts 646→723, loupe tracks + magnifies),
+Contacts (desktop 50/50 split + narrow stack), Tags (before warning + tag soup), Lines (6 live pipelines), CTA band.
+**Console clean** (confirmed in a fresh tab; the 108 stale warnings were a buffer of the retired SplitLedger).
+
+### Not done yet (next phase) — the RICH interactive GHL preview panels
+The 5 pages currently show the **generic** `ObjectBoard` as the preview. Still to build (the crown jewels, per brief
+#3/#11): Contacts GHL record + interactive `Relationship Type` dropdown · Custom Values table · creative tag
+taxonomy (5 groups) · pipeline **kanban** (like the GHL screenshots) · the **workflow map** (WF-01→07). Plus wiring
+`walkthrough.mp4`, polish, optional imagery. Nothing committed/deployed (needs Tumai's OK).
+
+## 2026-11-04 (am) — Three variations built & verified (superseded by the rebuild above)
+- Scaffolded project (System Pilot memory + Constitution + Data Schema). Reused the real 723-entry
+  `library.json` from `../audit-finovate/dictionary` + the proven Vite config (single clean tsconfig).
+- Built shared foundation: before/after token engine (`[data-plane]`), top bar + master toggle +
+  persistent object nav + layout switcher, derived ecosystem model (`src/ecosystem.ts`),
+  `Icon` + `Dictionary` (searchable, click-to-reveal) + `boards` (tag cloud / pipeline flow / field groups / entities).
+- Built all three variations: **A Split Ledger**, **B System Map**, **C Audit Scorecard**. One app,
+  hash routes (`#/split` `#/map` `#/scorecard`), one Vercel-ready build.
+- Ran on :5297. Verified in browser: Vite clean, **console clean (no errors)**. Captured before+after
+  for A & B, after for C, plus a mobile check (map falls back to a stacked zone list; no horizontal overflow).
+
+## Bugs hit & fixed during verify
+- npm gated esbuild's postinstall → ran `node_modules/esbuild/install.js`; esbuild 0.21.5 OK.
+- `preview_start name:finovate-ecosystem` failed — the project-level `.claude/launch.json` is NOT read;
+  previews read the **shared** `/1-projects/.claude/launch.json`. Added the config there (the ":5278
+  shared-launch.json" gotcha from memory).
+- System Map nodes sat half-offset & the right node clipped: **framer-motion's inline transform (scale)
+  overrode the CSS `translate(-50%,-50%)` centering.** Fixed by composing centering into the motion
+  transform (`style x/y:"-50%"`) + wrapping nodes/edges in an inset `.map-plot`. Verified all nodes fit
+  via `getBoundingClientRect`.
+
+## Not done (by design — this phase)
+- Full real-data depth into the chosen winner (built AFTER Tumai picks).
+- No commit / push / Vercel deploy yet (needs Tumai's go).

@@ -1,0 +1,618 @@
+/* ============================================================================
+ * ContactsPreview — a GoHighLevel contact record (before → after).
+ * Every class is cpv- prefixed. Colours come only from the global tokens, so the
+ * whole panel flips grey↔Atlas-Blue with :root[data-plane]. Radius ≤ 8px, mono
+ * for all data/labels/merge-tags, tabular-nums for every number.
+ * ========================================================================== */
+
+.cpv {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  container-type: inline-size;
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+/* ---- contact record masthead ---------------------------------------------- */
+.cpv-record {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+.cpv-avatar {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-content: center;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+.cpv-record-id {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.cpv-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cpv-record-sub {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.cpv-rel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  color: var(--accent-text);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.cpv-rel svg {
+  color: var(--accent);
+}
+.cpv-rel--gap {
+  color: var(--amber-text);
+}
+.cpv-rel--gap svg {
+  color: var(--amber);
+}
+.cpv-dotsep {
+  color: var(--rule-strong);
+}
+.cpv-obj {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--subtle);
+}
+.cpv-record-pill {
+  flex: 0 0 auto;
+}
+
+/* ---- shell: rail | main --------------------------------------------------- */
+.cpv-shell {
+  display: flex;
+  gap: 12px;
+  min-height: 320px;
+  max-height: 440px;
+}
+
+/* ---- left rail (folders) -------------------------------------------------- */
+.cpv-rail {
+  flex: 0 0 176px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px;
+  overflow-y: auto;
+  background: var(--paper-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+}
+.cpv-rail-h {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 2px 6px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  background: var(--paper-3);
+}
+.cpv-rail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 9px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  color: var(--muted);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+.cpv-rail-item:hover {
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.cpv-rail-item.is-active {
+  background: var(--paper-2);
+  border-color: var(--rule-strong);
+  color: var(--ink);
+  box-shadow: inset 2px 0 0 var(--accent), var(--shadow-sm);
+}
+.cpv-rail-item.is-new {
+  color: var(--accent-text);
+}
+.cpv-rail-item.is-new.is-active {
+  box-shadow: inset 2px 0 0 var(--accent), var(--shadow-sm);
+}
+.cpv-rail-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cpv-rail-spark {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+.cpv-rail-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cpv-rail-count {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--subtle);
+}
+.cpv-rail-item.is-active .cpv-rail-count {
+  color: var(--muted);
+}
+.cpv-rail-pill {
+  align-self: flex-start;
+}
+
+/* ---- main panel ----------------------------------------------------------- */
+.cpv-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.cpv-main-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+.cpv-folder-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cpv-folder-spark {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+.cpv-count {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+/* ---- contextual notes ----------------------------------------------------- */
+.cpv-note {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 12px 14px 0;
+  padding: 9px 11px;
+  border-radius: var(--r-md);
+  font-size: 12px;
+  line-height: 1.45;
+  background: var(--paper-3);
+  color: var(--muted);
+}
+.cpv-note svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--subtle);
+}
+.cpv-note--warn {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+}
+.cpv-note--warn svg {
+  color: var(--amber);
+}
+.cpv-note--ok {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.cpv-note--ok svg {
+  color: var(--success);
+}
+
+/* ---- field rows ----------------------------------------------------------- */
+.cpv-fields {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 6px 8px;
+}
+.cpv-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.cpv-row:last-child {
+  border-bottom: none;
+}
+.cpv-row--spine {
+  background: var(--accent-ghost);
+  border-radius: var(--r-md);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.cpv-row-label {
+  flex: 1 1 46%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 5px;
+}
+.cpv-field-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.cpv-spine-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.cpv-merge {
+  font-size: 11px;
+  color: var(--subtle);
+  word-break: break-all;
+}
+.cpv-row-control {
+  flex: 1 1 54%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- faux GHL inputs ------------------------------------------------------ */
+.cpv-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+  background: var(--paper);
+}
+.cpv-input--area {
+  min-height: 52px;
+  align-items: flex-start;
+}
+.cpv-affix {
+  color: var(--subtle);
+  font-size: 13px;
+}
+.cpv-ph {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cpv-input-icon {
+  flex: 0 0 auto;
+  color: var(--subtle);
+}
+
+/* ---- radio / checkbox choices --------------------------------------------- */
+.cpv-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+.cpv-choice-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+  background: var(--paper);
+  font-size: 12px;
+  color: var(--muted);
+}
+.cpv-choice-opt.is-sel {
+  border-color: var(--accent);
+  background: var(--accent-ghost);
+  color: var(--ink-2);
+}
+.cpv-box {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-content: center;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 50%;
+  color: var(--accent-ink);
+}
+.cpv-box--check {
+  border-radius: var(--r-sm);
+}
+.cpv-choice-opt.is-sel .cpv-box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.cpv-choice-label {
+  line-height: 1.3;
+}
+
+/* ---- interactive dropdown (the selling point) ----------------------------- */
+.cpv-dd {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cpv-dd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.cpv-dd-btn:hover {
+  border-color: var(--accent-hover);
+  background: var(--paper);
+}
+.cpv-dd-btn:active {
+  transform: translateY(1px);
+}
+.cpv-dd-btn.is-open {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.cpv-dd-val {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cpv-dd-caret {
+  flex: 0 0 auto;
+  color: var(--subtle);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.cpv-dd-btn.is-open .cpv-dd-caret {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+/* the spine dropdown — Relationship Type — made unmistakably clickable */
+.cpv-dd--spine .cpv-dd-btn {
+  border-color: var(--accent);
+  background: var(--paper-2);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  font-weight: 700;
+}
+.cpv-dd--spine .cpv-dd-btn:hover {
+  background: var(--accent-ghost);
+}
+.cpv-dd-hint {
+  display: inline-flex;
+  align-self: flex-start;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  opacity: 0.85;
+}
+
+/* the floating menu (in-flow, styled as a popover so it never clips) */
+.cpv-menu {
+  list-style: none;
+  margin: -1px 0 0;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border: 1px solid var(--accent-hover);
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+  box-shadow: var(--shadow-md);
+}
+.cpv-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: var(--r-sm);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.cpv-menu-item:hover {
+  background: var(--accent-ghost);
+  color: var(--ink);
+}
+.cpv-menu-item:active {
+  transform: translateY(1px);
+}
+.cpv-menu-item.is-sel {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.cpv-menu-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cpv-menu-check {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+/* ---- document-checklist status chips -------------------------------------- */
+.cpv-dd-btn--status {
+  justify-content: space-between;
+}
+.cpv-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+.cpv-status--missing {
+  color: var(--subtle);
+}
+.cpv-status--received {
+  color: var(--amber-text);
+}
+.cpv-status--verified {
+  color: var(--success);
+}
+.cpv-status--rejected {
+  color: var(--danger);
+}
+.cpv-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--subtle);
+}
+.cpv-dot--missing {
+  background: var(--rule-strong);
+}
+.cpv-dot--received {
+  background: var(--amber);
+}
+.cpv-dot--verified {
+  background: var(--success);
+}
+.cpv-dot--rejected {
+  background: var(--danger);
+}
+
+/* ---- scrollbars (quiet) --------------------------------------------------- */
+.cpv-rail::-webkit-scrollbar,
+.cpv-fields::-webkit-scrollbar {
+  width: 8px;
+}
+.cpv-rail::-webkit-scrollbar-thumb,
+.cpv-fields::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 8px;
+}
+
+/* ---- narrow / stacked (the split column collapses on mobile) -------------- */
+@container (max-width: 440px) {
+  .cpv-shell {
+    flex-direction: column;
+    max-height: none;
+    min-height: 0;
+  }
+  .cpv-rail {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 7px;
+  }
+  .cpv-rail-h {
+    display: none;
+  }
+  .cpv-rail-item {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 140px;
+  }
+  .cpv-fields {
+    max-height: 320px;
+  }
+  .cpv-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cpv-row-label,
+  .cpv-row-control {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+  .cpv-row-label {
+    padding-top: 0;
+  }
+}

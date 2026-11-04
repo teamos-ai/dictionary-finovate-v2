@@ -1,0 +1,215 @@
+/* ============================================================================
+ * "Survey" — Furrow's cartography, recoloured to Finance OS blue.
+ * One warm-paper substrate (constant). The magic button flips the ACCENT:
+ *   default / [data-plane="after"]  → Atlas Blue #33488F  (the Finance OS build)
+ *   [data-plane="before"]           → tired slate-grey     (what Finovate runs today)
+ * Fonts: Spline Sans (display + numerals) · Anonymous Pro (body + all data).
+ * Shape: 8px radius cap, no pills/full rounds, no ribbons (Finance OS law).
+ * ========================================================================== */
+
+:root {
+  /* — warm surveyor's paper (constant across planes) — */
+  --paper:        #F5F3EC;
+  --paper-2:      #FCFBF7;   /* cards / surfaces */
+  --paper-3:      #ECE8DD;   /* wells, seg tracks, inset */
+  --paper-sunk:   #E4DFD2;
+  --ink:          #14161B;
+  --ink-2:        #2C2F37;
+  --muted:        #585C66;
+  --subtle:       #8A8D95;
+  --rule:         #E2DDD0;   /* warm hairline */
+  --rule-strong:  #D0CABB;
+
+  /* — Atlas Blue ramp (Finance OS) — */
+  --blue-50:  #EEF2F9;
+  --blue-100: #ADB6D2;
+  --blue-200: #8591BC;
+  --blue-300: #5C6DA5;
+  --blue-400: #33488F;   /* BASE brand accent */
+  --blue-500: #1F2B56;
+
+  /* — accent (AFTER = Atlas Blue; the DEFAULT) — */
+  --accent:        var(--blue-400);
+  --accent-hover:  var(--blue-300);
+  --accent-press:  var(--blue-500);
+  --accent-200:    var(--blue-200);
+  --accent-100:    var(--blue-100);
+  --accent-50:     var(--blue-50);
+  --accent-soft:   rgba(51, 72, 143, 0.12);
+  --accent-ghost:  rgba(51, 72, 143, 0.06);
+  --accent-ink:    #FFFFFF;      /* text on an accent fill */
+  --accent-text:   var(--blue-400);
+  --contour:       #33488F;      /* the survey-map ink */
+  --contour-soft:  rgba(51, 72, 143, 0.55);
+  --glow:          rgba(51, 72, 143, 0.26);
+
+  /* — functional state (survive the plane flip) — */
+  --success:      #0E6B49;
+  --success-soft: rgba(19, 138, 94, 0.14);
+  --danger:       #A81E23;
+  --danger-soft:  rgba(213, 41, 47, 0.10);
+  --amber:        #D99A3E;
+  --amber-text:   #8A5A0F;
+  --amber-soft:   rgba(217, 154, 62, 0.16);
+
+  /* — shape — */
+  --r-xs: 2px; --r-sm: 4px; --r-md: 6px; --r-lg: 8px;
+
+  /* — elevation — */
+  --shadow-sm: 0 1px 2px -1px rgba(16,19,27,0.06), 0 2px 6px -2px rgba(16,19,27,0.05);
+  --shadow-md: 0 4px 10px -4px rgba(16,19,27,0.09), 0 12px 24px -10px rgba(22,32,60,0.10);
+  --shadow-lg: 0 10px 22px -12px rgba(22,32,60,0.13), 0 24px 44px -24px rgba(22,32,60,0.16);
+  --shadow-glow: 0 8px 30px -10px var(--glow);
+  --ink-ring: 0 0 0 1px var(--ink);               /* Furrow record-card ring */
+
+  /* — type — */
+  --font-display: "Spline Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Anonymous Pro", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* — notebook grid-paper (the "architect" grid) — */
+  --grid: rgba(20,22,27,0.055);
+  --notebook:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 8px 8px;
+  --notebook-40:
+    linear-gradient(rgba(20,22,27,0.07) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(20,22,27,0.07) 1px, transparent 1px) 0 0 / 40px 40px,
+    var(--notebook);
+
+  /* — motion — */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-fast: 150ms; --dur-base: 250ms; --dur-slow: 400ms;
+
+  /* — layout — */
+  --gutter: 40px;
+  --maxw: 1240px;
+  --nav-h: 60px;
+  --panel-h: 640px;   /* locked height for BOTH split panels, every section */
+
+  color-scheme: light;
+}
+
+/* ===== BEFORE — Current GHL: the accent goes tired, the map greys ===== */
+:root[data-plane="before"] {
+  --accent:        #8A8F9C;
+  --accent-hover:  #9aa0ab;
+  --accent-press:  #71757f;
+  --accent-200:    #b7bbc3;
+  --accent-100:    #d1d4da;
+  --accent-50:     #edeef1;
+  --accent-soft:   rgba(138, 143, 156, 0.14);
+  --accent-ghost:  rgba(138, 143, 156, 0.07);
+  --accent-text:   #6c707b;
+  --contour:       #9a9ca2;
+  --contour-soft:  rgba(154, 156, 162, 0.5);
+  --glow:          rgba(138, 143, 156, 0.0);
+}
+
+/* ------------------------------- reset ----------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+input { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+svg { display: block; }
+:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--subtle); border-radius: var(--r-sm); }
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+/* ------------------------- cross-cutting primitives ---------------------- */
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+.mono { font-family: var(--font-mono); }
+.tnum { font-variant-numeric: tabular-nums; }
+.display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+
+/* mono overline / eyebrow with a tone dot */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-weight: 700;
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow::before {
+  content: ""; width: 7px; height: 7px; border-radius: var(--r-xs);
+  background: var(--accent); transition: background var(--dur-base) var(--ease-out);
+}
+
+/* accent word inside a heading */
+.accent { color: var(--accent-text); transition: color var(--dur-base) var(--ease-out); }
+
+/* chips */
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono); font-weight: 700; font-size: 10px;
+  letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+  padding: 2px 7px; border-radius: var(--r-sm);
+  background: var(--paper-3); color: var(--muted);
+}
+.chip--today { background: var(--paper-3); color: var(--muted); }
+.chip--new { background: var(--accent-soft); color: var(--accent-text); }
+.chip--amber { background: var(--amber-soft); color: var(--amber-text); }
+.chip--ok { background: var(--success-soft); color: var(--success); }
+
+/* the "+N new" pill — a centered badge, never a ribbon */
+.pill-new {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--font-mono); font-weight: 700; font-size: 10px;
+  letter-spacing: 0.05em; padding: 2px 8px; border-radius: var(--r-sm);
+  background: var(--accent); color: var(--accent-ink);
+  box-shadow: var(--shadow-sm);
+}
+:root[data-plane="before"] .pill-new { opacity: 0; pointer-events: none; }
+
+/* severity dots */
+.sev-dot { width: 8px; height: 8px; border-radius: var(--r-xs); display: inline-block; }
+.sev-high { background: var(--danger); }
+.sev-med  { background: var(--amber); }
+.sev-low  { background: var(--success); }
+
+/* a plain card on paper */
+.card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* the ink-ring record card (Furrow signature) */
+.ink-card {
+  background: var(--paper-2);
+  border-radius: var(--r-lg);
+  box-shadow: var(--ink-ring), var(--shadow-md);
+  overflow: hidden;
+}
+
+/* grid-paper panel */
+.grid-paper { background-image: var(--notebook); background-color: var(--paper-2); }
+.grid-paper-40 { background-image: var(--notebook-40); background-color: var(--paper-2); }
+
+/* boot / loading */
+.boot {
+  min-height: 100vh; display: grid; place-content: center; gap: 14px;
+  text-align: center; color: var(--muted); font-family: var(--font-mono);
+}
+.boot-spin {
+  width: 26px; height: 26px; margin: 0 auto; border-radius: 50%;
+  border: 2px solid var(--rule-strong); border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

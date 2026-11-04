@@ -1,0 +1,59 @@
+/* ============================================================================
+ * rhythm.css — the scroll-driven background "stage".
+ * A fixed solid tone that CROSS-FADES between sections, with a notebook grid
+ * that fades in/out — so the page breathes between solid and grid treatments
+ * instead of being cut by a hard line. Driven by data-bg on <html>, which the
+ * bg-spy in App.tsx sets as each section crosses the viewport centre:
+ *   hero → paper · overview → grid · contacts → paper · values → grid ·
+ *   tags → warm · lines → grid · workflows → paper · cta → warm.
+ * ========================================================================== */
+
+body { background: var(--paper); }           /* fallback behind the stage */
+.app { background: transparent; }
+
+.bg-stage,
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.bg-stage {
+  z-index: -2;
+  background-color: var(--paper);
+  transition: background-color 750ms var(--ease-out);
+}
+.bg-grid {
+  z-index: -1;
+  opacity: 0;
+  background-image:
+    linear-gradient(rgba(20, 22, 27, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 22, 27, 0.05) 1px, transparent 1px);
+  background-size: 46px 46px;
+  background-position: center top;
+  transition: opacity 750ms var(--ease-out);
+  -webkit-mask-image: radial-gradient(135% 95% at 50% 38%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(135% 95% at 50% 38%, #000 52%, transparent 100%);
+}
+
+/* per-section treatments (data-bg on <html>) */
+:root[data-bg="hero"] .bg-stage,
+:root[data-bg="paper"] .bg-stage { background-color: var(--paper); }
+:root[data-bg="hero"] .bg-grid,
+:root[data-bg="paper"] .bg-grid { opacity: 0; }
+
+:root[data-bg="grid"] .bg-stage { background-color: var(--paper-2); }
+:root[data-bg="grid"] .bg-grid { opacity: 1; }
+
+:root[data-bg="warm"] .bg-stage { background-color: var(--paper-3); }
+:root[data-bg="warm"] .bg-grid { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-stage, .bg-grid { transition: none; }
+}
+
+/* let the stage show through: sections lose their own fills + the divider line */
+.hero { background: transparent; border-bottom: none; }
+.overview,
+.area-section { background-image: none; }
+.area-section + .area-section { border-top: none; }
+.cta { background: transparent; border-top: none; }

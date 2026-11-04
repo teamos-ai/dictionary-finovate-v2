@@ -1,0 +1,443 @@
+/* ============================================================================
+ * Workflows preview — GHL-style workflow map.
+ * BEFORE: a busy, loosely-grouped tangle of grey node-dots.
+ * AFTER:  a clean, connected WF-01 → 07 flow with an interactive detail panel.
+ * All colour via tokens; accent auto-flips grey(before) → Atlas Blue(after).
+ * ========================================================================== */
+
+.wpv-root {
+  container-type: inline-size;
+  width: 100%;
+  max-height: 560px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  color: var(--ink);
+  -webkit-overflow-scrolling: touch;
+}
+
+/* shared header row (eyebrow + tally) */
+.wpv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.wpv-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.wpv-eyebrow svg {
+  color: var(--accent);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.wpv-tally {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--subtle);
+}
+
+/* ------------------------------- BEFORE ---------------------------------- */
+.wpv-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: var(--r-md);
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.wpv-note svg {
+  color: var(--amber);
+  flex: none;
+  margin-top: 1px;
+}
+
+.wpv-tangle {
+  position: relative;
+  min-height: 236px;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.wpv-web {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--rule-strong);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.wpv-cats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wpv-cat {
+  flex: 1 1 128px;
+  min-width: 118px;
+  padding: 9px 10px 11px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--paper-3);
+  box-shadow: var(--shadow-sm);
+}
+.wpv-cat-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.wpv-cat-name {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: var(--ink-2);
+}
+.wpv-cat-n {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--subtle);
+  flex: none;
+}
+.wpv-cat-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 5px;
+  padding-top: 2px;
+  min-height: 20px;
+}
+.wpv-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--subtle);
+  opacity: 0.72;
+  flex: none;
+}
+
+/* -------------------------------- AFTER ---------------------------------- */
+.wpv-after-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+/* the connected rail */
+.wpv-rail {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background-color: var(--paper-2);
+  background-image: var(--notebook);
+}
+.wpv-step {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.wpv-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 11px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+.wpv-card:hover {
+  border-color: var(--rule-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.wpv-card:active {
+  transform: translateY(0);
+}
+.wpv-card.is-active {
+  background: var(--accent-ghost);
+  border-color: transparent;
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);
+}
+
+.wpv-card-ic {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  transition: background var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+.wpv-card.is-active .wpv-card-ic {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.wpv-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.wpv-card-top {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.wpv-card-code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.wpv-card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.wpv-card-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.wpv-card-stage svg {
+  color: var(--subtle);
+  flex: none;
+}
+.wpv-card-go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--subtle);
+  opacity: 0.6;
+  transition: transform var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+.wpv-card:hover .wpv-card-go {
+  color: var(--accent-text);
+  opacity: 1;
+}
+.wpv-card.is-active .wpv-card-go {
+  color: var(--accent-text);
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* the SVG connector between consecutive nodes */
+.wpv-conn {
+  display: flex;
+  justify-content: center;
+  color: var(--accent);
+  opacity: 0.5;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.wpv-conn svg {
+  display: block;
+}
+
+/* the detail panel */
+.wpv-detail {
+  align-self: start;
+  padding: 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+  box-shadow: var(--shadow-sm);
+}
+.wpv-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.wpv-detail-ic {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--dur-base) var(--ease-out);
+}
+.wpv-detail-id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.wpv-detail-code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+.wpv-detail-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.12;
+}
+
+.wpv-stage-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 13px;
+}
+.wpv-stage-row > svg {
+  color: var(--accent-text);
+  flex: none;
+}
+.wpv-stage-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.wpv-stage-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.wpv-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.wpv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wpv-field-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.wpv-field-k svg {
+  color: var(--accent-text);
+  flex: none;
+}
+.wpv-field-v {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  padding-left: 18px;
+}
+
+/* grounding footer */
+.wpv-after-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 10px 12px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--r-md);
+  background: var(--accent-ghost);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.wpv-after-foot svg {
+  color: var(--accent-text);
+  flex: none;
+  margin-top: 1px;
+}
+.wpv-after-foot .tnum {
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+/* two-column once the panel is wide enough (desktop split column) */
+@container (min-width: 520px) {
+  .wpv-after-grid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .wpv-detail {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* graceful fallback where container queries are unsupported */
+@supports not (container-type: inline-size) {
+  .wpv-root {
+    max-height: none;
+  }
+}
