@@ -17,7 +17,15 @@ export function Overview({ lib, plane }: { lib: Library; plane: Plane }) {
       <div className="overview-head">
         <div className="eyebrow">The audit, in five layers</div>
         <h2 className="overview-title">
-          Your whole CRM — <span className="accent">today, and rebuilt.</span>
+          {plane === "before" ? (
+            <>
+              Your CRM, <span className="accent">as it runs today.</span>
+            </>
+          ) : (
+            <>
+              Your CRM, <span className="accent">rebuilt in five layers.</span>
+            </>
+          )}
         </h2>
         <p className="overview-sub">
           <span className="tnum mono">{tot.before}</span> live records today ·{" "}

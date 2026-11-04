@@ -56,7 +56,7 @@ export const AREAS: Area[] = [
   },
   {
     key: "lines",
-    label: "Lines",
+    label: "Pipelines",
     icon: "pipeline",
     objectKey: "pipeline",
     eyebrow: "Pipelines · 6 live",
@@ -65,7 +65,7 @@ export const AREAS: Area[] = [
     subBefore:
       "Generic pipelines and no asset-finance deal flow — deals live in the Ambition mirror, not a board you control.",
     subAfter:
-      "Two purpose-built lines: an 8-stage Asset Finance deal flow and an 8-stage Broker Onboarding journey.",
+      "Two purpose-built pipelines: an 8-stage Asset Finance deal flow and an 8-stage Broker Onboarding journey.",
   },
   {
     key: "workflows",

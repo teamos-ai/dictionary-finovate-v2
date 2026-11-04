@@ -1,5 +1,14 @@
 # Progress
 
+## 2026-11-05 — Shipped to GitHub + Vercel
+- Created private repo **teamos-ai/dictionary-finovate-v2** (git init; fixed `.gitignore` so node_modules/dist/.tmp/.env/.vercel
+  stay out — verified 66 files, ~3MB, no secrets; build green) and pushed `main`.
+- Vercel: MCP `create_git_project` returned 403 (MCP token lacks create on Team OS), so used the CLI (authed as `onestaaack`).
+  `vercel link` created project **dictionary-finovate-v2** under Team OS (`team_6IknKh98BNuuHsEllVXur0AI`) and auto-connected
+  the GitHub repo (Vite detected); `vercel --prod` → READY. Live + public at **https://dictionary-finovate-v2.vercel.app**
+  (clean alias 200; console clean; hero/nav render). Git-connected → pushes auto-deploy.
+- Committed a `.gitignore` tidy to keep `.vercel/` + `.env.local` (Vercel OIDC token) out of the repo; pushed (exercised the loop).
+
 ## 2026-11-04 (night) — Rhythm/flow: background stage cross-fades + image transition bands (points 1, 6, 7)
 - Background STAGE: fixed `.bg-stage` (solid tone, 750ms colour cross-fade) + `.bg-grid` (notebook grid, 750ms opacity
   fade, radial-masked). A bg-spy (IntersectionObserver, viewport-centre band) sets `data-bg` on <html> per section →

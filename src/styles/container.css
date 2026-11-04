@@ -14,20 +14,26 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* RIGHT · the live GoHighLevel screen */
-.split-right .preview {
+/* RIGHT · the live GoHighLevel screen (also the full-width solo + stacked frames) */
+.split-right .preview,
+.solo .preview,
+.stack .preview {
   border: 1px solid var(--rule-strong);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
-.split-right .preview .pane-tab {
+.split-right .preview .pane-tab,
+.solo .preview .pane-tab,
+.stack .preview .pane-tab {
   position: relative;
   padding-left: 32px;
   background: var(--paper-2);
   border-bottom: 1px solid var(--rule);
 }
 /* a green LIVE dot before the GoHighLevel label */
-.split-right .preview .pane-tab::before {
+.split-right .preview .pane-tab::before,
+.solo .preview .pane-tab::before,
+.stack .preview .pane-tab::before {
   content: "";
   position: absolute;
   left: 15px;

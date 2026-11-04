@@ -98,4 +98,18 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
 - **Rhythm/flow DONE** (point 1 + 6/7): a fixed background stage cross-fades tone + grid per section (data-bg via a
   bg-spy), the hard divider line is gone, and an expanding image-gallery transition band sits between each data section
   (client's gen-* + scrape imagery, framed). **All 7 redesign points now addressed.** See `memory/next-actions.md`.
-- **Last updated:** 2026-11-04 (night) by Claude — rhythm/flow
+- **SHIPPED (2026-11-05):** GitHub (private) **teamos-ai/dictionary-finovate-v2** + Vercel (Team OS, git-connected) live at
+  **https://dictionary-finovate-v2.vercel.app** — push to `main` auto-deploys. (Vercel ops via the CLI, not the MCP — it 403s.)
+- **Polish batch v2 DONE (2026-11-05, NOT yet pushed):** (1) all "Lines"→"Pipelines" copy; (2) switcher "Current State"/
+  "Proposed State"; (3) dynamic header — hero `Your Current Ecosystem`/`The Proposed Ecosystem`, overview `Your CRM, as it
+  runs today.`/`…rebuilt in five layers.`; (4) `--maxw` 1240→1560, nav logo 38px ≈ switcher 39px, split widened; (5) Pipelines
+  = full-width preview, NO dictionary (`.solo` branch in AreaPage); (6) Workflows = full-width preview + "Full screen" launcher
+  → **`InfinityBoard`** (pan/zoom/flow-selector/node-click, blueprint theme; `FLOW` now exported from WorkflowsPreview) +
+  dictionary stacked full-width below (`.stack`/`.stack-dict`); (7) Proposed State = WHITE bg + BLUE grid (rhythm.css after-plane
+  overrides win the data-bg tie by source order) + white/blue surfaces (`:root[data-plane="after"]` paper tokens) + the hero
+  survey map flips to white (`Hero.tsx` now passes `paper`/`paper2` to `setColors`). tsc clean, console clean, both planes verified.
+- **OPEN (design calls for Tumai):** the tactile **dictionary drawer stays GREY** on the white/blue proposed plane (kept its
+  "exactly like the example" identity — a grey card-index on a blueprint desk); say if you want a white/blue drawer variant on
+  `after`. Item-6 InfinityBoard is STRUCTURE-first: Broker Onboarding flow is real (WF-01→07), Asset Finance is an empty "soon"
+  lane to be mapped later. Minor: a few folder names in ContactsPreview's folder rail still ellipsis-truncate.
+- **Last updated:** 2026-11-05 by Claude — polish batch v2 (7 items) built + verified, awaiting push

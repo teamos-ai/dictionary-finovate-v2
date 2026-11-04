@@ -1,6 +1,6 @@
 import type { Plane } from "../ecosystem";
 
-/** The magic button — Current GHL ↔ Finance OS. Knob slides via [data-plane] on :root. */
+/** The magic button — Current State ↔ Proposed State. Knob slides via [data-plane] on :root. */
 export function PlaneToggle({
   plane,
   setPlane,
@@ -11,7 +11,7 @@ export function PlaneToggle({
   size?: "md" | "lg";
 }) {
   return (
-    <div className={"toggle" + (size === "lg" ? " toggle--lg" : "")} role="group" aria-label="Switch between the current system and the Finance OS build">
+    <div className={"toggle" + (size === "lg" ? " toggle--lg" : "")} role="group" aria-label="Switch between the current state and the proposed state">
       <span className="toggle-knob" aria-hidden="true" />
       <button
         type="button"
@@ -21,7 +21,7 @@ export function PlaneToggle({
         onClick={() => setPlane("before")}
       >
         <span className="t-dot" aria-hidden="true" />
-        <span>Current&nbsp;GHL</span>
+        <span>Current&nbsp;State</span>
       </button>
       <button
         type="button"
@@ -31,7 +31,7 @@ export function PlaneToggle({
         onClick={() => setPlane("after")}
       >
         <span className="t-dot" aria-hidden="true" />
-        <span>Finance&nbsp;OS</span>
+        <span>Proposed&nbsp;State</span>
       </button>
     </div>
   );

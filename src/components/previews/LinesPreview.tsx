@@ -175,7 +175,7 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
         <div className="lpv-note">
           <Icon name="warn" size={15} />
           <span>
-            No asset-finance deal pipeline and no broker-onboarding line — deals live
+            No asset-finance deal pipeline and no broker-onboarding pipeline — deals live
             in the Ambition mirror, not a board you control.
           </span>
         </div>
@@ -256,7 +256,7 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
         <Icon name="dot" size={14} />
         <span>
           <b>{stages.length}</b> stages
-          {proposed ? " · proposed line" : " · live line"}
+          {proposed ? " · proposed pipeline" : " · live pipeline"}
           {isBroker ? " · each stage wired to a tag + workflow" : ""} · sample cards
         </span>
       </div>

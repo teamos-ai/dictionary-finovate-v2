@@ -28,7 +28,7 @@ const CATEGORY_ORDER = [
 
 /* The proposed partner-onboarding flow. Trigger + Action are the exact spec
  * texts; Stop surfaces the exit/guard already written into each Action. */
-interface FlowNode {
+export interface FlowNode {
   code: string;
   title: string;
   icon: string;
@@ -37,7 +37,7 @@ interface FlowNode {
   action: string;
   stop: string;
 }
-const FLOW: FlowNode[] = [
+export const FLOW: FlowNode[] = [
   {
     code: "WF-01",
     title: "Enquiry capture",

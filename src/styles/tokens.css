@@ -83,7 +83,7 @@
 
   /* — layout — */
   --gutter: 40px;
-  --maxw: 1240px;
+  --maxw: 1560px;
   --nav-h: 60px;
   --panel-h: 640px;   /* locked height for BOTH split panels, every section */
 
@@ -104,6 +104,21 @@
   --contour:       #9a9ca2;
   --contour-soft:  rgba(154, 156, 162, 0.5);
   --glow:          rgba(138, 143, 156, 0.0);
+}
+
+/* ===== AFTER — Proposed State: the paper turns to white engineering graph ======
+ * Blueprint signal — on the proposed plane the warm surveyor's paper is replaced
+ * by a clean WHITE substrate with BLUE grid lines (see rhythm.css for the stage +
+ * grid), and every surface cools to white + blue-tinted wells and rules. Ink stays
+ * dark for contrast; the Atlas-Blue accent is already the default. This is the
+ * "you're in the new state" cue Tumai asked for. */
+:root[data-plane="after"] {
+  --paper:        #FFFFFF;
+  --paper-2:      #FFFFFF;   /* cards / surfaces go pure white */
+  --paper-3:      #EEF3FB;   /* wells, seg tracks → faint blue */
+  --paper-sunk:   #E3EBF8;
+  --rule:         #D8E2F4;   /* blue hairline */
+  --rule-strong:  #C2D0EA;
 }
 
 /* ------------------------------- reset ----------------------------------- */

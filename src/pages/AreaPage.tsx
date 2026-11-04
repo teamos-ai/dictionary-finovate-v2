@@ -1,8 +1,9 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { Library } from "../types";
 import { byObject, isProposed, itemsOnPlane, type Plane } from "../ecosystem";
 import type { Area } from "../nav";
 import { DictionaryDrawer } from "../components/DictionaryDrawer";
+import { InfinityBoard } from "../components/InfinityBoard";
 import { Icon } from "../components/Icon";
 import { ContactsPreview } from "../components/previews/ContactsPreview";
 import { ValuesPreview } from "../components/previews/ValuesPreview";
@@ -40,6 +41,36 @@ export function AreaPage({
   const all = useMemo(() => byObject(lib.items, area.objectKey), [lib, area.objectKey]);
   const onPlane = useMemo(() => itemsOnPlane(all, plane), [all, plane]);
   const newCount = all.filter(isProposed).length;
+  const [boardOpen, setBoardOpen] = useState(false);
+
+  const isPipeline = area.objectKey === "pipeline"; // full-width, no dictionary
+  const isWorkflow = area.objectKey === "workflow"; // full-width preview + stacked dictionary
+
+  /* the GoHighLevel preview panel; the workflow area gets a full-screen launcher */
+  const previewCard = (expandable: boolean) => (
+    <div className="preview card">
+      <div className="pane-tab">
+        <Icon name={area.icon} size={15} /> GoHighLevel · {area.label}
+        {plane === "after" && newCount > 0 && <span className="pill-new">+{newCount} new</span>}
+        {expandable && (
+          <button type="button" className="pane-expand" onClick={() => setBoardOpen(true)}>
+            <Icon name="expand" size={14} /> Full screen
+          </button>
+        )}
+      </div>
+      <div className="preview-body">
+        <AreaPreview area={area} lib={lib} plane={plane} />
+      </div>
+    </div>
+  );
+
+  const dictionary = (
+    <DictionaryDrawer
+      items={onPlane}
+      label={area.label}
+      newCount={plane === "after" ? newCount : 0}
+    />
+  );
 
   return (
     <section id={area.key} className="page area-section">
@@ -51,27 +82,29 @@ export function AreaPage({
         <p className="page-sub">{plane === "before" ? area.subBefore : area.subAfter}</p>
         <div className="page-flag mono">
           <span className={"sev-dot " + (plane === "before" ? "sev-high" : "sev-low")} />
-          {plane === "before" ? "Showing what Finovate runs today" : "Showing the proposed Finance OS build"}
+          {plane === "before" ? "Showing the current state" : "Showing the proposed state"}
         </div>
       </header>
 
-      <div className="split wrap">
-        <section className="split-left">
-          <DictionaryDrawer items={onPlane} label={area.label} newCount={plane === "after" ? newCount : 0} />
-        </section>
+      {isPipeline ? (
+        /* Pipelines — one full-width preview, current vs proposed via the toggle */
+        <div className="solo wrap">{previewCard(false)}</div>
+      ) : isWorkflow ? (
+        /* Workflows — full-width preview (with the infinity-board launcher), the
+         * dictionary stacked full-width beneath it */
+        <div className="stack wrap">
+          {previewCard(true)}
+          <section className="stack-dict">{dictionary}</section>
+        </div>
+      ) : (
+        /* Everything else — the 50-50 split: dictionary | live preview */
+        <div className="split wrap">
+          <section className="split-left">{dictionary}</section>
+          <section className="split-right">{previewCard(false)}</section>
+        </div>
+      )}
 
-        <section className="split-right">
-          <div className="preview card">
-            <div className="pane-tab">
-              <Icon name={area.icon} size={15} /> GoHighLevel · {area.label}
-              {plane === "after" && newCount > 0 && <span className="pill-new">+{newCount} new</span>}
-            </div>
-            <div className="preview-body">
-              <AreaPreview area={area} lib={lib} plane={plane} />
-            </div>
-          </div>
-        </section>
-      </div>
+      {boardOpen && <InfinityBoard onClose={() => setBoardOpen(false)} />}
     </section>
   );
 }

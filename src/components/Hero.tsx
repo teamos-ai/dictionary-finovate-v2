@@ -5,8 +5,9 @@ import { PlaneToggle } from "./PlaneToggle";
 import { Icon } from "./Icon";
 
 const CONTOUR: Record<Plane, string> = { before: "#9a9ca2", after: "#33488f" };
-const PAPER = "#F5F3EC";
-const PAPER2 = "#FCFBF7";
+// the proposed plane turns the survey paper white (blueprint), matching the page
+const PAPER: Record<Plane, string> = { before: "#F5F3EC", after: "#FFFFFF" };
+const PAPER2: Record<Plane, string> = { before: "#FCFBF7", after: "#FFFFFF" };
 const INK = "#14161B";
 
 export function Hero({ plane, setPlane }: { plane: Plane; setPlane: (p: Plane) => void }) {
@@ -18,8 +19,8 @@ export function Hero({ plane, setPlane }: { plane: Plane; setPlane: (p: Plane) =
   useEffect(() => {
     if (!host.current || !cv.current) return;
     ctrl.current = createContourMap(cv.current, lp.current, host.current, {
-      paper: PAPER,
-      paper2: PAPER2,
+      paper: PAPER[plane],
+      paper2: PAPER2[plane],
       ink: INK,
       contour: CONTOUR[plane],
     });
@@ -28,7 +29,11 @@ export function Hero({ plane, setPlane }: { plane: Plane; setPlane: (p: Plane) =
   }, []);
 
   useEffect(() => {
-    ctrl.current?.setColors({ contour: CONTOUR[plane] });
+    ctrl.current?.setColors({
+      paper: PAPER[plane],
+      paper2: PAPER2[plane],
+      contour: CONTOUR[plane],
+    });
   }, [plane]);
 
   return (
@@ -36,22 +41,28 @@ export function Hero({ plane, setPlane }: { plane: Plane; setPlane: (p: Plane) =
       <canvas className="hero-map" ref={cv} aria-hidden="true" />
       <canvas className="hero-loupe" ref={lp} aria-hidden="true" />
       <div className="hero-inner">
-        <div className="eyebrow">Finovate · GoHighLevel ecosystem audit</div>
+        <div className="eyebrow">{plane === "before" ? "Current State" : "Proposed State"}</div>
         <h1 className="hero-title">
-          Inspect the map.
-          <br />
-          See the system <span className="accent">you should run.</span>
+          {plane === "before" ? (
+            <>
+              Your Current <span className="accent">Ecosystem</span>
+            </>
+          ) : (
+            <>
+              The Proposed <span className="accent">Ecosystem</span>
+            </>
+          )}
         </h1>
         <p className="hero-sub">
-          Every field, tag, value, line and flow in your GoHighLevel — and the Finance&nbsp;OS
-          ecosystem it should be. Move the loupe over the map. Then flip the switch.
+          Every field, tag, value, pipeline and flow in your GoHighLevel — and the ecosystem it
+          should be. Move the loupe over the map. Then flip the switch.
         </p>
         <div className="hero-actions">
           <PlaneToggle plane={plane} setPlane={setPlane} size="lg" />
         </div>
         <div className="hero-cue mono">
           <span className={"cue-dot " + (plane === "before" ? "is-before" : "is-after")} />
-          {plane === "before" ? "You're looking at Finovate today" : "You're looking at the Finance OS build"}
+          {plane === "before" ? "You're looking at the current state" : "You're looking at the proposed state"}
         </div>
         <a className="hero-scroll" href="#contacts" aria-label="Start the audit">
           <Icon name="chevdown" size={18} />

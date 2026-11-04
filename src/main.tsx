@@ -13,6 +13,7 @@ import "./styles/container.css";
 import "./styles/drawer.css";
 import "./styles/rhythm.css";
 import "./styles/section-band.css";
+import "./styles/infinity-board.css";
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
