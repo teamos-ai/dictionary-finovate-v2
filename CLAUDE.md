@@ -112,7 +112,7 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   "exactly like the example" identity — a grey card-index on a blueprint desk); say if you want a white/blue drawer variant on
   `after`. Item-6 InfinityBoard is STRUCTURE-first: Broker Onboarding flow is real (WF-01→07), Asset Finance is an empty "soon"
   lane to be mapped later. Minor: a few folder names in ContactsPreview's folder rail still ellipsis-truncate.
-- **Design round 3 DONE in code (2026-11-05, NOT yet pushed; final VISUAL pass pending):** (1) removed EVERY coloured
+- **Design round 3 PUSHED + DEPLOYED (2026-11-05, `9450cab`; final VISUAL pass still owed — see below):** (1) removed EVERY coloured
   left-accent banner — the `inset 2–3px 0 0 <accent>` bars in preview-contacts/values + the `border-left` accents in
   preview-tags; state now shown by tinted bg / full border / shadow. **Design rule: never use a left-accent bar again**
   (see global memory `no-left-accent-banner`). (2) Dictionary category tabs = a **full colour system** — `hueFor()` in
@@ -128,4 +128,4 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   throttled), so the white/blue + plain-white-workflow backgrounds and the folder/tag aesthetics weren't screenshot-checked.
   Do a visible-pane pass (both planes) before trusting the look. Folder VARIATIONS: Tumai asked to "run it past me" + is
   sending brand images/gradients to drop into the folders (swap into `image=` / the recipes when they arrive).
-- **Last updated:** 2026-11-05 by Claude — design round 3 (4 items) built + tsc/structural-verified, awaiting visual pass + push
+- **Last updated:** 2026-11-05 by Claude — design round 3 (4 items) pushed (`9450cab`) + auto-deployed; visual pass still owed

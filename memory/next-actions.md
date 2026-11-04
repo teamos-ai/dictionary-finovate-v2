@@ -1,9 +1,9 @@
 # Next Actions (read first to resume)
 
-**State:** Design round **3** (4 items) is BUILT in code + tsc/structural-verified, **NOT yet pushed** — a final VISUAL
-pass is owed (the Browser pane was hidden → background page throttles the IntersectionObserver + CSS transitions, so the
-theme backgrounds + folder/tag aesthetics weren't screenshot-checked). Prior **v2** (7 items) is live at
-**https://dictionary-finovate-v2.vercel.app** (git-connected → a push auto-deploys). `npm run dev` → :5297.
+**State:** Design round **3** (4 items) is BUILT + tsc/structural-verified + **PUSHED (`9450cab`) + DEPLOYED** (prod
+`dpl_E6Nu…` READY) — live at **https://dictionary-finovate-v2.vercel.app**. A final VISUAL pass is still OWED: Tumai pushed
+before it could be screenshot-checked (the Browser pane was hidden → background page throttles the IntersectionObserver +
+CSS transitions). Eyeball both planes on the live URL (theme backgrounds + folder/tag look). `npm run dev` → :5297.
 
 **Round 3 (2026-11-05) — all 4 done in code:**
 1. ✅ Removed EVERY coloured LEFT-ACCENT banner (preview-contacts/values `inset 2–3px 0 0` bars + preview-tags `border-left`).
