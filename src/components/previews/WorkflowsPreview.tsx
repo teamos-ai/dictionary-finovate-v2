@@ -26,20 +26,6 @@ const CATEGORY_ORDER = [
   "Other",
 ];
 
-function hashInt(id: string, range: number): number {
-  let h = 0;
-  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
-  return Math.abs(h) % range;
-}
-
-const WEB_PATHS = [
-  "M2,14 C28,4 36,38 64,22 S92,10 99,30",
-  "M1,40 C22,48 44,20 60,42 S86,54 99,40",
-  "M6,56 C30,44 40,60 68,48 S90,56 98,18",
-  "M3,24 C34,30 50,8 72,30 S88,40 99,52",
-  "M10,8 C26,26 54,26 70,10 S90,22 97,8",
-];
-
 export function WorkflowsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
   const before = useMemo(() => {
     const built = byObject(lib.items, "workflow").filter(isToday);
@@ -82,27 +68,8 @@ export function WorkflowsPreview({ lib, plane }: { lib: Library; plane: Plane })
             </span>
           </div>
 
-          <div className="wpv-tangle">
-            <svg className="wpv-web" viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true">
-              {WEB_PATHS.map((d, i) => (
-                <path key={i} d={d} vectorEffect="non-scaling-stroke" />
-              ))}
-            </svg>
-            <div className="wpv-cats">
-              {before.groups.map((g) => (
-                <div className="wpv-cat" key={g.category}>
-                  <div className="wpv-cat-h">
-                    <span className="wpv-cat-name">{g.category}</span>
-                    <span className="wpv-cat-n tnum">{g.items.length}</span>
-                  </div>
-                  <div className="wpv-cat-dots">
-                    {g.items.map((it) => (
-                      <span className="wpv-dot" key={it.id} style={{ marginTop: hashInt(it.id, 11) + "px" }} />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="wpv-boardwrap">
+            <InfinityBoard mode="inline" />
           </div>
         </div>
       </div>

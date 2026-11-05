@@ -45,7 +45,7 @@ export function CTA() {
           <div className="cta-actions">
             <a
               className="btn btn-primary"
-              href="https://start.onestaaack.ai/widget/bookings/lets-chat-os"
+              href="https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG"
               target="_blank"
               rel="noopener noreferrer"
             >
