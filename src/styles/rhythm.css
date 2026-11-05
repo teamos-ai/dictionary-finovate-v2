@@ -66,23 +66,21 @@ body { background: var(--paper); }           /* fallback behind the stage */
 :root[data-bg="plain"] .bg-grid { opacity: 0; }
 
 /* ===== Proposed State — white engineering graph paper ========================
- * On the AFTER plane the stage goes WHITE and the grid switches to BLUE lines,
- * shown at all times (overriding the per-section data-bg rhythm above) so the
- * whole proposed state reads as an Officeworks-style blueprint — the strongest
- * "you're in the new state" cue. These rules sit LAST so they win the (0,3,0)
- * specificity tie with every data-bg treatment (plain included) by source order. */
+ * On the AFTER plane the stage goes WHITE. The blue grid follows the SAME
+ * per-section rhythm as the paper plane — hidden below the fold (hero / overview
+ * / Contact Fields) and fading in only on the grid sections later in the scroll
+ * (#values · #tags · #lines). This rule sets the grid's BLUE appearance ONLY;
+ * opacity is left to the data-bg rhythm above, so the fold stays pure white and
+ * the hero fades gradually into white. */
 :root[data-plane="after"] .bg-stage { background-color: #FFFFFF; }
 :root[data-plane="after"] .bg-grid {
-  opacity: 1;
-  /* gentle, soft blue — easy on the eyes */
+  /* gentle, soft blue — easy on the eyes; shown only on data-bg="grid" sections */
   background-image:
     linear-gradient(rgba(51, 72, 143, 0.11) 1px, transparent 1px),
     linear-gradient(90deg, rgba(51, 72, 143, 0.11) 1px, transparent 1px);
   -webkit-mask-image: radial-gradient(150% 110% at 50% 34%, #000 62%, transparent 100%);
   mask-image: radial-gradient(150% 110% at 50% 34%, #000 62%, transparent 100%);
 }
-/* …but the Workflows section keeps NO grid even on the proposed plane (0,4,0 > 0,3,0). */
-:root[data-plane="after"][data-bg="plain"] .bg-grid { opacity: 0; }
 
 /* ===== Fold transition — the hero's contour map fades GRADUALLY (≈280px) into
  * the plain fold backdrop (warm paper on Current, white on Proposed). The
