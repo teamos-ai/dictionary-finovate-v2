@@ -62,7 +62,7 @@ body { background: var(--paper); }           /* fallback behind the stage */
  * with a gridded page, and opening the full-screen board then feels like stepping
  * onto the drafting grid. Defined BEFORE the proposed-plane block so the after
  * white stage below still wins for this section too (equal specificity → order). */
-:root[data-bg="plain"] .bg-stage { background-color: var(--paper); }
+:root[data-bg="plain"] .bg-stage { background-color: #ffffff; }
 :root[data-bg="plain"] .bg-grid { opacity: 0; }
 
 /* ===== Proposed State — white engineering graph paper ========================
@@ -74,9 +74,10 @@ body { background: var(--paper); }           /* fallback behind the stage */
 :root[data-plane="after"] .bg-stage { background-color: #FFFFFF; }
 :root[data-plane="after"] .bg-grid {
   opacity: 1;
+  /* gentle, soft blue — easy on the eyes */
   background-image:
-    linear-gradient(rgba(51, 72, 143, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(51, 72, 143, 0.16) 1px, transparent 1px);
+    linear-gradient(rgba(51, 72, 143, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 72, 143, 0.11) 1px, transparent 1px);
   -webkit-mask-image: radial-gradient(150% 110% at 50% 34%, #000 62%, transparent 100%);
   mask-image: radial-gradient(150% 110% at 50% 34%, #000 62%, transparent 100%);
 }

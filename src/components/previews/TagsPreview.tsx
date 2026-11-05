@@ -320,6 +320,7 @@ export function TagsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
                   }
                 >
                   {collide && <span className="tpv-risk-dot" aria-hidden="true" />}
+                  <Icon name="tag" size={11} className="tpv-chip-ic" />
                   <Hl text={t.name} q={q} />
                 </span>
               );
@@ -391,7 +392,7 @@ export function TagsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
                             onClick={() => setPinned((p) => (p === t.id ? null : t.id))}
                             title={hintFor(t)}
                           >
-                            {isNew && <Icon name="sparkle" size={11} />}
+                            <Icon name="tag" size={11} className="tpv-chip-ic" />
                             <Hl text={t.name} q={q} />
                           </button>
                         );

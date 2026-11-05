@@ -155,9 +155,9 @@
 
 /* full-width layouts: solo (pipelines, no dictionary) + stacked (workflows) */
 .solo { padding-bottom: 76px; }
-.solo .preview { height: clamp(620px, 86vh, 1040px); flex: none; }
+.solo .preview { height: clamp(580px, 82vh, 920px); flex: none; }
 .stack { display: flex; flex-direction: column; gap: 20px; padding-bottom: 76px; }
-.stack .preview { height: clamp(620px, 86vh, 1040px); flex: none; }
+.stack .preview { height: clamp(580px, 82vh, 920px); flex: none; }
 .stack-dict {
   display: flex; flex-direction: column; height: var(--panel-h); min-height: 0;
   border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-sm);

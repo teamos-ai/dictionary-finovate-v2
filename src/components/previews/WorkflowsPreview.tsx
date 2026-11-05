@@ -5,13 +5,15 @@ import { Icon } from "../Icon";
 
 /* ============================================================================
  * Workflows — a GoHighLevel-style WORKFLOW MAP.
- *   BEFORE : the 62 live workflows as a busy, loosely-grouped tangle of dots.
- *   AFTER  : the proposed partner-onboarding automation — a clean, connected
- *            7-step flow (WF-01 → WF-07). Click a node for Trigger/Action/Stop.
- * Accent auto-flips grey(before) → Atlas Blue(after); AFTER is the orchestration.
+ *   BEFORE : the live workflows as a busy, loosely-grouped tangle of dots.
+ *   AFTER  : the proposed partner-onboarding automation — ONE container: a
+ *            connected WF-01 → 07 flow; click a step to expand its
+ *            Trigger / Action / Stop inline (no side panel). The full board
+ *            (every node, pan/zoom) lives behind the "Full screen" button.
+ * Accent auto-flips grey(before) → Atlas Blue(after).
  * ========================================================================== */
 
-/* The real category spine for the 62 live workflows (BEFORE). */
+/* The real category spine for the live workflows (BEFORE). */
 const CATEGORY_ORDER = [
   "Ambition Cloud Bridge",
   "B2C Lifecycle",
@@ -26,8 +28,7 @@ const CATEGORY_ORDER = [
   "Other",
 ];
 
-/* The proposed partner-onboarding flow. Trigger + Action are the exact spec
- * texts; Stop surfaces the exit/guard already written into each Action. */
+/* The proposed partner-onboarding flow. */
 export interface FlowNode {
   code: string;
   title: string;
@@ -127,7 +128,7 @@ const WEB_PATHS = [
 ];
 
 export function WorkflowsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
-  const [sel, setSel] = useState(0);
+  const [sel, setSel] = useState(0); // -1 = none expanded
 
   const before = useMemo(() => {
     const built = byObject(lib.items, "workflow").filter(isToday);
@@ -149,8 +150,6 @@ export function WorkflowsPreview({ lib, plane }: { lib: Library; plane: Plane })
     return { groups, total: built.length };
   }, [lib]);
 
-  const active = FLOW[sel];
-
   return (
     <div className="wpv-root">
       {plane === "before" ? (
@@ -168,18 +167,13 @@ export function WorkflowsPreview({ lib, plane }: { lib: Library; plane: Plane })
           <div className="wpv-note">
             <Icon name="warn" size={15} />
             <span>
-              Dozens of workflows, many triggered by the fragile tag names — so a
-              typo quietly stops the journey.
+              Dozens of workflows, many triggered by the fragile tag names — so a typo quietly
+              stops the journey.
             </span>
           </div>
 
           <div className="wpv-tangle">
-            <svg
-              className="wpv-web"
-              viewBox="0 0 100 62"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
+            <svg className="wpv-web" viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true">
               {WEB_PATHS.map((d, i) => (
                 <path key={i} d={d} vectorEffect="non-scaling-stroke" />
               ))}
@@ -194,11 +188,7 @@ export function WorkflowsPreview({ lib, plane }: { lib: Library; plane: Plane })
                   </div>
                   <div className="wpv-cat-dots">
                     {g.items.map((it) => (
-                      <span
-                        className="wpv-dot"
-                        key={it.id}
-                        style={{ marginTop: hashInt(it.id, 11) + "px" }}
-                      />
+                      <span className="wpv-dot" key={it.id} style={{ marginTop: hashInt(it.id, 11) + "px" }} />
                     ))}
                   </div>
                 </div>
@@ -216,16 +206,17 @@ export function WorkflowsPreview({ lib, plane }: { lib: Library; plane: Plane })
             <span className="wpv-tally tnum">7 workflows · WF-01 → 07</span>
           </div>
 
-          <div className="wpv-after-grid">
-            {/* the orchestrated rail */}
-            <div className="wpv-rail">
-              {FLOW.map((n, i) => (
+          {/* ONE container: the connected flow; click a step to expand it inline */}
+          <div className="wpv-rail">
+            {FLOW.map((n, i) => {
+              const on = sel === i;
+              return (
                 <div className="wpv-step" key={n.code}>
                   <button
                     type="button"
-                    className={"wpv-card" + (sel === i ? " is-active" : "")}
-                    aria-pressed={sel === i}
-                    onClick={() => setSel(i)}
+                    className={"wpv-card" + (on ? " is-active" : "")}
+                    aria-expanded={on}
+                    onClick={() => setSel(on ? -1 : i)}
                   >
                     <span className="wpv-card-ic">
                       <Icon name={n.icon} size={17} />
@@ -240,21 +231,37 @@ export function WorkflowsPreview({ lib, plane }: { lib: Library; plane: Plane })
                       </span>
                     </span>
                     <span className="wpv-card-go">
-                      <Icon name="chevron" size={14} />
+                      <Icon name="chevdown" size={15} className={"wpv-caret" + (on ? " open" : "")} />
                     </span>
                   </button>
+
+                  {on && (
+                    <div className="wpv-card-detail">
+                      <div className="wpv-field">
+                        <div className="wpv-field-k">
+                          <Icon name="bolt" size={11} /> Trigger
+                        </div>
+                        <div className="wpv-field-v">{n.trigger}</div>
+                      </div>
+                      <div className="wpv-field">
+                        <div className="wpv-field-k">
+                          <Icon name="layers" size={11} /> Action
+                        </div>
+                        <div className="wpv-field-v">{n.action}</div>
+                      </div>
+                      <div className="wpv-field">
+                        <div className="wpv-field-k">
+                          <Icon name="check" size={11} /> Stop
+                        </div>
+                        <div className="wpv-field-v">{n.stop}</div>
+                      </div>
+                    </div>
+                  )}
 
                   {i < FLOW.length - 1 && (
                     <span className="wpv-conn" aria-hidden="true">
                       <svg width="22" height="30" viewBox="0 0 22 30" fill="none">
-                        <line
-                          x1="11"
-                          y1="0"
-                          x2="11"
-                          y2="21"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                        />
+                        <line x1="11" y1="0" x2="11" y2="21" stroke="currentColor" strokeWidth="2" />
                         <path
                           d="M5 19.5 L11 27 L17 19.5"
                           stroke="currentColor"
@@ -266,55 +273,15 @@ export function WorkflowsPreview({ lib, plane }: { lib: Library; plane: Plane })
                     </span>
                   )}
                 </div>
-              ))}
-            </div>
-
-            {/* the detail panel for the selected node */}
-            <aside className="wpv-detail" aria-live="polite">
-              <div className="wpv-detail-head">
-                <span className="wpv-detail-ic">
-                  <Icon name={active.icon} size={18} />
-                </span>
-                <span className="wpv-detail-id">
-                  <span className="wpv-detail-code">{active.code}</span>
-                  <span className="wpv-detail-title">{active.title}</span>
-                </span>
-              </div>
-
-              <div className="wpv-stage-row">
-                <Icon name="pipeline" size={12} />
-                <span className="wpv-stage-label">Broker onboarding</span>
-                <span className="wpv-stage-chip">{active.stage}</span>
-              </div>
-
-              <div className="wpv-fields">
-                <div className="wpv-field">
-                  <div className="wpv-field-k">
-                    <Icon name="bolt" size={12} /> Trigger
-                  </div>
-                  <div className="wpv-field-v">{active.trigger}</div>
-                </div>
-                <div className="wpv-field">
-                  <div className="wpv-field-k">
-                    <Icon name="layers" size={12} /> Action
-                  </div>
-                  <div className="wpv-field-v">{active.action}</div>
-                </div>
-                <div className="wpv-field">
-                  <div className="wpv-field-k">
-                    <Icon name="check" size={12} /> Stop
-                  </div>
-                  <div className="wpv-field-v">{active.stop}</div>
-                </div>
-              </div>
-            </aside>
+              );
+            })}
           </div>
 
           <div className="wpv-after-foot">
             <Icon name="link" size={13} />
             <span>
-              Plus your <span className="tnum">{before.total}</span> existing
-              workflows, rebuilt to fire on structure — not spelling.
+              Plus your <span className="tnum">{before.total}</span> existing workflows, rebuilt to
+              fire on structure — not spelling. Open <b>Full screen</b> for the whole board.
             </span>
           </div>
         </div>

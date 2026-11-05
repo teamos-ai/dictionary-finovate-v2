@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-height: 560px;
+  height: 100%;
   min-height: 0;
   font-family: var(--font-mono);
   color: var(--ink);
@@ -344,10 +344,13 @@ button.tpv-chip {
   border-color: var(--accent-ghost);
   box-shadow: 0 0 0 1px var(--accent-ghost);
 }
-.tpv-chip.is-new > svg {
+.tpv-chip > svg { flex: 0 0 auto; }
+.tpv-chip.is-new > svg,
+.tpv-chip.is-new .tpv-chip-ic {
   color: var(--accent);
   flex: 0 0 auto;
 }
+.tpv-chip.is-muted .tpv-chip-ic { color: var(--subtle); opacity: 0.85; }
 button.tpv-chip:hover {
   transform: translateY(-1px);
   box-shadow: 0 0 0 1px var(--accent-soft), var(--shadow-sm);

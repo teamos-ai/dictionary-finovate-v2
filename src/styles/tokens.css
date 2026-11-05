@@ -85,7 +85,7 @@
   --gutter: 40px;
   --maxw: 1560px;
   --nav-h: 60px;
-  --panel-h: clamp(560px, 80vh, 900px);   /* big enough to fill most of a 16:10 screen when scrolled to */
+  --panel-h: clamp(540px, 70vh, 760px);   /* split panels: big, but sized so content fills (no dead space) */
 
   color-scheme: light;
 }

@@ -10,7 +10,7 @@ import { Overview } from "./components/Overview";
 import { AreaPage } from "./pages/AreaPage";
 import { CTA } from "./components/CTA";
 import { Icon } from "./components/Icon";
-import { SectionBand } from "./components/SectionBand";
+import { CustomerMarquee } from "./components/CustomerMarquee";
 
 const NAV_H = 60;
 
@@ -24,14 +24,6 @@ const BG_MAP: [string, string][] = [
   ["#lines", "grid"],
   ["#workflows", "plain"],
   [".cta", "warm"],
-];
-
-/** Imagery for the transition band after each data section (the client's own assets). */
-const BANDS: string[][] = [
-  ["documents.webp", "team.webp", "comparison.webp"], // contacts → values
-  ["team.webp", "comparison.webp", "car.webp"], // values → tags
-  ["keys.webp", "car.webp", "boat.webp"], // tags → lines
-  ["boat.webp", "cover-navy.webp", "keys.webp"], // lines → workflows
 ];
 
 /** Cross-fade the fixed background stage as each section crosses the viewport centre. */
@@ -169,9 +161,7 @@ export default function App() {
         {AREAS.map((a, i) => (
           <Fragment key={a.key}>
             <AreaPage lib={lib} plane={plane} area={a} />
-            {i < AREAS.length - 1 && (
-              <SectionBand eyebrow={`Next · ${AREAS[i + 1].label}`} images={BANDS[i]} />
-            )}
+            {i < AREAS.length - 1 && <CustomerMarquee delay={-i * 18} />}
           </Fragment>
         ))}
         <CTA />

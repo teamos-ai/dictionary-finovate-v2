@@ -8,12 +8,19 @@
 .wpv-root {
   container-type: inline-size;
   width: 100%;
-  max-height: 560px;
+  height: 100%;
   overflow: auto;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-mono);
   color: var(--ink);
   -webkit-overflow-scrolling: touch;
 }
+/* the active pane fills the (tall) preview so there's no dead space below it */
+.wpv-before,
+.wpv-after { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.wpv-head { flex: 0 0 auto; }
+.wpv-after-foot { flex: 0 0 auto; }
 
 /* shared header row (eyebrow + tally) */
 .wpv-head {
@@ -66,6 +73,7 @@
 
 .wpv-tangle {
   position: relative;
+  flex: 1;
   min-height: 236px;
   padding: 12px;
   border: 1px solid var(--rule);
@@ -146,11 +154,14 @@
   gap: 14px;
 }
 
-/* the connected rail */
+/* the connected rail — ONE container; fills the panel, steps spread to the edges */
 .wpv-rail {
   display: flex;
   flex-direction: column;
-  padding: 14px 12px;
+  justify-content: space-between;
+  flex: 1;
+  min-height: 0;
+  padding: 16px 14px;
   border: 1px solid var(--rule);
   border-radius: var(--r-lg);
   background-color: var(--paper-2);
@@ -269,6 +280,29 @@
   color: var(--accent-text);
   opacity: 1;
   transform: translateX(2px);
+}
+
+/* the chevron caret + the inline detail that opens under a step (one container) */
+.wpv-caret { transition: transform var(--dur-fast) var(--ease-out); }
+.wpv-caret.open { transform: rotate(180deg); }
+.wpv-card-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 8px 0 2px;
+  padding: 13px 15px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+  box-shadow: var(--shadow-sm);
+  animation: wpv-detail-in var(--dur-base) var(--ease-out);
+}
+@keyframes wpv-detail-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wpv-card-detail { animation: none; }
 }
 
 /* the SVG connector between consecutive nodes */
