@@ -222,12 +222,21 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   leak), 7 nodes each.
 - **Booking button (2026-11-05, `d7dfc92`):** the CTA now points to **https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG**
   (was `.../widget/bookings/lets-chat-os`). It is the only button in the CTA.
-- **▶ Focus now:** validating the CURRENT-STATE data before it's finalised in the audit. The UI/design is shipped + stable
-  (rounds 1–8 + #3 + booking all live); the open work is DATA accuracy, not layout.
-- **▶ Next step:** await two inputs, then reconcile them into the current-state data (`public/library.json` + the preview panels):
-  (1) Tumai's answers from a Codex interview (key questions); (2) an AI agent's pass through the live GHL CRM verifying the
-  current-state setup is configured correctly. We have that info before the current-state data goes into the audit.
-- **Don't:** finalise/trust the current-state data before the CRM-agent verification lands; commit/push/deploy new work without
-  Tumai's OK; touch `../audit-finovate/`.
-- **Open question:** none blocking on design (it's settled). Data accuracy of the current state is pending the two inputs above.
-- **Last updated:** 2026-11-05 by Claude — /save checkpoint: #3 + booking shipped (`d7dfc92`), deploy READY; next focus = current-state DATA validation (Codex interview + CRM agent) before it enters the audit.
+- **▶ Focus now:** the CRM-agent verification landed and its data is now IN the Current plane. UI/design stable; current-state
+  DATA reconciled + two new Current-only sections added. Awaiting Tumai's OK to push/deploy.
+- **▶ CRM verification (2026-11-05):** read-only live-GHL pass done. Frozen read-only dossier at
+  `~/Documents/ChatGPT/Finovate/verification-2026-11-05/` (CURRENT-STATE-VERIFICATION / -DEEP-CAPTURE / -FLOW-BUILDS,
+  OWNER-MANUAL-REVIEW-NOTES, CLI-FIREBASE-CONNECTION-BRIEFING, 22 owner screenshots, config snapshots). Source-of-truth,
+  `chmod a-w` — do NOT edit. Full method/findings in memory `[[audit-finovate-engagement]]`.
+- **▶ Data moved into Current (commit `ba19746`, LOCAL, NOT pushed):** deduped custom_object 226→199 (27 duplicate
+  `custom_objects.application.*` fieldKeys); rewrote each section's Current `subBefore` to the real findings + added
+  plane-aware `eyebrowBefore` (192 / 199 / 44 / 6·34 / 62·43-19); new Current-only `RealityCheck` ("What we see today" — empty
+  cockpit, data health, automation chaos, pipeline usage) + `BiggestConcerns` ("Our biggest concerns" — GHL red-flag chart,
+  8 obstacles). Both gated `plane==="before"` with their own nav links + BG_MAP. `tsc` clean; both planes verified in-browser;
+  **Proposed untouched** (no reality/concerns on `after`; eyebrows + `subAfter` unchanged).
+- **▶ Next step:** on Tumai's OK → `git push` (auto-deploys to Vercel — client-facing). Optional follow-up he raised: rebuild
+  the **Workflows** Current preview to show the real 62-flow / 15-folder reality (leave Proposed's WF-01→07 macro map intact).
+- **Don't:** push/deploy without Tumai's OK; touch any Proposed/`after` content (`recommended` items, `subAfter`, after-plane
+  design); edit the frozen verification dossier; touch `../audit-finovate/`.
+- **Last updated:** 2026-11-05 by Claude — CRM verification done + current-state data moved into the Current plane committed
+  (`ba19746`, not pushed); Proposed untouched; awaiting OK to deploy.

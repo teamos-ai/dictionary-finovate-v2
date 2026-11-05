@@ -1,0 +1,102 @@
+/* ============================================================================
+ * "Our biggest concerns" — GHL-style red-flag checklist.
+ * BEFORE (Current) plane only (gated in App). Red survives the plane flip
+ * (functional state colour), so the flags read red on the tired-grey plane.
+ * ========================================================================== */
+.concerns {
+  padding: 40px 0 30px;
+  position: relative;
+  z-index: 1;
+}
+.concerns .page-head {
+  margin-bottom: 22px;
+}
+
+.bc-card {
+  overflow: hidden; /* clip the header fill to the card radius */
+  max-width: 820px;
+}
+
+/* header row — empty checkbox + list name, GHL smart-list style */
+.bc-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 22px;
+  background: var(--paper-3);
+  border-bottom: 1px solid var(--rule);
+}
+.bc-check {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper-2);
+  flex: none;
+}
+.bc-head-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.bc-count {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  white-space: nowrap;
+}
+
+/* rows */
+.bc-list {
+  list-style: none;
+}
+.bc-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 22px;
+  border-top: 1px solid var(--rule);
+}
+.bc-row:first-child {
+  border-top: none;
+}
+.bc-ic {
+  flex: none;
+  display: flex;
+  color: var(--danger);
+}
+.bc-x {
+  display: block;
+}
+.bc-text {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(15.5px, 1.4vw, 19px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+.bc-chip {
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--r-sm);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (max-width: 560px) {
+  .bc-head,
+  .bc-row {
+    padding-inline: 16px;
+  }
+  .bc-count {
+    display: none;
+  }
+}

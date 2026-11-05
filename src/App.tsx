@@ -7,6 +7,8 @@ import { AREAS } from "./nav";
 import { PlaneToggle } from "./components/PlaneToggle";
 import { Hero } from "./components/Hero";
 import { Overview } from "./components/Overview";
+import { RealityCheck } from "./components/RealityCheck";
+import { BiggestConcerns } from "./components/BiggestConcerns";
 import { AreaPage } from "./pages/AreaPage";
 import { CTA } from "./components/CTA";
 import { Icon } from "./components/Icon";
@@ -18,6 +20,8 @@ const NAV_H = 60;
 const BG_MAP: [string, string][] = [
   [".hero", "hero"],
   [".overview", "plain"], // folder section sits on the plain fold backdrop (paper / white)
+  ["#reality", "plain"], // Current-only "what we see" section sits on the plain fold too
+  ["#concerns", "plain"], // Current-only "our biggest concerns" red-flag chart, plain fold
   ["#contacts", "plain"], // …and stays plain all the way through Contact Fields
   ["#values", "grid"], // the grid background begins here
   ["#tags", "grid"],
@@ -108,7 +112,18 @@ export default function App() {
   }
 
   const tot = useMemo(() => (lib ? totals(lib.items) : { before: 0, after: 0, delta: 0 }), [lib]);
-  const activeId = useScrollSpy(AREAS.map((a) => a.key));
+  // Current-only "What we see" section gets its own nav entry on the before plane.
+  const navAreas = useMemo<{ key: string; label: string; icon: string }[]>(() => {
+    const base = AREAS.map((a) => ({ key: a.key, label: a.label, icon: a.icon }));
+    return plane === "before"
+      ? [
+          { key: "reality", label: "What we see", icon: "warn" },
+          { key: "concerns", label: "Concerns", icon: "close" },
+          ...base,
+        ]
+      : base;
+  }, [plane]);
+  const activeId = useScrollSpy(navAreas.map((a) => a.key));
   useBgStage(!!lib);
 
   if (err)
@@ -140,7 +155,7 @@ export default function App() {
           </a>
 
           <nav className="nav-links" aria-label="Audit sections">
-            {AREAS.map((a) => (
+            {navAreas.map((a) => (
               <a key={a.key} href={`#${a.key}`} className={"nav-link" + (activeId === a.key ? " active" : "")}>
                 <Icon name={a.icon} size={16} />
                 <span>{a.label}</span>
@@ -161,6 +176,8 @@ export default function App() {
         <span id="top" className="anchor-top" aria-hidden="true" />
         <Hero plane={plane} setPlane={setPlaneTo} />
         <Overview lib={lib} plane={plane} />
+        {plane === "before" && <RealityCheck />}
+        {plane === "before" && <BiggestConcerns />}
         {AREAS.map((a, i) => (
           <Fragment key={a.key}>
             <AreaPage lib={lib} plane={plane} area={a} />

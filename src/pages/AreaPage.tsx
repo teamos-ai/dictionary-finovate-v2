@@ -77,7 +77,7 @@ export function AreaPage({
   return (
     <section id={area.key} className="page area-section">
       <header className="page-head wrap">
-        <div className="eyebrow">{area.eyebrow}</div>
+        <div className="eyebrow">{plane === "before" && area.eyebrowBefore ? area.eyebrowBefore : area.eyebrow}</div>
         <h2 className="page-title">
           {area.title} <span className="accent">{area.accentWord}</span>
         </h2>
