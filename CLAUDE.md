@@ -128,4 +128,21 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   throttled), so the white/blue + plain-white-workflow backgrounds and the folder/tag aesthetics weren't screenshot-checked.
   Do a visible-pane pass (both planes) before trusting the look. Folder VARIATIONS: Tumai asked to "run it past me" + is
   sending brand images/gradients to drop into the folders (swap into `image=` / the recipes when they arrive).
-- **Last updated:** 2026-11-05 by Claude — design round 3 (4 items) pushed (`9450cab`) + auto-deployed; visual pass still owed
+- **Design round 4 — GHL-fidelity previews PUSHED + DEPLOYED (2026-11-05, `c49d381`; visual pass still owed):**
+  (1) **Customer image scroller** — `CustomerMarquee.tsx` + `customer-marquee.css`: a left→right marquee of the client's own
+  brand photos (9 of the 10 — **"Finovate 7.png" was missing from Downloads**; optimised to `public/img/customers/customer-*.jpg`),
+  replacing the old SectionBand galleries in `App.tsx` (4 instances, phase-offset). (2) **Contacts = GHL contact-details
+  accordion** — masthead + All-fields/DND/Actions tabs + search + single-column folder accordion (`.cpv-fold*`), keeps the live
+  Relationship Type dropdown; stacked GHL field rows. (3) **Workflows = ONE container** — the connected flow with INLINE
+  Trigger/Action/Stop on click (removed the side `.wpv-detail` aside); full board stays behind Full screen; the workflow area
+  background is plain WHITE in both states (`rhythm.css` data-bg="plain" → #fff). (4) **Tags** — every pill now carries the GHL
+  tag icon (`hueFor` colour system from round 3 retained). (5) **Wasted bottom space fixed** — dropped the `max-height:560px`
+  caps on tags/values/lines/workflows roots (→ `height:100%`), right-sized `--panel-h` (clamp 70vh) + solo/stack (82vh) with
+  `flex:none`, workflow rail spreads to the edges (`justify-content:space-between`). (6) softer blue grid on the proposed plane.
+  tsc clean; structurally verified both planes (no console errors; marquee/accordion/rail/tag-icons all render).
+- **STILL OPEN:** (a) **Custom Values → Custom Fields (#2) NOT done** — blocked on data: the audit `library.json` has `contact`
+  (220, 28 new) + `custom_object` (226, ALL built, no before/after) + `custom_value` (86, 5 new), but NO separate
+  opportunity/company custom-field data, so the GHL object-tab (Contact/Opportunity/Company) view Tumai wants needs either that
+  data (his GHL-login offer) or a confirmed mapping over the objects we have. (b) visual pass on all round-4 rebuilds owed
+  (pane was hidden → couldn't screenshot). (c) deeper soft-blue per-component polish pending visual.
+- **Last updated:** 2026-11-05 by Claude — design round 4 (GHL previews + scroller) pushed (`c49d381`); Custom Fields deferred on data

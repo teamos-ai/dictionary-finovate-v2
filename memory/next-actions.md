@@ -1,9 +1,25 @@
 # Next Actions (read first to resume)
 
-**State:** Design round **3** (4 items) is BUILT + tsc/structural-verified + **PUSHED (`9450cab`) + DEPLOYED** (prod
-`dpl_E6Nu…` READY) — live at **https://dictionary-finovate-v2.vercel.app**. A final VISUAL pass is still OWED: Tumai pushed
-before it could be screenshot-checked (the Browser pane was hidden → background page throttles the IntersectionObserver +
-CSS transitions). Eyeball both planes on the live URL (theme backgrounds + folder/tag look). `npm run dev` → :5297.
+**State:** Design round **4** (GHL-fidelity previews) is BUILT + tsc/structural-verified + **PUSHED (`c49d381`) + DEPLOYED**
+(prod `dpl_2DE5…` READY) — live at **https://dictionary-finovate-v2.vercel.app**. `npm run dev` → :5297.
+
+**Round 4 (2026-11-05) — done:** (1) **CustomerMarquee** left→right brand-photo scroller (9 imgs in `public/img/customers/`;
+**Finovate 7.png was missing from Downloads**) replacing the SectionBand galleries in App.tsx. (2) **Contacts = GHL
+contact-details accordion** (`.cpv-fold*`, masthead + All-fields/DND/Actions tabs + search; live Relationship Type dropdown
+kept). (3) **Workflows = ONE container** — inline Trigger/Action/Stop on click (side `.wpv-detail` aside removed); full board
+behind Full screen; workflow bg plain WHITE both states. (4) **Tags** — GHL tag icon on every pill. (5) **Wasted bottom space
+fixed** — dropped `max-height:560px` caps (→ 100%), right-sized `--panel-h` (70vh) + solo/stack (82vh, flex:none), workflow
+rail `justify-content:space-between`. (6) softer blue grid.
+
+**OWED / NEXT:**
+- **Custom Values → Custom Fields (#2) — NOT done, data-blocked.** library.json has `contact` (220, 28 new) + `custom_object`
+  (226, all built) + `custom_value` (86, 5 new); NO separate opportunity/company custom-field data. Decide with Tumai: build
+  the GHL object-tab view over the objects we HAVE (Contact + 5 custom objects: Applicant/Application/Seller/Referrer/Broker),
+  or capture opportunity/company fields from his GHL (he offered a login). The custom-object fields have no before/after, so
+  the before/after "new" story would live on the Contact tab.
+- **Visual pass** on all round-4 rebuilds (pane was hidden → structural + tsc only). Eyeball both planes on the live URL.
+- **Deeper soft-blue** per-component polish on the proposed plane (grid softened; surfaces already white/blue from round 3).
+- Tumai is also sending brand images/gradients for the overview GLASS FOLDERS (round 3) — swap in when they arrive.
 
 **Round 3 (2026-11-05) — all 4 done in code:**
 1. ✅ Removed EVERY coloured LEFT-ACCENT banner (preview-contacts/values `inset 2–3px 0 0` bars + preview-tags `border-left`).
