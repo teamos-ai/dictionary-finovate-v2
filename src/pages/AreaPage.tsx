@@ -6,7 +6,7 @@ import { DictionaryDrawer } from "../components/DictionaryDrawer";
 import { InfinityBoard } from "../components/InfinityBoard";
 import { Icon } from "../components/Icon";
 import { ContactsPreview } from "../components/previews/ContactsPreview";
-import { ValuesPreview } from "../components/previews/ValuesPreview";
+import { CustomFieldsPreview } from "../components/previews/CustomFieldsPreview";
 import { TagsPreview } from "../components/previews/TagsPreview";
 import { LinesPreview } from "../components/previews/LinesPreview";
 import { WorkflowsPreview } from "../components/previews/WorkflowsPreview";
@@ -16,8 +16,8 @@ function AreaPreview({ area, lib, plane }: { area: Area; lib: Library; plane: Pl
   switch (area.objectKey) {
     case "contact":
       return <ContactsPreview lib={lib} plane={plane} />;
-    case "custom_value":
-      return <ValuesPreview lib={lib} plane={plane} />;
+    case "custom_object":
+      return <CustomFieldsPreview lib={lib} plane={plane} />;
     case "tag":
       return <TagsPreview lib={lib} plane={plane} />;
     case "pipeline":

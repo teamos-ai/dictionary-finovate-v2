@@ -6,6 +6,7 @@ import "./styles/shell.css";
 import "./styles/variations.css";
 import "./styles/preview-contacts.css";
 import "./styles/preview-values.css";
+import "./styles/preview-fields.css";
 import "./styles/preview-tags.css";
 import "./styles/preview-lines.css";
 import "./styles/preview-workflows.css";

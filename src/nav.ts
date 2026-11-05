@@ -30,16 +30,16 @@ export const AREAS: Area[] = [
   },
   {
     key: "values",
-    label: "Custom Values",
-    icon: "custom_value",
-    objectKey: "custom_value",
-    eyebrow: "Custom Values · 86",
+    label: "Custom Fields",
+    icon: "field",
+    objectKey: "custom_object",
+    eyebrow: "Custom Fields · 6 objects",
     title: "Your Custom",
-    accentWord: "Values",
+    accentWord: "Fields",
     subBefore:
-      "81 values — most are empty ‘Review URL’ templates, left over and cluttering the account.",
+      "Hundreds of custom fields across Contact and five custom objects — the data points your CRM captures.",
     subAfter:
-      "Five governed links added for the partner programme; 59 empty templates retired. A clean, useful set.",
+      "The same fields, organised by object the GoHighLevel way — plus the two-track contact model adding 28 governed fields.",
   },
   {
     key: "tags",

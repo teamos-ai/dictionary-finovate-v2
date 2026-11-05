@@ -31,7 +31,7 @@ const BRAND_AFTER: Record<string, ArtRecipe> = {
     colors: ["#eef2f9", "#adb6d2", "#5c6da5", "#33488f", "#1f2b56", "#5c6da5", "#eef2f9"],
     scale: 0.7, warp: 1.5, angle: -0.5, gloss: 0.22, veins: 0,
   },
-  custom_value: {
+  custom_object: {
     style: "marble",
     colors: ["#0f1830", "#1f2b56", "#33488f", "#5c6da5", "#8591bc", "#cdd6ea", "#f2f5fb"],
     scale: 0.66, warp: 3.0, angle: 0.6, gloss: 0.5, veins: 0.4,
@@ -53,10 +53,10 @@ const BRAND_AFTER: Record<string, ArtRecipe> = {
   },
 };
 
-const SEEDS: Record<string, number> = { contact: 3, custom_value: 11, tag: 7, pipeline: 19, workflow: 5 };
+const SEEDS: Record<string, number> = { contact: 3, custom_object: 11, tag: 7, pipeline: 19, workflow: 5 };
 const UNIT: Record<string, string> = {
   contact: "fields",
-  custom_value: "values",
+  custom_object: "fields",
   tag: "tags",
   pipeline: "pipelines",
   workflow: "workflows",
