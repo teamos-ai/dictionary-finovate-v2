@@ -140,9 +140,15 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   caps on tags/values/lines/workflows roots (→ `height:100%`), right-sized `--panel-h` (clamp 70vh) + solo/stack (82vh) with
   `flex:none`, workflow rail spreads to the edges (`justify-content:space-between`). (6) softer blue grid on the proposed plane.
   tsc clean; structurally verified both planes (no console errors; marquee/accordion/rail/tag-icons all render).
-- **STILL OPEN:** (a) **Custom Values → Custom Fields (#2) NOT done** — blocked on data: the audit `library.json` has `contact`
-  (220, 28 new) + `custom_object` (226, ALL built, no before/after) + `custom_value` (86, 5 new), but NO separate
-  opportunity/company custom-field data, so the GHL object-tab (Contact/Opportunity/Company) view Tumai wants needs either that
-  data (his GHL-login offer) or a confirmed mapping over the objects we have. (b) visual pass on all round-4 rebuilds owed
-  (pane was hidden → couldn't screenshot). (c) deeper soft-blue per-component polish pending visual.
-- **Last updated:** 2026-11-05 by Claude — design round 4 (GHL previews + scroller) pushed (`c49d381`); Custom Fields deferred on data
+- **Custom Fields (#2) DONE (2026-11-05, `1170421`):** Tumai said build with the data we have. `CustomFieldsPreview.tsx` +
+  `preview-fields.css` = the GHL "Custom fields" settings look: object tabs (All / Contact / Applicant / Application / Seller /
+  Referrer / Broker) + a folder-grouped field list (name · type · key). Built over `contact` (220, +28 new → the before/after
+  lives on the Contact tab) + `custom_object` (226, the 5 custom objects; all built). Section renamed Custom Values → Custom
+  Fields; area `objectKey` → `custom_object` (nav, AreaPage dispatch, Overview BRAND_AFTER/SEEDS/UNIT, drawer label all follow).
+  `custom_value` (86) is no longer surfaced (per "focus on fields"). NOTE: no opportunity/company field data existed in the
+  audit — tabs are the real objects we have; capture those from GHL later if wanted. Verified both planes, no console errors.
+- **STILL OPEN:** (a) **visual pass** on all round-4/5 rebuilds (pane was hidden → structural + tsc only; eyeball the live URL).
+  (b) deeper **soft-blue** per-component polish (grid softened; surfaces already white/blue). (c) Tumai's **brand images** for
+  the overview glass folders (round 3) — swap in when they arrive. (d) ContactsPreview shows placeholder field VALUES (the
+  audit captured field definitions, not a contact's real data) — fine, but note if he wants it looking "filled".
+- **Last updated:** 2026-11-05 by Claude — Custom Fields built (`1170421`) over the data we have; rounds 4–5 all pushed + live

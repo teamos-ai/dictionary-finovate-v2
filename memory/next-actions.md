@@ -12,12 +12,11 @@ fixed** — dropped `max-height:560px` caps (→ 100%), right-sized `--panel-h` 
 rail `justify-content:space-between`. (6) softer blue grid.
 
 **OWED / NEXT:**
-- **Custom Values → Custom Fields (#2) — NOT done, data-blocked.** library.json has `contact` (220, 28 new) + `custom_object`
-  (226, all built) + `custom_value` (86, 5 new); NO separate opportunity/company custom-field data. Decide with Tumai: build
-  the GHL object-tab view over the objects we HAVE (Contact + 5 custom objects: Applicant/Application/Seller/Referrer/Broker),
-  or capture opportunity/company fields from his GHL (he offered a login). The custom-object fields have no before/after, so
-  the before/after "new" story would live on the Contact tab.
-- **Visual pass** on all round-4 rebuilds (pane was hidden → structural + tsc only). Eyeball both planes on the live URL.
+- ✅ **Custom Fields (#2) DONE** (`1170421`) — built with the data we have (Tumai's call): GHL object tabs (All / Contact /
+  Applicant / Application / Seller / Referrer / Broker) + a folder-grouped field list (name · type · key); before/after lives on
+  the Contact tab (192→220, +28 new). `CustomFieldsPreview.tsx` + `preview-fields.css`; area `objectKey` → `custom_object`.
+  No opportunity/company field data was captured in the audit — add from GHL later if wanted.
+- **Visual pass** on all round-4/5 rebuilds (pane was hidden → structural + tsc only). Eyeball both planes on the live URL.
 - **Deeper soft-blue** per-component polish on the proposed plane (grid softened; surfaces already white/blue from round 3).
 - Tumai is also sending brand images/gradients for the overview GLASS FOLDERS (round 3) — swap in when they arrive.
 
