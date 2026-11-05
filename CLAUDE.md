@@ -222,8 +222,8 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   leak), 7 nodes each.
 - **Booking button (2026-11-05, `d7dfc92`):** the CTA now points to **https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG**
   (was `.../widget/bookings/lets-chat-os`). It is the only button in the CTA.
-- **▶ Focus now:** current-state DATA + the real Workflows structure are both live on the Current plane; client-facing site
-  deployed. Nothing pending on our side — next move is Tumai's (share with Finovate, or start the Proposed-state pass).
+- **▶ Focus now:** Current-state v2 shipped — Workflows is a drill-down node map (detail in the dictionary), Contacts is a
+  faithful GHL record, warnings/nav/subtitles trimmed, marquee slower. All live. Nothing pending our side; next move is Tumai's.
 - **▶ CRM verification (2026-11-05):** read-only live-GHL pass done. Frozen read-only dossier at
   `~/Documents/ChatGPT/Finovate/verification-2026-11-05/` (CURRENT-STATE-VERIFICATION / -DEEP-CAPTURE / -FLOW-BUILDS,
   OWNER-MANUAL-REVIEW-NOTES, CLI-FIREBASE-CONNECTION-BRIEFING, 22 owner screenshots, config snapshots). Source-of-truth,
@@ -243,10 +243,23 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   WF-01→07 InfinityBoard macro board (DOM-verified: wpvAfter true, caInline false, subAfter + "Workflows · 69" eyebrow intact).
   Plus polish: nav balanced for the 7 Current links (`auto/1fr/auto` grid in shell.css, centered, no toggle overlap); the "Our
   biggest concerns" card centered (biggest-concerns.css). tsc clean; verified in-browser (drill-down, full-screen, nav, concerns).
-- **▶ Next step (await Tumai):** nothing owed on our side. He may (a) share the live site with Finovate, (b) kick off the
-  **Proposed-state** build (still frozen — do not touch `after` without his go), or (c) swap placeholder data (deal POOL, avatars,
-  overview brand images) when real assets arrive.
+- **▶ Current-state v2 SHIPPED (2026-11-06, `af8d514`, PUSHED + DEPLOYED):** Tumai's 8-item Current revision.
+  (1) **Workflows preview = node map** — `CurrentAutomationMap.tsx` + `current-automation-map.css`: pan/zoom canvas, 15 folder
+  nodes → drill to a folder's automations (grouping rail, live/draft dots, Published/Unpublished) → click one → its steps as a
+  numbered connected flow; inline + Full-screen overlay. (2) **Automation detail moved INTO the dictionary** —
+  `WorkflowDictionary.tsx` (reuses `.fq-*` drawer design): one card per automation — folder tab, status chip, definition, steps.
+  (3) **Contacts preview = faithful GHL record** — `ContactRecordGHL.tsx` + `contact-record.css` + `data/contactRecord.ts`:
+  avatar photo, real GHL folder order (Contact…Mortgage Broker Contacts), filled sample values (demo contact "Jordan Ellison";
+  secondary folders use representative real fields). (4) **Contacts dictionary regrouped under GHL folders** via `ghlFolderOf`
+  (AreaPage `contactDict`). (5) **Warnings removed** (Tags/Lines/Values before-plane notes; Contacts+Workflows via rebuild).
+  (6) **Nav links removed**: "What we see" + "Concerns" (the sections still render in the scroll). (7) **Subtitles trimmed**
+  (hero, overview-before plane-aware, all 5 `subBefore`). (8) **Marquee slowed** 70s→130s. `CurrentAutomation.tsx` +
+  `current-automation.css` are now SUPERSEDED/dead (left in place). tsc + build clean, no console errors; live bundle ==
+  local build (`index-CL6u--hV.js`). **Proposed untouched** (DOM-verified: no cam/crx on `after`; InfinityBoard + all 5 `subAfter` intact).
+- **▶ Next step (await Tumai):** nothing owed. Open calls he raised — remove the "What we see"/"Concerns" **sections** too (only
+  their nav links are gone); tighten Contacts secondary-folder fields to exact GHL lists if recaptured. Else (a) share with
+  Finovate, or (b) start the **Proposed-state** build (still frozen — do not touch `after` without his go).
 - **Don't:** push/deploy without Tumai's OK; touch any Proposed/`after` content (`recommended` items, `subAfter`, after-plane
   design); edit the frozen verification dossier; touch `../audit-finovate/`.
-- **Last updated:** 2026-11-06 by Claude — Workflows Current rebuild (real 15-folder/62-flow structure) + nav/concerns polish
-  committed `ded6fbf`, PUSHED + DEPLOYED to the live client URL (data-move batch `fad294b` already live); Proposed untouched.
+- **Last updated:** 2026-11-06 by Claude — Current-state v2 (workflow node map + dictionary swap, GHL contact record,
+  warnings/nav/subtitles trimmed, slower marquee) committed `af8d514`, PUSHED + DEPLOYED (live bundle == local build); Proposed untouched.
