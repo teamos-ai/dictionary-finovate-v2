@@ -12,20 +12,21 @@
 
 .fq {
   color-scheme: light;
-  --tui-desk: #d8d7d2;
-  --tui-face: #e6e6e2;
-  --tui-face-hi: #f2f2ef;
-  --tui-face-lo: #cbccc8;
-  --tui-well: #d3d4d0;
-  --tui-ink: #1b1c1e;
-  --tui-ink-2: #4b4d51;
-  --tui-rule: rgb(27 28 30 / 0.16);
-  --tui-cap: #1e1f21;
-  --tui-cap-hi: #2d2e31;
-  --tui-cap-ink: #efede8;
-  --tui-hl: rgb(255 255 255 / 0.9);
-  --tui-sh: 24 25 28;
-  --tui-sh-a: 0.24;
+  /* white + light-blue filing cabinet (was grey aluminium) — fits the upgrade */
+  --tui-desk: #e7edf7;
+  --tui-face: #f2f6fc;
+  --tui-face-hi: #ffffff;
+  --tui-face-lo: #d9e3f2;
+  --tui-well: #e4ebf6;
+  --tui-ink: #16203a;
+  --tui-ink-2: #45506a;
+  --tui-rule: rgb(51 72 143 / 0.18);
+  --tui-cap: #1f2b4e;
+  --tui-cap-hi: #2d3c66;
+  --tui-cap-ink: #eef2fb;
+  --tui-hl: rgb(255 255 255 / 0.95);
+  --tui-sh: 30 44 82;
+  --tui-sh-a: 0.2;
   --tui-grain: 0.5;
   --tui-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --tui-well-fill: linear-gradient(to bottom, color-mix(in oklab, var(--tui-well) 86%, rgb(var(--tui-sh))), var(--tui-well) 55%);
@@ -42,7 +43,7 @@
     0 1px 0 var(--tui-hl);
   --tui-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-  --fq-paper: #f3f0e7;
+  --fq-paper: #f4f1e4;   /* the index cards stay warm paper (with the + sign) — kept on purpose */
   --fq-type: #26251f;
   --fq-type-2: #5d5b53;
   --fq-rule: rgb(38 37 31 / 0.13);

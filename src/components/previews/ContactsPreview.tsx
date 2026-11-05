@@ -131,19 +131,11 @@ export function ContactsPreview({ lib, plane }: { lib: Library; plane: Plane }) 
     return plane === "before" ? built : [...created, ...built];
   }, [all, plane]);
 
-  const defaultCat = plane === "before" ? REFERRAL : CLASSIFICATION;
-  // open-state is tagged with its plane, so flipping the magic button lands on
-  // that plane's natural opening folder with no flash (same trick as before).
-  const [openState, setOpenState] = useState<{ plane: Plane; open: Record<string, boolean> }>({
-    plane,
-    open: { [defaultCat]: true },
-  });
-  const openMap = openState.plane === plane ? openState.open : { [defaultCat]: true };
-  const toggle = (cat: string) =>
-    setOpenState((s) => {
-      const base = s.plane === plane ? s.open : { [defaultCat]: true };
-      return { plane, open: { ...base, [cat]: !base[cat] } };
-    });
+  // collapsed by default — folders open on click, so the record reads as a clean
+  // hierarchy first (not an overloaded wall of fields).
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const openMap = open;
+  const toggle = (cat: string) => setOpen((o) => ({ ...o, [cat]: !o[cat] }));
 
   const [values, setValues] = useState<Record<string, string>>(() => seedValues(all));
   const [openId, setOpenId] = useState<string | null>(null);

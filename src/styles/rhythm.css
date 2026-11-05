@@ -83,3 +83,11 @@ body { background: var(--paper); }           /* fallback behind the stage */
 }
 /* …but the Workflows section keeps NO grid even on the proposed plane (0,4,0 > 0,3,0). */
 :root[data-plane="after"][data-bg="plain"] .bg-grid { opacity: 0; }
+
+/* ===== Fold transition — the folder (overview) section fades from the hero
+ * background into a clean, plain backdrop (white on the proposed plane, warm
+ * paper on the current one), so the folders sit on a calm surface rather than
+ * the busy hero map + grid. Gradual + well spread (≈300px), not heavy. ======= */
+.overview {
+  background: linear-gradient(to bottom, transparent 0, transparent 40px, var(--paper) 340px);
+}

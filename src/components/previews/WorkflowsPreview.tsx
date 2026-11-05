@@ -128,7 +128,7 @@ const WEB_PATHS = [
 ];
 
 export function WorkflowsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
-  const [sel, setSel] = useState(0); // -1 = none expanded
+  const [sel, setSel] = useState(-1); // -1 = none expanded (collapsed by default)
 
   const before = useMemo(() => {
     const built = byObject(lib.items, "workflow").filter(isToday);

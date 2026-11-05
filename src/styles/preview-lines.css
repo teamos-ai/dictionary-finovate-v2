@@ -1,8 +1,7 @@
 /* ============================================================================
- * LinesPreview — a GoHighLevel pipeline kanban on the survey-paper substrate.
- * All colour from tokens; stage-bar colour on AFTER comes from the pipeline
- * data (inline). Radius ≤ 8px, mono for all data, tabular-nums for numbers,
- * small hover/press transitions only. Every class is prefixed `lpv-`.
+ * LinesPreview — a GoHighLevel deal-pipeline KANBAN, matched to the real GHL UI.
+ * Coloured stage headers (stage.color tint on AFTER) + GHL-style deal cards.
+ * All colour from tokens; radius ≤ 8px; mono data; tabular-nums numbers. lpv-.
  * ========================================================================== */
 
 .lpv {
@@ -24,7 +23,6 @@
   padding-bottom: 2px;
 }
 .lpv-tabs::-webkit-scrollbar { display: none; }
-
 .lpv-tab {
   display: inline-flex;
   align-items: center;
@@ -39,8 +37,7 @@
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 0.01em;
-  transition: color var(--dur-fast) var(--ease-out),
-    background var(--dur-fast) var(--ease-out),
+  transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out);
 }
 .lpv-tab:hover { color: var(--ink); background: var(--accent-ghost); }
@@ -50,7 +47,6 @@
   background: var(--accent-soft);
   border-color: color-mix(in oklab, var(--accent) 32%, transparent);
 }
-
 .lpv-newpill {
   display: inline-flex;
   align-items: center;
@@ -95,7 +91,6 @@
   border: 2px solid var(--paper-2);
   border-radius: var(--r-sm);
 }
-
 .lpv-cols {
   display: flex;
   gap: 12px;
@@ -106,11 +101,11 @@
 
 /* ------------------------------- column ---------------------------------- */
 .lpv-col {
-  flex: 0 0 186px;
-  width: 186px;
+  flex: 0 0 272px;
+  width: 272px;
   display: flex;
   flex-direction: column;
-  min-height: 268px;
+  min-height: 300px;
   background: var(--paper-2);
   border: 1px solid var(--rule);
   border-radius: var(--r-lg);
@@ -118,157 +113,122 @@
   overflow: hidden;
 }
 
-/* coloured top bar — grey by default (BEFORE); stage.color inline on AFTER */
-.lpv-bar {
-  height: 4px;
-  width: 100%;
-  background: var(--rule-strong);
-  transition: background var(--dur-base) var(--ease-out);
-}
-
+/* coloured stage header — grey on BEFORE, a soft tint of stage.color on AFTER */
 .lpv-colhead {
-  padding: 10px 11px 9px;
+  padding: 10px 12px;
+  background: var(--paper-3);
   border-bottom: 1px solid var(--rule);
 }
-.lpv-colrow { display: flex; align-items: flex-start; gap: 8px; }
+.lpv-colhead.is-colour {
+  background: color-mix(in oklab, var(--stage) 20%, var(--paper-2));
+  border-bottom: 1px solid color-mix(in oklab, var(--stage) 42%, var(--paper-2));
+}
+.lpv-colhead-row { display: flex; align-items: flex-start; gap: 8px; }
 .lpv-stage {
   flex: 1 1 auto;
   font-weight: 700;
-  font-size: 11.5px;
-  line-height: 1.28;
+  font-size: 12px;
+  line-height: 1.3;
   color: var(--ink);
-  letter-spacing: 0.004em;
 }
-.lpv-count {
-  flex: 0 0 auto;
-  padding: 1px 7px;
-  border-radius: var(--r-sm);
-  background: var(--paper-3);
+.lpv-collapse { flex: 0 0 auto; color: var(--subtle); margin-top: 2px; }
+.lpv-colmeta {
+  margin-top: 5px;
   color: var(--muted);
   font-size: 10.5px;
   font-weight: 700;
-}
-.lpv-colmeta {
-  margin-top: 4px;
-  color: var(--subtle);
-  font-size: 10px;
-  letter-spacing: 0.02em;
-}
-
-/* wiring caption (proposed broker onboarding) */
-.lpv-wire {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 9px;
-  margin-top: 8px;
-  font-size: 9.5px;
   letter-spacing: 0.01em;
 }
-.lpv-wire-tag,
-.lpv-wire-wf { display: inline-flex; align-items: center; gap: 3px; }
-.lpv-wire-tag { color: var(--accent-text); }
-.lpv-wire-tag svg { color: var(--accent); }
-.lpv-wire-wf { color: var(--muted); }
-.lpv-wire-wf svg { color: var(--subtle); }
 
 /* ------------------------------- cards ----------------------------------- */
-.lpv-cards {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding: 9px;
-}
-
+.lpv-cards { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; padding: 9px; }
 .lpv-card {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 8px 9px;
+  gap: 9px;
+  padding: 10px 11px;
   background: var(--paper-2);
   border: 1px solid var(--rule);
   border-radius: var(--r-md);
   box-shadow: var(--shadow-sm);
-  transition: border-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out),
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
 }
-.lpv-card:hover {
-  border-color: var(--rule-strong);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-}
+.lpv-card:hover { border-color: var(--rule-strong); box-shadow: var(--shadow-md); transform: translateY(-1px); }
 
-.lpv-cardtop { display: flex; align-items: flex-start; gap: 6px; }
+.lpv-card-top { display: flex; align-items: flex-start; gap: 8px; }
 .lpv-dname {
   flex: 1 1 auto;
+  min-width: 0;
   font-weight: 700;
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.3;
-  color: var(--ink-2);
+  color: var(--ink);
 }
-.lpv-dots {
+.lpv-owner {
   flex: 0 0 auto;
-  display: inline-flex;
-  gap: 2px;
-  margin-top: 3px;
-  opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-out);
-}
-.lpv-card:hover .lpv-dots { opacity: 1; }
-.lpv-dots i {
-  width: 3px;
-  height: 3px;
-  border-radius: var(--r-sm);
-  background: var(--subtle);
-}
-
-.lpv-asset {
-  align-self: flex-start;
-  padding: 2px 6px;
-  border: 1px solid var(--accent-soft);
-  border-radius: var(--r-sm);
-  background: var(--accent-ghost);
-  color: var(--accent-text);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.lpv-cardfoot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.lpv-avatar {
   display: grid;
   place-items: center;
-  width: 19px;
-  height: 19px;
-  border-radius: var(--r-sm);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  font-size: 8.5px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: hsl(var(--h, 214) 52% 90%);
+  color: hsl(var(--h, 214) 55% 32%);
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
-}
-.lpv-val {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px hsl(var(--h, 214) 45% 80%);
 }
 
-/* ghost add-row (decorative, mirrors GHL's affordance) */
+.lpv-meta { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.lpv-mrow { display: flex; align-items: baseline; gap: 8px; }
+.lpv-mrow dt { flex: 0 0 auto; width: 86px; font-size: 10.5px; font-weight: 700; color: var(--subtle); }
+.lpv-mrow dd {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lpv-loan { color: var(--accent-text); font-weight: 700; }
+.lpv-val { color: var(--ink); font-weight: 700; }
+
+/* the GHL action-icon row */
+.lpv-actions {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-top: 9px;
+  border-top: 1px solid var(--rule);
+}
+.lpv-act { position: relative; display: inline-flex; }
+.lpv-act svg { color: var(--subtle); }
+.lpv-badge {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 3px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 8px;
+  font-weight: 700;
+  font-style: normal;
+}
+
 .lpv-add {
   display: flex;
   align-items: center;
   gap: 5px;
   margin-top: auto;
-  padding: 7px 9px;
-  border-top: 1px dashed var(--rule);
+  padding: 8px 4px 2px;
   color: var(--subtle);
   font-size: 10.5px;
   font-weight: 700;
@@ -276,12 +236,10 @@
 }
 .lpv-add svg { color: var(--subtle); }
 
-/* empty stage */
 .lpv-empty {
-  flex: 1 1 auto;
   display: grid;
   place-items: center;
-  padding: 16px 9px;
+  padding: 18px 9px;
   color: var(--subtle);
   font-size: 10px;
   letter-spacing: 0.05em;
@@ -302,6 +260,6 @@
 .lpv-foot svg { flex: 0 0 auto; color: var(--subtle); }
 .lpv-foot b { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
 
-@media (max-width: 420px) {
-  .lpv-col { flex-basis: 172px; width: 172px; }
+@media (max-width: 480px) {
+  .lpv-col { flex-basis: 244px; width: 244px; }
 }

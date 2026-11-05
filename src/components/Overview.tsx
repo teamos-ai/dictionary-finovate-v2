@@ -156,6 +156,7 @@ export function Overview({ lib, plane }: { lib: Library; plane: Plane }) {
               seed={SEEDS[a.objectKey] ?? 3}
               files={filesFor(a, lib, plane)}
               appearDelay={i * 90}
+              onActivate={() => jump(a.key)}
               onFileSelect={() => jump(a.key)}
             />
           );

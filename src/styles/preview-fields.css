@@ -150,3 +150,12 @@
   .cfp-field-key { display: none; }
   .cfp-field-name { flex: 1 1 auto; }
 }
+
+/* collapsible folder headers (click to reveal fields) */
+.cfp-folder-btn { width: 100%; cursor: pointer; text-align: left; transition: background var(--dur-fast) var(--ease-out); }
+.cfp-folder-btn:hover { background: var(--paper-sunk); }
+.cfp-folder-new { flex: 0 0 auto; margin-right: 2px; }
+.cfp-folder-caret { flex: 0 0 auto; color: var(--subtle); transition: transform var(--dur-fast) var(--ease-out); }
+.cfp-folder-caret.open { transform: rotate(180deg); color: var(--accent); }
+.cfp-folder-h { border-bottom: none; }
+.cfp-folder:has(.cfp-fields) .cfp-folder-h { border-bottom: 1px solid var(--rule); }

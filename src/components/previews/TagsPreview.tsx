@@ -167,8 +167,9 @@ export function TagsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
   const tags = useMemo(() => byObject(lib.items, "tag"), [lib]);
 
   const [query, setQuery] = useState("");
+  // collapsed by default — hierarchy first; the buyer clicks a cluster to reveal its tags
   const [open, setOpen] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(GROUPS.map((g) => [g.key, true])),
+    Object.fromEntries(GROUPS.map((g) => [g.key, false])),
   );
   const [pinned, setPinned] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);

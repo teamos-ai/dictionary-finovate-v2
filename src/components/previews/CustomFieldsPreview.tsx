@@ -53,6 +53,8 @@ export function CustomFieldsPreview({ lib, plane }: { lib: Library; plane: Plane
     []
   );
   const [tab, setTab] = useState("contact");
+  // folders collapsed by default (hierarchy first) — click a folder to reveal its fields
+  const [openFolders, setOpenFolders] = useState<Record<string, boolean>>({});
 
   const countFor = (id: string) => {
     if (id === "all") return itemsOnPlane([...contact, ...customObj], plane).length;
@@ -118,39 +120,56 @@ export function CustomFieldsPreview({ lib, plane }: { lib: Library; plane: Plane
         )}
       </div>
 
-      {/* the field list */}
+      {/* the field list — folder-grouped tabs collapse by default; flat tabs show inline */}
       <div className="cfp-list">
-        {groups.map((g) => (
-          <section className="cfp-folder" key={g.folder}>
-            {folders && (
-              <div className="cfp-folder-h">
-                <Icon name="book" size={13} />
-                <span className="cfp-folder-name">{g.folder}</span>
-                <span className="cfp-folder-n tnum">{g.fields.length}</span>
-              </div>
-            )}
-            <div className="cfp-fields">
-              {g.fields.map((it) => {
-                const isNew = isProposed(it);
-                return (
-                  <div key={it.id} className={"cfp-field" + (isNew ? " is-new" : "")}>
-                    <span className="cfp-field-name">
-                      {prettyField(it.name)}
-                      {isNew && (
-                        <span className="pill-new cfp-field-pill">
-                          <Icon name="sparkle" size={9} />
-                          New
-                        </span>
-                      )}
+        {groups.map((g) => {
+          const fOpen = !folders || (openFolders[g.folder] ?? false);
+          const newInFolder = g.fields.filter(isProposed).length;
+          return (
+            <section className="cfp-folder" key={g.folder}>
+              {folders && (
+                <button
+                  type="button"
+                  className="cfp-folder-h cfp-folder-btn"
+                  aria-expanded={fOpen}
+                  onClick={() => setOpenFolders((o) => ({ ...o, [g.folder]: !fOpen }))}
+                >
+                  <Icon name="book" size={13} />
+                  <span className="cfp-folder-name">{g.folder}</span>
+                  {newInFolder > 0 && (
+                    <span className="pill-new cfp-folder-new">
+                      <Icon name="sparkle" size={9} />+{newInFolder}
                     </span>
-                    <span className="cfp-field-type">{typeOf(it)}</span>
-                    <span className="cfp-field-key mono">{it.mergeTag || it.fieldKey}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        ))}
+                  )}
+                  <span className="cfp-folder-n tnum">{g.fields.length}</span>
+                  <Icon name="chevdown" size={14} className={"cfp-folder-caret" + (fOpen ? " open" : "")} />
+                </button>
+              )}
+              {fOpen && (
+                <div className="cfp-fields">
+                  {g.fields.map((it) => {
+                    const isNew = isProposed(it);
+                    return (
+                      <div key={it.id} className={"cfp-field" + (isNew ? " is-new" : "")}>
+                        <span className="cfp-field-name">
+                          {prettyField(it.name)}
+                          {isNew && (
+                            <span className="pill-new cfp-field-pill">
+                              <Icon name="sparkle" size={9} />
+                              New
+                            </span>
+                          )}
+                        </span>
+                        <span className="cfp-field-type">{typeOf(it)}</span>
+                        <span className="cfp-field-key mono">{it.mergeTag || it.fieldKey}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          );
+        })}
       </div>
     </div>
   );

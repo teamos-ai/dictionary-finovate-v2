@@ -56,6 +56,8 @@ export type GlassFolderProps = {
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   onFileSelect?: (file: FolderFile, index: number) => void;
+  /** Clicking an already-open folder calls this (used to navigate to its section). */
+  onActivate?: () => void;
   width?: number;
   appear?: boolean;
   appearDelay?: number;
@@ -467,6 +469,7 @@ export default function GlassFolder({
   defaultOpen = false,
   onOpenChange,
   onFileSelect,
+  onActivate,
   width = 340,
   appear = true,
   appearDelay = 0,
@@ -675,10 +678,12 @@ export default function GlassFolder({
               type="button"
               className="gf-hit"
               aria-expanded={open}
-              aria-label={(open ? "Close " : "Open ") + label + ", " + count + (count === 1 ? " item" : " items")}
+              aria-label={(open ? "Go to " : "Open ") + label}
               onClick={() => {
                 setMenuOpen(false);
-                setOpen(!open);
+                // first click opens (files fan out); clicking an open folder navigates
+                if (!open) setOpen(true);
+                else onActivate?.();
               }}
             />
             <div className="gf-label">
