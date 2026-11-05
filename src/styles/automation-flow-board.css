@@ -1,0 +1,278 @@
+/* ============================================================================
+ * automation-flow-board.css — the full-screen ReactFlow automation map (.afb-*).
+ * Paper blueprint theme over ReactFlow's canvas. Draggable hub / folder /
+ * automation nodes, connectors, dot background, controls + minimap.
+ * ========================================================================== */
+.afb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+/* header bar */
+.afb-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+.afb-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.afb-hint {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.afb-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.afb-close:hover {
+  background: var(--paper-3);
+  border-color: var(--rule-strong);
+}
+
+.afb-canvas {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* ReactFlow surface + chrome in paper tones */
+.afb-canvas .react-flow {
+  background: var(--paper);
+}
+.afb-canvas .react-flow__controls {
+  box-shadow: var(--shadow-md);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.afb-canvas .react-flow__controls-button {
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+.afb-canvas .react-flow__controls-button:hover {
+  background: var(--paper-3);
+}
+.afb-canvas .react-flow__controls-button svg {
+  fill: var(--ink-2);
+}
+.afb-canvas .react-flow__minimap {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+}
+.afb-canvas .react-flow__attribution {
+  display: none;
+}
+
+/* handles — present (so edges attach) but visually hidden; nodes aren't connectable */
+.afb-handle {
+  width: 1px;
+  height: 1px;
+  min-width: 1px;
+  min-height: 1px;
+  background: transparent;
+  border: none;
+  opacity: 0;
+}
+
+/* ---- hub node ---- */
+.afb-hub {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 248px;
+  padding: 16px 18px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+}
+.afb-hub-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.afb-hub-v {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+/* ---- folder node ---- */
+.afb-folder {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 300px;
+  padding: 13px 14px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+.afb-folder:hover {
+  border-color: var(--rule-strong);
+  box-shadow: var(--shadow-md);
+}
+.afb-folder.is-open {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);
+}
+.afb-folder-ic {
+  flex: none;
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  background: var(--paper-3);
+  color: var(--ink-2);
+}
+.afb-folder-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.afb-folder-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.afb-folder-tally {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.afb-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.afb-pill--live {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.afb-pill--draft {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+}
+.afb-folder-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--subtle);
+}
+.afb-folder-toggle {
+  flex: none;
+  color: var(--subtle);
+}
+
+/* ---- automation node ---- */
+.afb-auto {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 290px;
+  padding: 11px 13px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+}
+.afb-auto-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+}
+.afb-auto-dot--live {
+  background: var(--success);
+}
+.afb-auto-dot--draft {
+  background: var(--amber);
+}
+.afb-auto-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.afb-auto-name {
+  font-family: var(--font-display);
+  font-weight: 550;
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.afb-auto-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.afb-auto-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.afb-auto-badge--live {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.afb-auto-badge--draft {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+}
+.afb-auto-steps {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--subtle);
+}

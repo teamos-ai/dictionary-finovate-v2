@@ -4,7 +4,7 @@ import { byObject, isProposed, itemsOnPlane, type Plane } from "../ecosystem";
 import type { Area } from "../nav";
 import { DictionaryDrawer } from "../components/DictionaryDrawer";
 import { InfinityBoard } from "../components/InfinityBoard";
-import { CurrentAutomationMap } from "../components/CurrentAutomationMap";
+import { AutomationFlowBoard } from "../components/AutomationFlowBoard";
 import { WorkflowDictionary } from "../components/WorkflowDictionary";
 import { ghlFolderOf, folderRank } from "../data/contactRecord";
 import { Icon } from "../components/Icon";
@@ -128,8 +128,8 @@ export function AreaPage({
 
       {boardOpen &&
         (isWorkflow && plane === "before" ? (
-          /* Current workflows → the real automation node map (folders → steps) */
-          <CurrentAutomationMap mode="full" onClose={() => setBoardOpen(false)} />
+          /* Current workflows → the draggable ReactFlow automation graph */
+          <AutomationFlowBoard onClose={() => setBoardOpen(false)} />
         ) : (
           /* Proposed workflows → the WF-01→07 macro board (unchanged) */
           <InfinityBoard onClose={() => setBoardOpen(false)} />

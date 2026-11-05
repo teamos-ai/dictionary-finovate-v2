@@ -99,10 +99,6 @@ export function ContactRecordGHL() {
           );
         })}
       </div>
-
-      <div className="crx-foot mono">
-        Created by {c.createdBy} · {c.createdOn}
-      </div>
     </div>
   );
 }

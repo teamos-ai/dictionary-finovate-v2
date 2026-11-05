@@ -119,6 +119,7 @@
   gap: 8px;
 }
 .crx-fold {
+  flex: none; /* never let the flex column squash collapsed folders into thin bars */
   border: 1px solid var(--rule);
   border-radius: var(--r-md);
   background: var(--paper);
