@@ -222,8 +222,8 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   leak), 7 nodes each.
 - **Booking button (2026-11-05, `d7dfc92`):** the CTA now points to **https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG**
   (was `.../widget/bookings/lets-chat-os`). It is the only button in the CTA.
-- **▶ Focus now:** Current-state v2 shipped — Workflows is a drill-down node map (detail in the dictionary), Contacts is a
-  faithful GHL record, warnings/nav/subtitles trimmed, marquee slower. All live. Nothing pending our side; next move is Tumai's.
+- **▶ Focus now:** Current-state v3 shipped — Workflows Full screen is a draggable ReactFlow node graph (hub → folders →
+  fan-out automations); contact-panel squash fixed; inline map decluttered. All live. Nothing pending our side; next move is Tumai's.
 - **▶ CRM verification (2026-11-05):** read-only live-GHL pass done. Frozen read-only dossier at
   `~/Documents/ChatGPT/Finovate/verification-2026-11-05/` (CURRENT-STATE-VERIFICATION / -DEEP-CAPTURE / -FLOW-BUILDS,
   OWNER-MANUAL-REVIEW-NOTES, CLI-FIREBASE-CONNECTION-BRIEFING, 22 owner screenshots, config snapshots). Source-of-truth,
@@ -256,10 +256,21 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   (hero, overview-before plane-aware, all 5 `subBefore`). (8) **Marquee slowed** 70s→130s. `CurrentAutomation.tsx` +
   `current-automation.css` are now SUPERSEDED/dead (left in place). tsc + build clean, no console errors; live bundle ==
   local build (`index-CL6u--hV.js`). **Proposed untouched** (DOM-verified: no cam/crx on `after`; InfinityBoard + all 5 `subAfter` intact).
-- **▶ Next step (await Tumai):** nothing owed. Open calls he raised — remove the "What we see"/"Concerns" **sections** too (only
-  their nav links are gone); tighten Contacts secondary-folder fields to exact GHL lists if recaptured. Else (a) share with
-  Finovate, or (b) start the **Proposed-state** build (still frozen — do not touch `after` without his go).
+- **▶ Current-state v3 SHIPPED (2026-11-06, `8962ee2`, PUSHED + DEPLOYED):** feedback on v2.
+  (1) **Workflows Full screen = draggable ReactFlow graph** — NEW `AutomationFlowBoard.tsx` + `automation-flow-board.css`
+  (added dep **`@xyflow/react`** 12.12.1): a GoHighLevel hub wired to all 15 folder nodes; click a folder to fan out its
+  automations as connected nodes; drag any node, pan, scroll-zoom, Controls + MiniMap, paper theme. Replaces the old
+  `CurrentAutomationMap mode="full"` overlay as the full-screen launcher (AreaPage).
+  (2) **Inline workflow map decluttered** — `CurrentAutomationMap` is now inline-only: removed the zoom controls + pan/canvas
+  transform (normal-flow, responsive folder grid); still a clean folder → automation → step drill; "Full screen" is the CTA.
+  (3) **Contact panel squash FIXED** — `.crx-fold { flex: none }` (the flex column was shrinking collapsed folders into hairlines);
+  removed the `.crx-foot` "Created by…" line.
+  tsc + build clean (ReactFlow adds ~weight → one chunk-size warning, acceptable). **Proposed untouched** (DOM-verified:
+  `plane=after` still InfinityBoard inline, no cam/crx/afb, `subAfter` intact).
+- **▶ Next step (await Tumai):** nothing owed. Sections decision = **keep in scroll** (resolved, Tumai 2026-11-06). Optional:
+  tighten Contacts secondary-folder fields to exact GHL lists if recaptured; code-split ReactFlow for a leaner initial load.
+  Else (a) share with Finovate, or (b) start the **Proposed-state** build (still frozen — do not touch `after` without his go).
 - **Don't:** push/deploy without Tumai's OK; touch any Proposed/`after` content (`recommended` items, `subAfter`, after-plane
   design); edit the frozen verification dossier; touch `../audit-finovate/`.
-- **Last updated:** 2026-11-06 by Claude — Current-state v2 (workflow node map + dictionary swap, GHL contact record,
-  warnings/nav/subtitles trimmed, slower marquee) committed `af8d514`, PUSHED + DEPLOYED (live bundle == local build); Proposed untouched.
+- **Last updated:** 2026-11-06 by Claude — v3: draggable ReactFlow full-screen workflow graph (`@xyflow/react`) + contact-panel
+  flex-shrink fix + inline map declutter, committed `8962ee2`, PUSHED + DEPLOYED; Proposed untouched.
