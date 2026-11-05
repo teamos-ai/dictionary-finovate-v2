@@ -222,21 +222,31 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   leak), 7 nodes each.
 - **Booking button (2026-11-05, `d7dfc92`):** the CTA now points to **https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG**
   (was `.../widget/bookings/lets-chat-os`). It is the only button in the CTA.
-- **▶ Focus now:** the CRM-agent verification landed and its data is now IN the Current plane. UI/design stable; current-state
-  DATA reconciled + two new Current-only sections added. Awaiting Tumai's OK to push/deploy.
+- **▶ Focus now:** current-state DATA + the real Workflows structure are both live on the Current plane; client-facing site
+  deployed. Nothing pending on our side — next move is Tumai's (share with Finovate, or start the Proposed-state pass).
 - **▶ CRM verification (2026-11-05):** read-only live-GHL pass done. Frozen read-only dossier at
   `~/Documents/ChatGPT/Finovate/verification-2026-11-05/` (CURRENT-STATE-VERIFICATION / -DEEP-CAPTURE / -FLOW-BUILDS,
   OWNER-MANUAL-REVIEW-NOTES, CLI-FIREBASE-CONNECTION-BRIEFING, 22 owner screenshots, config snapshots). Source-of-truth,
   `chmod a-w` — do NOT edit. Full method/findings in memory `[[audit-finovate-engagement]]`.
-- **▶ Data moved into Current (commit `ba19746`, LOCAL, NOT pushed):** deduped custom_object 226→199 (27 duplicate
+- **▶ Data moved into Current (commit `fad294b`, PUSHED + DEPLOYED):** deduped custom_object 226→199 (27 duplicate
   `custom_objects.application.*` fieldKeys); rewrote each section's Current `subBefore` to the real findings + added
   plane-aware `eyebrowBefore` (192 / 199 / 44 / 6·34 / 62·43-19); new Current-only `RealityCheck` ("What we see today" — empty
   cockpit, data health, automation chaos, pipeline usage) + `BiggestConcerns` ("Our biggest concerns" — GHL red-flag chart,
   8 obstacles). Both gated `plane==="before"` with their own nav links + BG_MAP. `tsc` clean; both planes verified in-browser;
   **Proposed untouched** (no reality/concerns on `after`; eyebrows + `subAfter` unchanged).
-- **▶ Next step:** on Tumai's OK → `git push` (auto-deploys to Vercel — client-facing). Optional follow-up he raised: rebuild
-  the **Workflows** Current preview to show the real 62-flow / 15-folder reality (leave Proposed's WF-01→07 macro map intact).
+- **▶ Workflows Current rebuild SHIPPED (2026-11-06, `ded6fbf`, PUSHED + DEPLOYED):** the Current-plane Workflows preview now
+  shows the REAL GHL automation reality (not the WF-01→07 macro map) — `CurrentAutomation.tsx` + `src/data/currentWorkflows.ts`
+  (generated from the frozen FLOW-BUILDS dossier) + `current-automation.css`: 15 folders, 62 workflows, each badged
+  Published/Unpublished, drill into each one's Definition + "What's built today" + its Flow (step list); NO pipelines, NO
+  asset-finance/WF-01→07 on Current. Searchable dictionary stacked below; **Full screen** opens the whole folder structure as a
+  deep-dive overlay (`CurrentAutomation mode="full"`, not InfinityBoard). **Proposed untouched** — `after` still renders the
+  WF-01→07 InfinityBoard macro board (DOM-verified: wpvAfter true, caInline false, subAfter + "Workflows · 69" eyebrow intact).
+  Plus polish: nav balanced for the 7 Current links (`auto/1fr/auto` grid in shell.css, centered, no toggle overlap); the "Our
+  biggest concerns" card centered (biggest-concerns.css). tsc clean; verified in-browser (drill-down, full-screen, nav, concerns).
+- **▶ Next step (await Tumai):** nothing owed on our side. He may (a) share the live site with Finovate, (b) kick off the
+  **Proposed-state** build (still frozen — do not touch `after` without his go), or (c) swap placeholder data (deal POOL, avatars,
+  overview brand images) when real assets arrive.
 - **Don't:** push/deploy without Tumai's OK; touch any Proposed/`after` content (`recommended` items, `subAfter`, after-plane
   design); edit the frozen verification dossier; touch `../audit-finovate/`.
-- **Last updated:** 2026-11-05 by Claude — CRM verification done + current-state data moved into the Current plane committed
-  (`ba19746`, not pushed); Proposed untouched; awaiting OK to deploy.
+- **Last updated:** 2026-11-06 by Claude — Workflows Current rebuild (real 15-folder/62-flow structure) + nav/concerns polish
+  committed `ded6fbf`, PUSHED + DEPLOYED to the live client URL (data-move batch `fad294b` already live); Proposed untouched.
