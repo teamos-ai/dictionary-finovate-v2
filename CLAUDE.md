@@ -164,4 +164,14 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   **layout locked**. Added phone/chat/task icons. tsc clean; both planes structurally verified (no console errors).
 - **STILL OPEN:** visual pass (pane hidden → structural + tsc only); Tumai's brand images for the overview glass folders;
   opportunity/company custom-field data if he wants those tabs. Owner avatars are initials circles (swap for real photos later).
-- **Last updated:** 2026-11-05 by Claude — design round 6 (6 items incl. GHL pipeline cards) pushed (`72349d3`) + live
+- **Dictionary now themes PER STATE (2026-11-05, `6de66af`):** Current = original warm-paper/grey cabinet; Proposed =
+  white/blue cabinet + yellow legal-pad cards. `drawer.css` base tokens = current; `:root[data-plane="after"] .fq` override =
+  proposed (composite shadows re-resolve via the vars). This is the TEMPLATE for the next ask ↓.
+- **OPEN DECISION — "two states should feel fully different" (Tumai, 2026-11-05):** he wants Current (old ecosystem, existing
+  data, older/paper/grey design) vs Proposed (new CRM, new/cleaner data, modern blue/white design) to read as genuinely
+  distinct, and asked whether to re-engineer. **Recommendation given: NO re-plumb needed** — the `data-plane` architecture
+  already drives both data (one library.json filtered by `status`: built=Current, +recommended=Proposed) and design (per-plane
+  tokens + per-plane component layouts), loads once, switches instantly, no failure modes. Plan to propose: a per-state DESIGN
+  pass (deepen the old-vs-new contrast across hero/previews/folders, dictionary being the template) rather than a re-architecture.
+  Awaiting Tumai's go-ahead on approach before the broad pass.
+- **Last updated:** 2026-11-05 by Claude — dictionary per-state (`6de66af`); awaiting approach decision on deepening the two states
