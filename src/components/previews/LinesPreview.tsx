@@ -254,14 +254,6 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
           })}
         </div>
       </div>
-
-      <div className="lpv-foot">
-        <Icon name="dot" size={14} />
-        <span>
-          <b>{stages.length}</b> stages
-          {active.status === "proposed" ? " · proposed pipeline" : " · live pipeline"} · example cards, auto-scrolling
-        </span>
-      </div>
     </div>
   );
 }

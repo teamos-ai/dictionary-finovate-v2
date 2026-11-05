@@ -20,7 +20,6 @@
 .wpv-before,
 .wpv-after { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .wpv-head { flex: 0 0 auto; }
-.wpv-after-foot { flex: 0 0 auto; }
 
 /* shared header row (eyebrow + tally) */
 .wpv-head {
@@ -431,30 +430,6 @@
   line-height: 1.5;
   color: var(--ink-2);
   padding-left: 18px;
-}
-
-/* grounding footer */
-.wpv-after-foot {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 13px;
-  padding: 10px 12px;
-  border: 1px dashed var(--rule-strong);
-  border-radius: var(--r-md);
-  background: var(--accent-ghost);
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.wpv-after-foot svg {
-  color: var(--accent-text);
-  flex: none;
-  margin-top: 1px;
-}
-.wpv-after-foot .tnum {
-  font-weight: 700;
-  color: var(--ink-2);
 }
 
 /* two-column once the panel is wide enough (desktop split column) */

@@ -51,7 +51,9 @@ export function AreaPage({
     <div className="preview card">
       <div className="pane-tab">
         <Icon name={area.icon} size={15} /> GoHighLevel · {area.label}
-        {plane === "after" && newCount > 0 && <span className="pill-new">+{newCount} new</span>}
+        {plane === "after" && newCount > 0 && !isWorkflow && !isPipeline && (
+          <span className="pill-new">+{newCount} new</span>
+        )}
         {expandable && (
           <button type="button" className="pane-expand" onClick={() => setBoardOpen(true)}>
             <Icon name="expand" size={14} /> Full screen
@@ -80,10 +82,6 @@ export function AreaPage({
           {area.title} <span className="accent">{area.accentWord}</span>
         </h2>
         <p className="page-sub">{plane === "before" ? area.subBefore : area.subAfter}</p>
-        <div className="page-flag mono">
-          <span className={"sev-dot " + (plane === "before" ? "sev-high" : "sev-low")} />
-          {plane === "before" ? "Showing the current state" : "Showing the proposed state"}
-        </div>
       </header>
 
       {isPipeline ? (

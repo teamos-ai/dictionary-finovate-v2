@@ -190,3 +190,22 @@
 .ib-inline .ib-bar { padding: 10px 14px; background: rgba(255, 255, 255, 0.86); }
 .ib-inline .ib-sub { display: none; }
 @media (min-width: 900px) { .ib-inline .ib-sub { display: block; } }
+
+/* ---------------------------------------------------------------------------
+ * Current / paper plane — render the whole board (inline macro map + the
+ * full-screen overlay) as pencil-on-paper instead of the blue blueprint, so it
+ * matches the rest of the Current-state design. Only the hard-coded white/blue
+ * values are overridden; every other colour is already a token that flips to
+ * grey on the before plane.
+ * ------------------------------------------------------------------------- */
+:root[data-plane="before"] .ib-inline,
+:root[data-plane="before"] .ib-overlay {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(20, 22, 27, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 22, 27, 0.06) 1px, transparent 1px);
+}
+:root[data-plane="before"] .ib-bar { background: rgba(252, 251, 247, 0.92); }
+:root[data-plane="before"] .ib-inline .ib-bar { background: rgba(252, 251, 247, 0.86); }
+:root[data-plane="before"] .ib-node { background: var(--paper-2); }
+:root[data-plane="before"] .ib-hint { background: rgba(245, 243, 236, 0.86); }

@@ -140,7 +140,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 input { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
 svg { display: block; }
-:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--subtle); border-radius: var(--r-sm); }
+:focus-visible:not(input):not(textarea) { outline: none; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--subtle); border-radius: var(--r-sm); }
 ::selection { background: var(--accent-soft); color: var(--ink); }
 
 /* ------------------------- cross-cutting primitives ---------------------- */

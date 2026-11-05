@@ -60,10 +60,6 @@ export function Hero({ plane, setPlane }: { plane: Plane; setPlane: (p: Plane) =
         <div className="hero-actions">
           <PlaneToggle plane={plane} setPlane={setPlane} size="lg" />
         </div>
-        <div className="hero-cue mono">
-          <span className={"cue-dot " + (plane === "before" ? "is-before" : "is-after")} />
-          {plane === "before" ? "You're looking at the current state" : "You're looking at the proposed state"}
-        </div>
         <a className="hero-scroll" href="#contacts" aria-label="Start the audit">
           <Icon name="chevdown" size={18} />
         </a>

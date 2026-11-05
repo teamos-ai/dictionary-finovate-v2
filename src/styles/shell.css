@@ -218,7 +218,7 @@
 .video-cap b { color: var(--muted); font-weight: 700; }
 
 /* ------------------------------- foot ------------------------------------ */
-.foot { border-top: 1px solid var(--rule); padding: 26px 0; }
+.foot { background: var(--paper); border-top: 1px solid var(--rule); padding: 26px 0; }
 .foot-in { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--subtle); }
 
 /* ------------------------------- sweep flourish -------------------------- */

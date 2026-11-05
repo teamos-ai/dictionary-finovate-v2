@@ -123,14 +123,6 @@ export function WorkflowsPreview({ lib, plane }: { lib: Library; plane: Plane })
         <div className="wpv-boardwrap">
           <InfinityBoard mode="inline" />
         </div>
-
-        <div className="wpv-after-foot">
-          <Icon name="link" size={13} />
-          <span>
-            Plus your <span className="tnum">{before.total}</span> existing workflows, rebuilt to fire
-            on structure — not spelling. Open <b>Full screen</b> for the whole board.
-          </span>
-        </div>
       </div>
     </div>
   );

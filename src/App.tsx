@@ -34,16 +34,19 @@ function useBgStage(ready: boolean) {
       ([el]) => el
     ) as [Element, string][];
     if (!pairs.length) return;
-    const bgOf = new Map(pairs.map(([el, bg]) => [el, bg] as const));
     document.documentElement.dataset.bg = "hero";
+    const visible = new Set<Element>();
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            const bg = bgOf.get(e.target);
-            if (bg) document.documentElement.dataset.bg = bg;
-          }
-        });
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target);
+          else visible.delete(e.target);
+        }
+        // Pick the TOP-MOST section (DOM order) currently in the centre band, so the
+        // hero + fold stay grid-free regardless of scroll direction. This fixes the
+        // stale grid that latched when scrolling up or jumping back to the top.
+        const top = pairs.find(([el]) => visible.has(el));
+        if (top) document.documentElement.dataset.bg = top[1];
       },
       { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
     );

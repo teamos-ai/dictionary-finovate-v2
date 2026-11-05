@@ -288,18 +288,20 @@ export function InfinityBoard({
         </div>
 
         <div className="ib-bar-r">
-          <div className="ib-zoom">
-            <button type="button" onClick={() => zoomAtCentre(1 / 1.2)} aria-label="Zoom out">
-              <Icon name="minus" size={16} />
-            </button>
-            <span className="ib-zoom-n tnum">{Math.round(view.k * 100)}%</span>
-            <button type="button" onClick={() => zoomAtCentre(1.2)} aria-label="Zoom in">
-              <Icon name="plus" size={16} />
-            </button>
-            <button type="button" onClick={fit} aria-label="Fit to screen">
-              <Icon name="compress" size={15} />
-            </button>
-          </div>
+          {mode === "overlay" && (
+            <div className="ib-zoom">
+              <button type="button" onClick={() => zoomAtCentre(1 / 1.2)} aria-label="Zoom out">
+                <Icon name="minus" size={16} />
+              </button>
+              <span className="ib-zoom-n tnum">{Math.round(view.k * 100)}%</span>
+              <button type="button" onClick={() => zoomAtCentre(1.2)} aria-label="Zoom in">
+                <Icon name="plus" size={16} />
+              </button>
+              <button type="button" onClick={fit} aria-label="Fit to screen">
+                <Icon name="compress" size={15} />
+              </button>
+            </div>
+          )}
           {mode === "overlay" && (
             <button type="button" className="ib-close" onClick={onClose} aria-label="Close board">
               <Icon name="close" size={16} /> Esc
