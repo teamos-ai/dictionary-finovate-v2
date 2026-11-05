@@ -1,15 +1,14 @@
 # Next Actions (read first to resume)
 
-**State:** Design round 8 (Tumai's polish pass — 7 small fixes) is BUILT + tsc-clean + **fresh-tab verified both planes (clean
-console)** + **PUSHED + DEPLOYED** — latest **`b03d5c2`** (prod `dpl_4Pzm…` READY), live at
-**https://dictionary-finovate-v2.vercel.app**. `npm run dev` → :5297.
+**State:** Round 8 polish + #3 resolution + booking link are BUILT + tsc-clean + **fresh-tab verified both planes (clean
+console)** + **PUSHED + DEPLOYED** — latest **`d7dfc92`**, live at **https://dictionary-finovate-v2.vercel.app**. `npm run dev` → :5297.
 
-**▶ AWAITING TUMAI — #3 automation inline panel (A/B/C):** he asked to make the Current automation panel "look the same way"
-as the Proposed macro map, in paper. The paper THEMING is done (round 8); the Current inline panel still shows the messy
-"tangle". Swapping it to the map is ~1 line in WorkflowsPreview.tsx, but InfinityBoard's FLOW is a fixed 7-node constant →
-Current would display the PROPOSED WF-01→07 flow as if live today (breaks the locked "no invented claims" rule + flattens the
-messy→clean contrast). Options: **(A)** clone + paper (fast, misrepresents); **(B)** same paper map design w/ REAL current
-workflows as content (honest, bigger — add a 2nd flow dataset); **(C)** keep the tangle inline (full-screen already paper).
+**#3 RESOLVED — Tumai chose A (`d7dfc92`):** Current automation inline panel now shows the SAME paper macro map as Proposed
+(WorkflowsPreview `plane==="before"` → `<InfinityBoard mode="inline" />`); paper (Current) vs blue (Proposed). Honesty kept per
+his "keep the current state audit true and somewhat honest": Current still carries its "Current workflows · N live · N groups"
+tally + the amber "fragile tag names — a typo stops the journey" caveat (map = journey STRUCTURE, not a claim it's automated
+today). Dead tangle code (`hashInt`/`WEB_PATHS`) removed; `.wpv-tangle*` CSS now orphaned (left, harmless).
+**Booking button** → https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG (was `.../bookings/lets-chat-os`).
 
 **Round 8 (2026-11-05) — done (`b03d5c2`):** Tumai's polish pass, verified both planes.
 (1) **Footer** solid plane-aware fill — `.foot { background: var(--paper) }` (shell.css) → paper-brown on Current, white on

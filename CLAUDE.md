@@ -212,12 +212,14 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   batch won = lowest DOM section), so scrolling up / jumping to top left data-bg stuck on "grid". Now tracks a visible Set and picks
   the TOP-MOST section in the centre band (direction-independent). Verified: jump-to-top → "hero", fold → "plain", grid only on
   #values/#tags/#lines.
-- **OPEN DECISION — #3 automation INLINE panel (Tumai, 2026-11-05):** he asked to make the Current automation panel "look the same
-  way" as the Proposed macro map, in paper. Theming is DONE (round 8 #3). BUT the Current inline panel still shows the deliberately
-  -messy "tangle" (not the map). Swapping it is a ~1-line change in WorkflowsPreview.tsx (`plane==="before"` branch → `<InfinityBoard
-  mode="inline" />`) — HELD because InfinityBoard's FLOW is a fixed 7-node constant, so Current would show the PROPOSED WF-01→07 flow
-  as if it's live today (conflicts with the locked "no invented claims" rule + flattens the messy→clean contrast). Options put to
-  Tumai: **(A)** literal clone + paper (fastest, but misrepresents current + flattens contrast); **(B)** same paper map design but
-  with the REAL current workflows as content (honest, preserves contrast, bigger build — add a 2nd flow dataset to FLOWS); **(C)**
-  keep the tangle inline (only the full-screen is now paper). Awaiting his call.
-- **Last updated:** 2026-11-05 by Claude — design round 8 shipped (`b03d5c2`), deploy READY; #3 inline-panel decision (A/B/C) awaiting Tumai
+- **#3 RESOLVED — Tumai chose A (2026-11-05, `d7dfc92`):** the Current automation inline panel now renders the SAME paper-themed
+  macro map as Proposed (WorkflowsPreview `plane==="before"` branch → `<InfinityBoard mode="inline" />`), differentiated by paper
+  (Current) vs blue (Proposed). **Honesty guardrail kept** per his "keep the current state audit true and somewhat honest": the
+  Current panel still shows its "Current workflows · {N} live · {N} groups" tally + the amber "many triggered by fragile tag names —
+  a typo quietly stops the journey" caveat, so the map reads as the journey's STRUCTURE, not a claim the clean automation runs today.
+  Removed the now-dead tangle code (`hashInt` + `WEB_PATHS`); the `.wpv-tangle*` CSS in preview-workflows.css is now orphaned (left
+  in place, harmless). Verified both planes: Current board paper #F5F3EC + honest copy, Proposed board white/blue (override doesn't
+  leak), 7 nodes each.
+- **Booking button (2026-11-05, `d7dfc92`):** the CTA now points to **https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG**
+  (was `.../widget/bookings/lets-chat-os`). It is the only button in the CTA.
+- **Last updated:** 2026-11-05 by Claude — #3 resolved (A + honest framing) + booking link updated (`d7dfc92`), deploy READY
