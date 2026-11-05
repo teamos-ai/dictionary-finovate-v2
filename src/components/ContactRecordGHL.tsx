@@ -11,7 +11,8 @@ import { Icon } from "./Icon";
  * Folders are collapsed by default; the first two open to show the detail.
  * ========================================================================== */
 
-const OPEN_BY_DEFAULT = new Set(["Contact", "General Info"]);
+// All folders collapsed on load — the viewer expands each one manually.
+const OPEN_BY_DEFAULT = new Set<string>();
 
 export function ContactRecordGHL() {
   const c = CONTACT_RECORD;
