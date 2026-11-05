@@ -1,8 +1,30 @@
 # Next Actions (read first to resume)
 
-**State:** Design round 7 (Tumai's "final design changes") is BUILT + tsc-clean + **fresh-tab verified both planes (clean
-console)** + **PUSHED + DEPLOYED** — latest **`bd2eb6f`** (prod `dpl_6uw3…` READY), live at
+**State:** Design round 8 (Tumai's polish pass — 7 small fixes) is BUILT + tsc-clean + **fresh-tab verified both planes (clean
+console)** + **PUSHED + DEPLOYED** — latest **`b03d5c2`** (prod `dpl_4Pzm…` READY), live at
 **https://dictionary-finovate-v2.vercel.app**. `npm run dev` → :5297.
+
+**▶ AWAITING TUMAI — #3 automation inline panel (A/B/C):** he asked to make the Current automation panel "look the same way"
+as the Proposed macro map, in paper. The paper THEMING is done (round 8); the Current inline panel still shows the messy
+"tangle". Swapping it to the map is ~1 line in WorkflowsPreview.tsx, but InfinityBoard's FLOW is a fixed 7-node constant →
+Current would display the PROPOSED WF-01→07 flow as if live today (breaks the locked "no invented claims" rule + flattens the
+messy→clean contrast). Options: **(A)** clone + paper (fast, misrepresents); **(B)** same paper map design w/ REAL current
+workflows as content (honest, bigger — add a 2nd flow dataset); **(C)** keep the tangle inline (full-screen already paper).
+
+**Round 8 (2026-11-05) — done (`b03d5c2`):** Tumai's polish pass, verified both planes.
+(1) **Footer** solid plane-aware fill — `.foot { background: var(--paper) }` (shell.css) → paper-brown on Current, white on
+Proposed; no grid/warm bleed (strip was transparent over the fixed bg-stage). (2) **Search focus box gone** — scoped global
+`:focus-visible` off text inputs (`:not(input):not(textarea)`, tokens.css) + removed the Values/Tags `:focus-within` box-shadow
+rings; buttons/links keep their ring. (3) **Automation paper theming** — `:root[data-plane="before"]` override in
+infinity-board.css paper-themes the macro map + full-screen board on Current (were always white/blue); Proposed stays blue.
+(4) **Automation preview simplified** — removed `.wpv-after-foot` grey note, the `+N new` badge (workflows), and the zoom-%
+panel from the INLINE board (`.ib-zoom` gated to `mode==="overlay"`; full-screen keeps it; scroll-zoom + `.ib-hint` kept).
+(5) **Status sub-lines removed** — `.hero-cue` (Hero.tsx) + `.page-flag` (AreaPage.tsx → all 5 section heads). (6) **Pipelines**
+— removed the `+N new` badge (`!isPipeline`) + `.lpv-foot` meta line. (7) **Hero bg bug FIXED** — rewrote App.tsx bg-spy from
+latch-on-enter (lowest DOM section won) to a visible-Set + top-most-section pick (direction-independent); verified jump-to-top →
+"hero", fold → "plain", grid only on #values/#tags/#lines.
+
+**Round 7 (2026-11-05) — done (`bd2eb6f`):**
 
 **Round 7 (2026-11-05) — done (`bd2eb6f`):** Tumai's final layout pass.
 (1) **Below the fold = one plain backdrop** — Contact Fields + "Your CRM, as it runs today" on a single plain colour (paper

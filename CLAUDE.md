@@ -193,4 +193,31 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   images for the overview glass folders (round 3) — swap into GlassFolder recipes when they arrive. (c) no opportunity/company
   custom-field data in the audit (Custom Fields tabs are the real objects we have) — capture from GHL later if wanted.
   (d) ContactsPreview shows placeholder field VALUES (audit captured definitions, not a contact's data).
-- **Last updated:** 2026-11-05 by Claude — design round 7 shipped (`bd2eb6f`), deploy READY; approach locked on the data-plane setup
+- **Design round 8 PUSHED + DEPLOYED (2026-11-05, `b03d5c2`):** Tumai's polish pass — verified both planes (tsc + console clean, fresh-tab DOM probes).
+  (1) **Footer** — `.foot` now has its own solid plane-aware fill (`background: var(--paper)` in shell.css) → full paper-brown on
+  Current, full white on Proposed; no grid/warm tone bleeds through (the strip was render-transparent over the fixed bg-stage).
+  (2) **Search focus box** — scoped the global `:focus-visible` ring away from text inputs (`:not(input):not(textarea)`, tokens.css)
+  + dropped the coloured `:focus-within` box-shadow rings on Values + Tags search; clicking a search field no longer draws a box
+  over the text. Buttons/links/folders keep their keyboard focus ring.
+  (3) **Automation theming** — added a `:root[data-plane="before"]` override in infinity-board.css so the macro map + full-screen
+  board render in warm paper + graphite grid on Current (were hard-coded white/blue always); Proposed stays blue. Verified: Current
+  full-screen overlay bg now paper (#F5F3EC), nodes paper-2.
+  (4) **Automation preview simplified** — removed the grey `.wpv-after-foot` note, the `+N new` badge (workflows), and the zoom-%
+  panel from the INLINE preview (gated `.ib-zoom` to `mode==="overlay"`; full-screen keeps it; scroll-to-zoom + `.ib-hint` kept).
+  (5) **Status sub-lines removed** — deleted `.hero-cue` (Hero.tsx) + `.page-flag` (AreaPage.tsx, one deletion clears all 5 section
+  heads): no more "Showing the current/proposed state" / "You're looking at…" lines.
+  (6) **Pipelines** — removed the `+N new` header badge (AreaPage condition `!isPipeline`) and the `.lpv-foot` "N stages · … ·
+  example cards, auto-scrolling" line.
+  (7) **Hero bg bug FIXED** — rewrote the bg-spy IntersectionObserver (App.tsx): it was latching on enter-events (last entry in the
+  batch won = lowest DOM section), so scrolling up / jumping to top left data-bg stuck on "grid". Now tracks a visible Set and picks
+  the TOP-MOST section in the centre band (direction-independent). Verified: jump-to-top → "hero", fold → "plain", grid only on
+  #values/#tags/#lines.
+- **OPEN DECISION — #3 automation INLINE panel (Tumai, 2026-11-05):** he asked to make the Current automation panel "look the same
+  way" as the Proposed macro map, in paper. Theming is DONE (round 8 #3). BUT the Current inline panel still shows the deliberately
+  -messy "tangle" (not the map). Swapping it is a ~1-line change in WorkflowsPreview.tsx (`plane==="before"` branch → `<InfinityBoard
+  mode="inline" />`) — HELD because InfinityBoard's FLOW is a fixed 7-node constant, so Current would show the PROPOSED WF-01→07 flow
+  as if it's live today (conflicts with the locked "no invented claims" rule + flattens the messy→clean contrast). Options put to
+  Tumai: **(A)** literal clone + paper (fastest, but misrepresents current + flattens contrast); **(B)** same paper map design but
+  with the REAL current workflows as content (honest, preserves contrast, bigger build — add a 2nd flow dataset to FLOWS); **(C)**
+  keep the tangle inline (only the full-screen is now paper). Awaiting his call.
+- **Last updated:** 2026-11-05 by Claude — design round 8 shipped (`b03d5c2`), deploy READY; #3 inline-panel decision (A/B/C) awaiting Tumai
