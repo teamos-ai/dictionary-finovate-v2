@@ -167,11 +167,30 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
 - **Dictionary now themes PER STATE (2026-11-05, `6de66af`):** Current = original warm-paper/grey cabinet; Proposed =
   white/blue cabinet + yellow legal-pad cards. `drawer.css` base tokens = current; `:root[data-plane="after"] .fq` override =
   proposed (composite shadows re-resolve via the vars). This is the TEMPLATE for the next ask ↓.
-- **OPEN DECISION — "two states should feel fully different" (Tumai, 2026-11-05):** he wants Current (old ecosystem, existing
-  data, older/paper/grey design) vs Proposed (new CRM, new/cleaner data, modern blue/white design) to read as genuinely
-  distinct, and asked whether to re-engineer. **Recommendation given: NO re-plumb needed** — the `data-plane` architecture
-  already drives both data (one library.json filtered by `status`: built=Current, +recommended=Proposed) and design (per-plane
-  tokens + per-plane component layouts), loads once, switches instantly, no failure modes. Plan to propose: a per-state DESIGN
-  pass (deepen the old-vs-new contrast across hero/previews/folders, dictionary being the template) rather than a re-architecture.
-  Awaiting Tumai's go-ahead on approach before the broad pass.
-- **Last updated:** 2026-11-05 by Claude — dictionary per-state (`6de66af`); awaiting approach decision on deepening the two states
+- **APPROACH LOCKED (Tumai, 2026-11-05):** "stay on the same setup based on your recommendation." The `data-plane` architecture
+  stays — one `library.json` filtered by `status` (built=Current, +recommended=Proposed) drives both data and design; no
+  re-plumb. We deepen the per-state contrast through design, not re-architecture.
+- **Design round 7 PUSHED + DEPLOYED (2026-11-05, `bd2eb6f`):** Tumai's "final design changes."
+  (1) **Below the fold = one plain backdrop** — "Your Contact Fields" + "Your CRM, as it runs today" sit on a single plain
+  colour (paper on Current, white on Proposed) all the way down; the **grid background begins below** the Contact Fields
+  section (`BG_MAP` in App.tsx: .overview + #contacts → "plain"; #values onward → "grid"; rhythm.css `data-bg="plain"`).
+  (2) **Hero gradual fade** — one soft ~280px bottom gradient from the contour map into the plain fold colour (`.hero::after`
+  in rhythm.css; replaced the old `.overview` gradient) for a seamless, not-too-fast transition.
+  (3) **Deal Pipelines = GHL fidelity** — `LinesPreview` rebuilt: RANDOM EXAMPLE names only (12-deal POOL, never real data);
+  every card carries a **real corporate profile photo** (`public/img/avatars/avatar-{1-9}.jpg`, sips-optimised from
+  `~/Desktop/corporate-profiles 2 copy`, assigned by name-hash → never a blank owner); **vertical scroll removed**
+  (board `overflow-y:hidden`, counts capped to fit one view); **horizontal auto-scroll** — slow left↔right ping-pong,
+  pauses on hover/pointer (raf loop in LinesPreview); coloured GHL stage headers (stage tint on Proposed) + action-icon row.
+  (4) **Automations = inline macro map** — the node-map now renders INSIDE the Workflows preview (`InfinityBoard mode="inline"`,
+  7 nodes WF-01→07, white+blue blueprint, no banner/ribbon colours); **Full screen** still opens the pan/zoom detail board.
+  `FLOW`/`FlowNode` moved into `InfinityBoard.tsx` to break a circular import.
+  (5) **Next step = one button** — `CTA` collapsed to a single "Book a build call" →
+  https://start.onestaaack.ai/widget/bookings/lets-chat-os (read-only-audit fine print kept).
+  **Verified:** tsc clean; fresh-tab DOM probes both planes + clean console — fake names, photos never blank, no vscroll,
+  hscroll room (534px), 8 coloured stage headers on Proposed, inline board 7 nodes, single CTA → booking URL. Deploy READY.
+- **STILL OPEN:** (a) the pane was hidden so the auto-scroll ping-pong, the hero gradual fade and the below-fold plain→grid
+  hand-off are confirmed structurally (DOM) but not eyeballed — do a visible-pane look on the live URL. (b) Tumai's brand
+  images for the overview glass folders (round 3) — swap into GlassFolder recipes when they arrive. (c) no opportunity/company
+  custom-field data in the audit (Custom Fields tabs are the real objects we have) — capture from GHL later if wanted.
+  (d) ContactsPreview shows placeholder field VALUES (audit captured definitions, not a contact's data).
+- **Last updated:** 2026-11-05 by Claude — design round 7 shipped (`bd2eb6f`), deploy READY; approach locked on the data-plane setup

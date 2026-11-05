@@ -1,7 +1,25 @@
 # Next Actions (read first to resume)
 
-**State:** Design rounds 4–6 are all BUILT + tsc/structural-verified + **PUSHED + DEPLOYED** — latest **`72349d3`** (prod
-`dpl_549k…` READY), live at **https://dictionary-finovate-v2.vercel.app**. `npm run dev` → :5297.
+**State:** Design round 7 (Tumai's "final design changes") is BUILT + tsc-clean + **fresh-tab verified both planes (clean
+console)** + **PUSHED + DEPLOYED** — latest **`bd2eb6f`** (prod `dpl_6uw3…` READY), live at
+**https://dictionary-finovate-v2.vercel.app**. `npm run dev` → :5297.
+
+**Round 7 (2026-11-05) — done (`bd2eb6f`):** Tumai's final layout pass.
+(1) **Below the fold = one plain backdrop** — Contact Fields + "Your CRM, as it runs today" on a single plain colour (paper
+on Current / white on Proposed) all the way down; the **grid starts BELOW** Contact Fields (`BG_MAP`: .overview + #contacts →
+"plain"; #values onward → "grid"). (2) **Hero gradual fade** — one soft ~280px `.hero::after` gradient into the plain fold
+(replaced the `.overview` gradient). (3) **Deal Pipelines = GHL-real** — RANDOM EXAMPLE names only (12-deal `POOL`, never real
+data); **real profile photos** on every card (`public/img/avatars/avatar-{1-9}.jpg`, name-hash assigned, never blank); **no
+vscroll** (`overflow-y:hidden`, counts capped); **auto h-scroll** slow left↔right ping-pong, pauses on hover (raf loop). (4)
+**Automations = inline macro map** — `InfinityBoard mode="inline"` INSIDE the Workflows preview (7 nodes WF-01→07, white/blue
+blueprint, no banner colours); Full screen → detail board. `FLOW` moved into `InfinityBoard.tsx` (circular-import fix). (5)
+**Next step = ONE button** — CTA → "Book a build call" → https://start.onestaaack.ai/widget/bookings/lets-chat-os.
+**Verified:** tsc clean; fresh-tab DOM probes both planes + clean console (fake names, photos never blank, no vscroll, 534px
+hscroll room, 8 coloured stage headers on Proposed, inline board 7 nodes, single CTA → booking URL). Deploy READY.
+
+**APPROACH LOCKED:** Tumai — "stay on the same setup." `data-plane` stays; deepen per-state contrast via design, no re-plumb.
+**Still owed:** a visible-pane eyeball of round 7 on the live URL (pane was hidden → DOM-verified, not screenshot); plus the
+brand images for the overview glass folders when Tumai sends them.
 
 **Round 6 (2026-11-05) — done:** (1) hero→white **fold fade** (`.overview` gradient, rhythm.css). (2) **3-stage folder clicks**
 — open (fan files) → 2nd click navigates (GlassFolder `onActivate` + Overview `jump`). (3) **dictionary white/blue** (`--tui-*`
