@@ -1,5 +1,29 @@
 # Progress
 
+## 2026-11-05 (polish rounds 7–8 + #3 + booking) — shipped + deployed
+- **Round 7 (`bd2eb6f`):** below-fold plain backdrop (grid starts under Contact Fields); one hero gradual fade; Deal Pipelines
+  rebuilt to GHL fidelity (RANDOM example names only, real profile photos per card from `~/Desktop/corporate-profiles 2 copy` →
+  `public/img/avatars/`, no vertical scroll, auto left↔right scroll); automation macro map moved INLINE into the Workflows preview;
+  CTA collapsed to a single "Book a build call" button. Verified both planes (tsc + fresh-tab DOM probes, console clean).
+- **Round 8 (`b03d5c2`) — 7 polish fixes.** Change-sites located via a 7-agent read-only discovery workflow (`wf_74a354d4-8cb`,
+  ~1.08M tokens), then implemented solo (files overlapped, so parallel edits weren't safe):
+  (1) footer solid plane-aware fill (`.foot { background: var(--paper) }` → paper on Current, white on Proposed);
+  (2) search focus-box removed site-wide (scoped global `:focus-visible` off text inputs + dropped the Values/Tags container rings);
+  (3) automation board paper-themed on Current (`:root[data-plane="before"]` override; Proposed stays blue);
+  (4) automation preview simplified (removed grey foot note, `+N new` badge on workflows, inline zoom panel — kept in full-screen);
+  (5) removed every "Showing the … state" sub-line (`.hero-cue` + `.page-flag` → all 5 section heads);
+  (6) Pipelines `+N new` badge + `.lpv-foot` meta line removed;
+  (7) **hero bg bug FIXED** — rewrote the bg-spy from latch-on-enter (lowest DOM section won) to a visible-Set + top-most-section
+  pick (direction-independent). Verified both planes incl. a scroll test: jump-to-top → `data-bg` "hero", fold → "plain".
+- **#3 resolved + booking (`d7dfc92`):** Tumai chose **A** — the Current automation inline panel now renders the SAME paper macro
+  map as Proposed (was the dot-tangle), honesty kept (Current retains its "N live · N groups" tally + the amber fragile-tags caveat);
+  removed dead tangle code (`hashInt`/`WEB_PATHS`). CTA booking button repointed to
+  `https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG`. Verified both planes (Current paper, Proposed blue, override
+  doesn't leak), tsc + console clean.
+- All pushed to `main` → Vercel auto-deploy (each verified READY); live at https://dictionary-finovate-v2.vercel.app.
+- **Caveat:** the Browser pane was hidden all session, so verification was STRUCTURAL (DOM probes + tsc + console + a scroll test),
+  not screenshots — the visual *feel* of the paper map + fades still wants an eyeball on the live URL.
+
 ## 2026-11-05 (later) — Polish batch v2 pushed + deployed
 - 7-item batch (Pipelines rename · Current/Proposed switcher · dynamic headers · wider viewport · full-width Pipelines ·
   full-screen InfinityBoard + stacked dict · white/blue proposed theme incl. hero) committed **31bb855** + pushed to `main`.

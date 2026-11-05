@@ -17,3 +17,13 @@
 - **Default plane = BEFORE.** *Why:* show them their current state first, so the toggle lands.
 - **Drop the localStorage edit/overlay machinery** from the old data.ts. *Why:* not needed for a
   decision artefact; keep the code lean.
+- **Architecture stays single-plane `data-plane` — no re-plumb** (Tumai, 2026-11-05). *Why:* one
+  `library.json` filtered by `status` drives BOTH the data and the design; loads once, switches
+  instantly, no loading/data/design failure modes. Deepen the two states via design, not re-architecture.
+- **#3 — both states show the SAME automation macro map (option A); Current = paper, Proposed = blue**
+  (Tumai, 2026-11-05). *Why:* he wants the two states visually consistent ("look the same way"). Honesty
+  preserved by keeping the Current panel's real "N live · N groups" count + the amber fragile-tags caveat,
+  so the map reads as the journey's STRUCTURE, not a claim the clean automation runs today — upholds the
+  locked "no invented claims" rule.
+- **Never use a coloured left-side accent banner** (2026-11-05; global memory `no-left-accent-banner`).
+  *Why:* it reads as generic AI; convey state via tinted background / full border / shadow instead.

@@ -222,4 +222,12 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   leak), 7 nodes each.
 - **Booking button (2026-11-05, `d7dfc92`):** the CTA now points to **https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG**
   (was `.../widget/bookings/lets-chat-os`). It is the only button in the CTA.
-- **Last updated:** 2026-11-05 by Claude — #3 resolved (A + honest framing) + booking link updated (`d7dfc92`), deploy READY
+- **▶ Focus now:** validating the CURRENT-STATE data before it's finalised in the audit. The UI/design is shipped + stable
+  (rounds 1–8 + #3 + booking all live); the open work is DATA accuracy, not layout.
+- **▶ Next step:** await two inputs, then reconcile them into the current-state data (`public/library.json` + the preview panels):
+  (1) Tumai's answers from a Codex interview (key questions); (2) an AI agent's pass through the live GHL CRM verifying the
+  current-state setup is configured correctly. We have that info before the current-state data goes into the audit.
+- **Don't:** finalise/trust the current-state data before the CRM-agent verification lands; commit/push/deploy new work without
+  Tumai's OK; touch `../audit-finovate/`.
+- **Open question:** none blocking on design (it's settled). Data accuracy of the current state is pending the two inputs above.
+- **Last updated:** 2026-11-05 by Claude — /save checkpoint: #3 + booking shipped (`d7dfc92`), deploy READY; next focus = current-state DATA validation (Codex interview + CRM agent) before it enters the audit.

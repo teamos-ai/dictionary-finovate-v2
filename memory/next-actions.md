@@ -3,6 +3,13 @@
 **State:** Round 8 polish + #3 resolution + booking link are BUILT + tsc-clean + **fresh-tab verified both planes (clean
 console)** + **PUSHED + DEPLOYED** — latest **`d7dfc92`**, live at **https://dictionary-finovate-v2.vercel.app**. `npm run dev` → :5297.
 
+**▶ NEXT FOCUS — validate the CURRENT-STATE data before it's finalised in the audit (Tumai, 2026-11-05):** the UI/design is
+shipped + stable; the open work is now DATA accuracy, not layout. Two inputs are coming first: (1) **Tumai is being interviewed
+by Codex** to answer some key questions; (2) **an AI agent will go back through the live GHL CRM** to verify the current-state
+setup is actually configured correctly. **We hold both results, then reconcile them into the audit's current-state data**
+(`public/library.json` + the preview panels). **Do NOT finalise/trust the current-state numbers or content until that CRM
+verification lands.** Single next step: wait for the Codex answers + the CRM-agent findings, then update the current-state data.
+
 **#3 RESOLVED — Tumai chose A (`d7dfc92`):** Current automation inline panel now shows the SAME paper macro map as Proposed
 (WorkflowsPreview `plane==="before"` → `<InfinityBoard mode="inline" />`); paper (Current) vs blue (Proposed). Honesty kept per
 his "keep the current state audit true and somewhat honest": Current still carries its "Current workflows · N live · N groups"
