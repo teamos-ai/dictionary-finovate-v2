@@ -222,8 +222,8 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   leak), 7 nodes each.
 - **Booking button (2026-11-05, `d7dfc92`):** the CTA now points to **https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG**
   (was `.../widget/bookings/lets-chat-os`). It is the only button in the CTA.
-- **▶ Focus now:** Current-state v3 shipped — Workflows Full screen is a draggable ReactFlow node graph (hub → folders →
-  fan-out automations); contact-panel squash fixed; inline map decluttered. All live. Nothing pending our side; next move is Tumai's.
+- **▶ Focus now:** Current-state polished & live — Proposed below-fold is now pure white (grid only on the data sections) and the
+  Current contact panel loads with all folders collapsed. Earlier v3: ReactFlow full-screen workflow graph. Next move is Tumai's.
 - **▶ CRM verification (2026-11-05):** read-only live-GHL pass done. Frozen read-only dossier at
   `~/Documents/ChatGPT/Finovate/verification-2026-11-05/` (CURRENT-STATE-VERIFICATION / -DEEP-CAPTURE / -FLOW-BUILDS,
   OWNER-MANUAL-REVIEW-NOTES, CLI-FIREBASE-CONNECTION-BRIEFING, 22 owner screenshots, config snapshots). Source-of-truth,
@@ -267,10 +267,14 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   removed the `.crx-foot` "Created by…" line.
   tsc + build clean (ReactFlow adds ~weight → one chunk-size warning, acceptable). **Proposed untouched** (DOM-verified:
   `plane=after` still InfinityBoard inline, no cam/crx/afb, `subAfter` intact).
+- **▶ Polish SHIPPED (2026-11-06, `968882c` + `a778e6d`, PUSHED + DEPLOYED):** (a) **Proposed below-fold = pure white** —
+  `rhythm.css` after-plane grid no longer forced on every section; it follows the per-section rhythm, so hero/fold stay white
+  (hero fades into white) and the blue grid appears only on the data sections (#values/#tags/#lines). (b) **Contact panel loads
+  all folders collapsed** — `ContactRecordGHL` `OPEN_BY_DEFAULT` now empty (viewer expands manually). Verified in-browser; paper untouched.
 - **▶ Next step (await Tumai):** nothing owed. Sections decision = **keep in scroll** (resolved, Tumai 2026-11-06). Optional:
   tighten Contacts secondary-folder fields to exact GHL lists if recaptured; code-split ReactFlow for a leaner initial load.
   Else (a) share with Finovate, or (b) start the **Proposed-state** build (still frozen — do not touch `after` without his go).
 - **Don't:** push/deploy without Tumai's OK; touch any Proposed/`after` content (`recommended` items, `subAfter`, after-plane
   design); edit the frozen verification dossier; touch `../audit-finovate/`.
-- **Last updated:** 2026-11-06 by Claude — v3: draggable ReactFlow full-screen workflow graph (`@xyflow/react`) + contact-panel
-  flex-shrink fix + inline map declutter, committed `8962ee2`, PUSHED + DEPLOYED; Proposed untouched.
+- **Last updated:** 2026-11-06 by Claude — polish: Proposed below-fold now pure white (grid only on data sections) + Current
+  contact panel loads all folders collapsed, committed `968882c` + `a778e6d`, PUSHED + DEPLOYED; Proposed untouched.
