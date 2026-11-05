@@ -15,6 +15,7 @@ import "./styles/drawer.css";
 import "./styles/rhythm.css";
 import "./styles/reality-check.css";
 import "./styles/biggest-concerns.css";
+import "./styles/current-automation.css";
 import "./styles/section-band.css";
 import "./styles/customer-marquee.css";
 import "./styles/infinity-board.css";

@@ -4,6 +4,7 @@ import { byObject, isProposed, itemsOnPlane, type Plane } from "../ecosystem";
 import type { Area } from "../nav";
 import { DictionaryDrawer } from "../components/DictionaryDrawer";
 import { InfinityBoard } from "../components/InfinityBoard";
+import { CurrentAutomation } from "../components/CurrentAutomation";
 import { Icon } from "../components/Icon";
 import { ContactsPreview } from "../components/previews/ContactsPreview";
 import { CustomFieldsPreview } from "../components/previews/CustomFieldsPreview";
@@ -102,7 +103,14 @@ export function AreaPage({
         </div>
       )}
 
-      {boardOpen && <InfinityBoard onClose={() => setBoardOpen(false)} />}
+      {boardOpen &&
+        (isWorkflow && plane === "before" ? (
+          /* Current workflows → the real folder structure deep-dive */
+          <CurrentAutomation mode="full" onClose={() => setBoardOpen(false)} />
+        ) : (
+          /* Proposed workflows → the WF-01→07 macro board (unchanged) */
+          <InfinityBoard onClose={() => setBoardOpen(false)} />
+        ))}
     </section>
   );
 }

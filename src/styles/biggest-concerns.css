@@ -14,7 +14,8 @@
 
 .bc-card {
   overflow: hidden; /* clip the header fill to the card radius */
-  max-width: 820px;
+  max-width: 880px;
+  margin-inline: auto; /* centre the chart in the section */
 }
 
 /* header row — empty checkbox + list name, GHL smart-list style */

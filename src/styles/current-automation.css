@@ -1,0 +1,331 @@
+/* ============================================================================
+ * Current automation folder board (CurrentAutomation.tsx). Survey theme tokens.
+ * Published = green/success · Unpublished (draft) = amber. Current plane only.
+ * ========================================================================== */
+.ca-inline {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 12px;
+}
+
+/* header bar */
+.ca-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+}
+.ca-bar-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ca-bar-v {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+/* the amber "why it's messy" note */
+.ca-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  flex: none;
+  padding: 10px 12px;
+  background: var(--amber-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--amber-text);
+}
+.ca-note svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--amber-text);
+}
+
+/* scrollable folder list */
+.ca-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background: var(--paper-2);
+}
+
+/* folders (accordion) */
+.ca-folder {
+  border-bottom: 1px solid var(--rule);
+}
+.ca-folder:last-child {
+  border-bottom: none;
+}
+.ca-folder > summary,
+.ca-wf > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.ca-folder > summary::-webkit-details-marker,
+.ca-wf > summary::-webkit-details-marker {
+  display: none;
+}
+.ca-folder-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+}
+.ca-folder-head:hover {
+  background: var(--paper-3);
+}
+.ca-folder-ic {
+  color: var(--muted);
+  flex: none;
+}
+.ca-folder-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-right: auto;
+}
+.ca-folder-tally {
+  display: inline-flex;
+  gap: 6px;
+  flex: none;
+}
+.ca-pill {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+.ca-pill-live {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.ca-pill-draft {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+}
+.ca-chev {
+  color: var(--subtle);
+  flex: none;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.ca-folder[open] > summary .ca-chev,
+.ca-wf[open] > summary .ca-chev {
+  transform: rotate(90deg);
+}
+
+.ca-folder-body {
+  padding: 2px 10px 10px 34px;
+}
+
+/* workflow rows (nested accordion) */
+.ca-wf {
+  border-top: 1px solid var(--rule);
+}
+.ca-wf:first-child {
+  border-top: none;
+}
+.ca-wf-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 6px;
+}
+.ca-wf-head:hover {
+  background: var(--paper-3);
+  border-radius: var(--r-sm);
+}
+.ca-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.ca-dot-live {
+  background: var(--success);
+}
+.ca-dot-draft {
+  background: var(--amber);
+}
+.ca-wf-name {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-right: auto;
+  line-height: 1.3;
+}
+.ca-badge {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  flex: none;
+}
+.ca-badge-live {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.ca-badge-draft {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+}
+.ca-wf-steps {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--subtle);
+  flex: none;
+  min-width: 52px;
+  text-align: right;
+}
+
+/* workflow detail */
+.ca-wf-detail {
+  padding: 4px 6px 14px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  border-left: 2px solid var(--rule);
+  margin: 0 0 6px 2px;
+}
+.ca-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ca-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.ca-def,
+.ca-built {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.ca-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ca-steps li {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.ca-steps .ca-more {
+  list-style: none;
+  margin-left: -20px;
+  color: var(--subtle);
+  font-style: italic;
+}
+.ca-noflow {
+  font-size: 12px;
+  color: var(--subtle);
+  font-style: italic;
+}
+
+/* ---- full-screen overlay ---- */
+.ca-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(16, 19, 27, 0.5);
+  backdrop-filter: blur(3px);
+}
+.ca-overlay-card {
+  width: min(960px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.ca-overlay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-2);
+  flex: none;
+}
+.ca-overlay-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+}
+.ca-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+}
+.ca-close:hover {
+  background: var(--paper-3);
+  color: var(--ink);
+}
+.ca-overlay-body {
+  padding: 18px 20px 20px;
+  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ca-overlay-body .ca-list {
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .ca-folder-body {
+    padding-left: 16px;
+  }
+  .ca-wf-steps {
+    display: none;
+  }
+}
