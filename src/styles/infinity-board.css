@@ -172,3 +172,21 @@
   .ib-overlay { animation: none; }
   .ib-node { transition: none; }
 }
+
+/* ---- inline mode: the macro map embedded in the Workflows preview ---------- */
+.ib-inline {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(rgba(51, 72, 143, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 72, 143, 0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.ib-inline .ib-bar { padding: 10px 14px; background: rgba(255, 255, 255, 0.86); }
+.ib-inline .ib-sub { display: none; }
+@media (min-width: 900px) { .ib-inline .ib-sub { display: block; } }

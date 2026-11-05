@@ -1,6 +1,89 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { FLOW } from "./previews/WorkflowsPreview";
 import { Icon } from "./Icon";
+
+/* The proposed partner-onboarding flow (WF-01 → 07). Lives here (the board owns
+ * it) so WorkflowsPreview can render the board inline without a circular import. */
+export interface FlowNode {
+  code: string;
+  title: string;
+  icon: string;
+  stage: string;
+  trigger: string;
+  action: string;
+  stop: string;
+}
+export const FLOW: FlowNode[] = [
+  {
+    code: "WF-01",
+    title: "Enquiry capture",
+    icon: "contact",
+    stage: "01 New Enquiry",
+    trigger: "Enquiry submission / manual enquiry classification.",
+    action:
+      "Create/update contact; tag Prospect; acknowledge; assign follow-up; transition only on application.",
+    stop: "Transition only on application.",
+  },
+  {
+    code: "WF-02",
+    title: "Application creation",
+    icon: "field",
+    stage: "03 Application Received",
+    trigger: "Application submission / controlled manual start.",
+    action:
+      "Create onboarding opportunity; record required fields; initialise checklist; confirm receipt (Email 1).",
+    stop: "Receipt confirmed (Email 1).",
+  },
+  {
+    code: "WF-03",
+    title: "Documents & reminders",
+    icon: "book",
+    stage: "04 Documents Outstanding",
+    trigger: "Application created / upload received / checklist changed.",
+    action:
+      "Recompute outstanding items (never stale); secure upload instructions + reminders on a business-day schedule.",
+    stop: "No outstanding items remain.",
+  },
+  {
+    code: "WF-04",
+    title: "Approval & exceptions",
+    icon: "check",
+    stage: "05 Under Review",
+    trigger: "All requirements verified / flagged.",
+    action:
+      "Create reviewer task (nominated staff only); route Approved / More-info / On-hold / Declined. No auto-approve.",
+    stop: "No auto-approve — a reviewer decides.",
+  },
+  {
+    code: "WF-05",
+    title: "Partner welcome",
+    icon: "sparkle",
+    stage: "06 Approved / Activation",
+    trigger: "Approval Status becomes Approved.",
+    action:
+      "Set Referrer Partner + Active; send welcome + marketing pack + portal links once (Email 3).",
+    stop: "Sent once (Email 3).",
+  },
+  {
+    code: "WF-06",
+    title: "Training & activation",
+    icon: "play",
+    stage: "07 Active Referrer",
+    trigger: "Approved broker created.",
+    action:
+      "Training invite; personal check-in; monitor first referral; stop the first-referral chase on success.",
+    stop: "First referral achieved.",
+  },
+  {
+    code: "WF-07",
+    title: "Engagement & reactivation",
+    icon: "arrow",
+    stage: "07 Active Referrer",
+    trigger: "Referral event / defined inactivity.",
+    action:
+      "Update First/Last Referral Date + engagement classification; trigger partner support.",
+    stop: "Partner support triggered.",
+  },
+];
 
 /* ============================================================================
  * InfinityBoard — a full-screen, pannable / zoomable automation canvas.
@@ -74,7 +157,13 @@ const FLOWS: { id: string; label: string; nodes: Placed[] }[] = [
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-export function InfinityBoard({ onClose }: { onClose: () => void }) {
+export function InfinityBoard({
+  onClose,
+  mode = "overlay",
+}: {
+  onClose?: () => void;
+  mode?: "overlay" | "inline";
+}) {
   const canvasRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ x: 40, y: 40, k: 0.8 });
   const [flowId, setFlowId] = useState("broker");
@@ -98,19 +187,20 @@ export function InfinityBoard({ onClose }: { onClose: () => void }) {
     fit();
   }, [fit]);
 
-  /* Esc to close + lock body scroll while open */
+  /* Esc to close + lock body scroll — the full-screen overlay only */
   useEffect(() => {
+    if (mode !== "overlay") return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onClose?.();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
-  }, [onClose]);
+  }, [onClose, mode]);
 
   /* non-passive wheel zoom, toward the cursor */
   useEffect(() => {
@@ -160,13 +250,22 @@ export function InfinityBoard({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="ib-overlay" role="dialog" aria-modal="true" aria-label="Automation board">
+    <div
+      className={mode === "inline" ? "ib-inline" : "ib-overlay"}
+      role={mode === "overlay" ? "dialog" : "group"}
+      aria-modal={mode === "overlay" ? true : undefined}
+      aria-label="Automation board"
+    >
       <div className="ib-bar">
         <div className="ib-bar-l">
           <span className="ib-badge">
-            <Icon name="workflow" size={15} /> Automation Board
+            <Icon name="workflow" size={15} /> Automation Map
           </span>
-          <span className="ib-sub">Workflows layered on the pipeline · drag to pan, scroll to zoom</span>
+          <span className="ib-sub">
+            {mode === "inline"
+              ? "The whole automation ecosystem · scroll to zoom, drag to pan · Full screen for detail"
+              : "Workflows layered on the pipeline · drag to pan, scroll to zoom"}
+          </span>
         </div>
 
         <div className="ib-flows" role="tablist" aria-label="Flows">
@@ -201,9 +300,11 @@ export function InfinityBoard({ onClose }: { onClose: () => void }) {
               <Icon name="compress" size={15} />
             </button>
           </div>
-          <button type="button" className="ib-close" onClick={onClose} aria-label="Close board">
-            <Icon name="close" size={16} /> Esc
-          </button>
+          {mode === "overlay" && (
+            <button type="button" className="ib-close" onClick={onClose} aria-label="Close board">
+              <Icon name="close" size={16} /> Esc
+            </button>
+          )}
         </div>
       </div>
 

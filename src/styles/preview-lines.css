@@ -81,7 +81,8 @@
 .lpv-board {
   flex: 1 1 auto;
   min-height: 0;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: hidden; /* fits in one view — no vertical scroll */
   padding-bottom: 4px;
 }
 .lpv-board::-webkit-scrollbar { height: 9px; width: 9px; }
@@ -167,18 +168,14 @@
 }
 .lpv-owner {
   flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: hsl(var(--h, 214) 52% 90%);
-  color: hsl(var(--h, 214) 55% 32%);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  box-shadow: inset 0 0 0 1px hsl(var(--h, 214) 45% 80%);
+  overflow: hidden;
+  background: var(--paper-3);
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
 }
+.lpv-owner img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .lpv-meta { display: flex; flex-direction: column; gap: 4px; margin: 0; }
 .lpv-mrow { display: flex; align-items: baseline; gap: 8px; }

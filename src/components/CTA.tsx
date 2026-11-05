@@ -39,22 +39,21 @@ export function CTA() {
             Let's build the system <span className="accent">you just saw.</span>
           </h2>
           <p className="cta-sub">
-            A two-minute walkthrough of exactly how your Finance OS ecosystem comes together —
-            then the fastest way to get it live.
+            Book a call and we'll walk you through exactly how your Finance OS ecosystem comes
+            together — and the fastest way to get it live.
           </p>
           <div className="cta-actions">
-            <a className="btn btn-primary" href="#start">
-              <Icon name="check" size={16} /> Approve the build
-            </a>
-            <a className="btn" href="#start">
-              <Icon name="calendar" size={16} /> Book the build call
-            </a>
-            <a className="btn btn-ghost" href="#start">
-              <Icon name="external" size={15} /> View the audit invoice
+            <a
+              className="btn btn-primary"
+              href="https://start.onestaaack.ai/widget/bookings/lets-chat-os"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="calendar" size={16} /> Book a build call
             </a>
           </div>
           <p className="cta-fine mono">
-            Read-only audit · GoHighLevel location TZ9G7ow6YsTPOzkmvpE3 · nothing is written back.
+            Read-only audit · nothing is written back to your GoHighLevel.
           </p>
         </div>
 

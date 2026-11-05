@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Library } from "../../types";
 import { type Plane } from "../../ecosystem";
 import { Icon } from "../Icon";
@@ -6,11 +6,12 @@ import { Icon } from "../Icon";
 /* ============================================================================
  * LinesPreview — a GoHighLevel deal-pipeline KANBAN, matched to the real GHL UI.
  *   • Coloured stage headers (stage colour + emoji + "N opportunities · AU$total")
- *   • Deal cards: name · owner avatar · Business name / Source / Loan type / Value
- *     + the GHL action-icon row (call · SMS · tags · notes · tasks · appts).
- *   BEFORE shows the live pipelines (greyed); AFTER leads with the two proposed
- *   Finance OS pipelines. Card data is illustrative PLACEHOLDER (swapped later) —
- *   the point is the layout matches GHL exactly and is locked across the audit.
+ *   • Deal cards: name · owner photo · Business name / Source / Loan type / Value
+ *     + the GHL action-icon row.
+ *   Names + businesses are RANDOM EXAMPLE data (never real); every card carries a
+ *   random profile photo (no blanks). The board auto-scrolls left↔right so the
+ *   whole pipeline is seen without grabbing a scrollbar, and fits with no vertical
+ *   scroll. Data swaps later — the layout is locked across the audit.
  * ========================================================================== */
 
 type Pipeline = NonNullable<Library["meta"]["pipelines"]>[number];
@@ -20,51 +21,42 @@ const ASSET = "pl-asset-finance-deal-pipeline-proposed";
 const LEAD_GEN = "pl-1-lead-generation-pipeline";
 
 const cleanName = (s: string) => s.replace(/\s*\(proposed\)\s*/i, "").trim();
-const stageLabel = (s: string) => s.replace(/\s+/g, " ").trim(); // keep the emoji — it's part of the GHL look
+const stageLabel = (s: string) => s.replace(/\s+/g, " ").trim(); // keep the emoji — part of the GHL look
 const FMT = (v: number) => "AU$" + v.toLocaleString("en-AU") + ".00";
 
-/* ---- illustrative placeholder deals (design is the deliverable; data swaps later) ---- */
+/* ---- RANDOM EXAMPLE deals (never real data; swapped later) ---- */
 interface Deal {
   name: string;
   business: string;
   source: string;
   loan: string;
   value: number;
-  owner: string;
 }
 const POOL: Deal[] = [
-  { name: "Regan Constructions Pty Ltd", business: "Regan Constructions Pty Ltd", source: "Existing client", loan: "Commercial loan", value: 57113, owner: "Karlie Scharfenberg" },
-  { name: "Emma & Kyle Trebel", business: "Trebel Family Trust", source: "Client referral", loan: "Car loan", value: 639994, owner: "Leah Mardon" },
-  { name: "Sean McBride — Increase", business: "McBride Holdings", source: "Client referral", loan: "Caravan finance", value: 678000, owner: "Sam Cole" },
-  { name: "Tracy Regan — Ocean", business: "Ocean & Dening", source: "Existing client", loan: "Boat loan", value: 241456, owner: "Karlie Scharfenberg" },
-  { name: "Esteem Property Trust", business: "Esteem Property Trust", source: "Networking", loan: "Commercial loan", value: 200000, owner: "Jordan Ellison" },
-  { name: "Daizie & Tom Myers", business: "Myers Family Trust", source: "Website", loan: "Car loan", value: 144000, owner: "Leah Mardon" },
-  { name: "Joshua Garland — INV", business: "PAYG", source: "Broker referral", loan: "Dirt-bike finance", value: 82000, owner: "Sam Cole" },
-  { name: "Nautic Transport Pty Ltd", business: "Nautic Transport", source: "Existing client", loan: "Equipment finance", value: 126000, owner: "Karlie Scharfenberg" },
-  { name: "The Holland Family Trust", business: "Holland Family Trust", source: "Client referral", loan: "Camper trailer", value: 50000, owner: "Jordan Ellison" },
-  { name: "Renee Hay", business: "PAYG", source: "Website", loan: "Personal loan", value: 61000, owner: "Leah Mardon" },
-  { name: "Sally & Scott McMurray", business: "Altura Funds", source: "Networking", loan: "Boat loan", value: 320000, owner: "Sam Cole" },
-  { name: "Chris Commerford", business: "The Loans Suite Group", source: "Networking", loan: "Car loan", value: 48000, owner: "Jordan Ellison" },
+  { name: "Jordan Avery", business: "Avery Holdings", source: "Website", loan: "Car loan", value: 54000 },
+  { name: "Morgan Blake", business: "Blake & Co", source: "Client referral", loan: "Caravan finance", value: 72000 },
+  { name: "Riverstone Trust", business: "Riverstone Pty Ltd", source: "Networking", loan: "Commercial loan", value: 210000 },
+  { name: "Casey Fontaine", business: "Fontaine Trades", source: "Broker referral", loan: "Equipment finance", value: 138000 },
+  { name: "Harper Lane", business: "Lane Family Trust", source: "Existing client", loan: "Boat loan", value: 320000 },
+  { name: "Quinn Delgado", business: "Delgado Logistics", source: "Website", loan: "Dirt-bike finance", value: 48000 },
+  { name: "Sawyer Reid", business: "Reid Holdings", source: "Client referral", loan: "Camper trailer", value: 61000 },
+  { name: "Emerson Clarke", business: "Clarke Group", source: "Networking", loan: "Personal loan", value: 29000 },
+  { name: "Rowan Mercer", business: "Mercer Marine", source: "Existing client", loan: "Boat loan", value: 415000 },
+  { name: "Finley Dawson", business: "Dawson Earthworks", source: "Broker referral", loan: "Commercial loan", value: 184000 },
+  { name: "Alex Monroe", business: "Monroe Transport", source: "Website", loan: "Car loan", value: 67000 },
+  { name: "Reese Calloway", business: "Calloway Co", source: "Client referral", loan: "Equipment finance", value: 95000 },
 ];
 
-const AV_HUES = [214, 32, 268, 158, 338, 46];
-const initials = (name: string) =>
-  name
-    .replace(/[^A-Za-z &]/g, "")
-    .split(/\s+/)
-    .filter((p) => p && p !== "&")
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join("")
-    .toUpperCase();
-const hueOf = (s: string) => {
+const AVATARS = 9;
+const hash = (s: string) => {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return AV_HUES[h % AV_HUES.length];
+  return h;
 };
+const photoOf = (name: string) => (hash(name) % AVATARS) + 1;
 
-/* varying card counts per stage, so the board reads like a real one */
-const COUNTS = [2, 3, 1, 1, 0, 1, 2, 1, 1];
+/* varying card counts per stage — capped low so the board never needs vertical scroll */
+const COUNTS = [2, 3, 1, 2, 0, 1, 2, 1, 1];
 function dealsFor(stageIdx: number, pipelineId: string): Deal[] {
   const n = COUNTS[stageIdx % COUNTS.length];
   const base = (stageIdx * 3 + pipelineId.length) % POOL.length;
@@ -72,7 +64,6 @@ function dealsFor(stageIdx: number, pipelineId: string): Deal[] {
   for (let k = 0; k < n; k++) out.push(POOL[(base + k) % POOL.length]);
   return out;
 }
-/* deterministic little activity badges (notes / tags), like the GHL card chips */
 const badge = (seed: string, salt: number) => {
   let h = salt;
   for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
@@ -86,6 +77,8 @@ const tabRank = (p: Pipeline) => {
   return 3;
 };
 
+const BASE = import.meta.env.BASE_URL;
+
 function DealCard({ d }: { d: Deal }) {
   const tags = badge(d.name, 7);
   const notes = badge(d.business, 13);
@@ -93,8 +86,8 @@ function DealCard({ d }: { d: Deal }) {
     <article className="lpv-card">
       <div className="lpv-card-top">
         <span className="lpv-dname">{d.name}</span>
-        <span className="lpv-owner" style={{ ["--h" as string]: hueOf(d.owner) }} title={d.owner} aria-hidden="true">
-          {initials(d.owner)}
+        <span className="lpv-owner" aria-hidden="true">
+          <img src={`${BASE}img/avatars/avatar-${photoOf(d.name)}.jpg`} alt="" loading="lazy" draggable={false} />
         </span>
       </div>
       <dl className="lpv-meta">
@@ -138,6 +131,49 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
   const [picked, setPicked] = useState<string | null>(null);
   const activeId = picked && shown.some((p) => p.id === picked) ? picked : defaultId;
   const active = shown.find((p) => p.id === activeId) ?? shown[0];
+
+  // auto-scroll the board left↔right (slow ping-pong), paused on hover/touch
+  const boardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = boardRef.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let dir = 1;
+    let paused = false;
+    let last = 0;
+    const SPEED = 30; // px / second — gentle
+    const tick = (t: number) => {
+      if (!last) last = t;
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max > 6 && !paused) {
+        let next = el.scrollLeft + dir * SPEED * dt;
+        if (next >= max) {
+          next = max;
+          dir = -1;
+        } else if (next <= 0) {
+          next = 0;
+          dir = 1;
+        }
+        el.scrollLeft = next;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const pause = () => (paused = true);
+    const resume = () => (paused = false);
+    el.addEventListener("pointerenter", pause);
+    el.addEventListener("pointerleave", resume);
+    el.addEventListener("pointerdown", pause);
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointerenter", pause);
+      el.removeEventListener("pointerleave", resume);
+      el.removeEventListener("pointerdown", pause);
+    };
+  }, [activeId, plane]);
+
   if (!active) return null;
 
   const baseName = cleanName(active.name).toLowerCase();
@@ -148,7 +184,6 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
 
   return (
     <div className="lpv">
-      {/* pipeline selector */}
       <div className="lpv-tabs" role="tablist" aria-label="Pipelines">
         {shown.map((p) => {
           const on = p.id === activeId;
@@ -183,8 +218,8 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
         </div>
       )}
 
-      {/* the kanban */}
-      <div className="lpv-board">
+      {/* the kanban — auto-scrolls horizontally; no vertical scroll */}
+      <div className="lpv-board" ref={boardRef}>
         <div className="lpv-cols">
           {stages.map((s, i) => {
             const deals = dealsFor(i, active.id);
@@ -224,7 +259,7 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
         <Icon name="dot" size={14} />
         <span>
           <b>{stages.length}</b> stages
-          {active.status === "proposed" ? " · proposed pipeline" : " · live pipeline"} · placeholder deal cards
+          {active.status === "proposed" ? " · proposed pipeline" : " · live pipeline"} · example cards, auto-scrolling
         </span>
       </div>
     </div>

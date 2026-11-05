@@ -62,7 +62,7 @@ body { background: var(--paper); }           /* fallback behind the stage */
  * with a gridded page, and opening the full-screen board then feels like stepping
  * onto the drafting grid. Defined BEFORE the proposed-plane block so the after
  * white stage below still wins for this section too (equal specificity → order). */
-:root[data-bg="plain"] .bg-stage { background-color: #ffffff; }
+:root[data-bg="plain"] .bg-stage { background-color: var(--paper); }
 :root[data-bg="plain"] .bg-grid { opacity: 0; }
 
 /* ===== Proposed State — white engineering graph paper ========================
@@ -84,10 +84,19 @@ body { background: var(--paper); }           /* fallback behind the stage */
 /* …but the Workflows section keeps NO grid even on the proposed plane (0,4,0 > 0,3,0). */
 :root[data-plane="after"][data-bg="plain"] .bg-grid { opacity: 0; }
 
-/* ===== Fold transition — the folder (overview) section fades from the hero
- * background into a clean, plain backdrop (white on the proposed plane, warm
- * paper on the current one), so the folders sit on a calm surface rather than
- * the busy hero map + grid. Gradual + well spread (≈300px), not heavy. ======= */
-.overview {
-  background: linear-gradient(to bottom, transparent 0, transparent 40px, var(--paper) 340px);
+/* ===== Fold transition — the hero's contour map fades GRADUALLY (≈280px) into
+ * the plain fold backdrop (warm paper on Current, white on Proposed). The
+ * overview + Contact-Fields sections sit on that plain stage; the grid begins
+ * below them. The fade sits above the hero map but below the hero content. ===== */
+.hero-inner { position: relative; z-index: 2; }
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 280px;
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent, var(--paper));
+  pointer-events: none;
 }

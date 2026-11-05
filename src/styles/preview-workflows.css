@@ -475,3 +475,13 @@
     max-height: none;
   }
 }
+
+/* the inline macro-map board fills the Workflows preview (AFTER) */
+.wpv-boardwrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}

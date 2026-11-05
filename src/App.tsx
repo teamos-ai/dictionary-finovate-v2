@@ -17,10 +17,10 @@ const NAV_H = 60;
 /** Which background treatment each section drives as it crosses the viewport centre. */
 const BG_MAP: [string, string][] = [
   [".hero", "hero"],
-  [".overview", "grid"],
-  ["#contacts", "paper"],
-  ["#values", "grid"],
-  ["#tags", "warm"],
+  [".overview", "plain"], // folder section sits on the plain fold backdrop (paper / white)
+  ["#contacts", "plain"], // …and stays plain all the way through Contact Fields
+  ["#values", "grid"], // the grid background begins here
+  ["#tags", "grid"],
   ["#lines", "grid"],
   ["#workflows", "plain"],
   [".cta", "warm"],
