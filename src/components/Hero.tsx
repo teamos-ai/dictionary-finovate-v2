@@ -54,8 +54,7 @@ export function Hero({ plane, setPlane }: { plane: Plane; setPlane: (p: Plane) =
           )}
         </h1>
         <p className="hero-sub">
-          Every field, tag, value, pipeline and flow in your GoHighLevel — and the ecosystem it
-          should be. Move the loupe over the map. Then flip the switch.
+          Every field, tag, value, pipeline and flow in your GoHighLevel.
         </p>
         <div className="hero-actions">
           <PlaneToggle plane={plane} setPlane={setPlane} size="lg" />

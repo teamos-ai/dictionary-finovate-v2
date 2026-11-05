@@ -26,7 +26,7 @@ export const AREAS: Area[] = [
     title: "Your Contact",
     accentWord: "Fields",
     subBefore:
-      "192 fields — broker and referrer data scattered across free-text boxes, mirrored one-way from Ambition Cloud. The same entities (asset, broker, seller) are modelled again as custom objects, so the data lives twice.",
+      "192 fields, mirrored one-way from Ambition Cloud.",
     subAfter:
       "A two-track model — who a contact IS, kept separate from where they are in onboarding. ‘Relationship Type’ becomes the spine.",
   },
@@ -40,7 +40,7 @@ export const AREAS: Area[] = [
     title: "Your Custom",
     accentWord: "Fields",
     subBefore:
-      "199 distinct fields across five custom objects — 226 raw, because the Application object alone carries 27 duplicate field keys. A CRM being run like a spreadsheet.",
+      "199 fields across five custom objects — 27 of them duplicates.",
     subAfter:
       "The same fields, organised by object the GoHighLevel way — plus the two-track contact model adding 28 governed fields.",
   },
@@ -54,7 +54,7 @@ export const AREAS: Area[] = [
     title: "Your Tagging",
     accentWord: "System",
     subBefore:
-      "44 ad-hoc tags. Automations key off the tag NAME — one rename or typo silently breaks a workflow.",
+      "44 ad-hoc tags, with no governing system.",
     subAfter:
       "A governed taxonomy — onboarding, source, asset-type, product and deal. 20 new tags, grouped and named.",
   },
@@ -68,7 +68,7 @@ export const AREAS: Area[] = [
     title: "Your Deal",
     accentWord: "Pipelines",
     subBefore:
-      "6 pipelines, 34 stages — but 96.7% of 8,696 deals sit in just two (a 2-stage Ambition mirror plus a reactivation bucket). The detailed journey pipelines are nearly empty, so the real deal flow can't be tracked.",
+      "6 pipelines, 34 stages — but 97% of deals sit in just two.",
     subAfter:
       "Two purpose-built pipelines: an 8-stage Asset Finance deal flow and an 8-stage Broker Onboarding journey.",
   },
@@ -82,7 +82,7 @@ export const AREAS: Area[] = [
     title: "Your",
     accentWord: "Workflows",
     subBefore:
-      "62 workflows scattered across 15 folders — three the team didn't know existed, with Ambition Cloud logic split across three. Many fire on the fragile tag names above, so a typo quietly stops the journey.",
+      "62 workflows across 15 folders, with no shared structure.",
     subAfter:
       "Seven new workflows (WF-01 → 07) rebuilt on the governed model. They fire on structure, not spelling.",
   },

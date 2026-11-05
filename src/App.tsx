@@ -112,17 +112,11 @@ export default function App() {
   }
 
   const tot = useMemo(() => (lib ? totals(lib.items) : { before: 0, after: 0, delta: 0 }), [lib]);
-  // Current-only "What we see" section gets its own nav entry on the before plane.
+  // Nav shows the five audit layers only. The Reality / Concerns sections stay in
+  // the scroll but are no longer nav entries — keeps the menu minimal and balanced.
   const navAreas = useMemo<{ key: string; label: string; icon: string }[]>(() => {
-    const base = AREAS.map((a) => ({ key: a.key, label: a.label, icon: a.icon }));
-    return plane === "before"
-      ? [
-          { key: "reality", label: "What we see", icon: "warn" },
-          { key: "concerns", label: "Concerns", icon: "close" },
-          ...base,
-        ]
-      : base;
-  }, [plane]);
+    return AREAS.map((a) => ({ key: a.key, label: a.label, icon: a.icon }));
+  }, []);
   const activeId = useScrollSpy(navAreas.map((a) => a.key));
   useBgStage(!!lib);
 

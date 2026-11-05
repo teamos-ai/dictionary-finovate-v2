@@ -13,7 +13,7 @@
   gap: 16px;
   width: max-content;
   will-change: transform;
-  animation: cmq-scroll 70s linear infinite;
+  animation: cmq-scroll 130s linear infinite;
 }
 /* left → right: start shifted one copy left, slide back to 0, then repeat */
 @keyframes cmq-scroll {

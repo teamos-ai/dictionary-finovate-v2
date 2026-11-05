@@ -208,16 +208,6 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
         })}
       </div>
 
-      {plane === "before" && (
-        <div className="lpv-note">
-          <Icon name="warn" size={15} />
-          <span>
-            No asset-finance deal pipeline and no broker-onboarding pipeline — deals live in the
-            Ambition mirror, not a board you control.
-          </span>
-        </div>
-      )}
-
       {/* the kanban — auto-scrolls horizontally; no vertical scroll */}
       <div className="lpv-board" ref={boardRef}>
         <div className="lpv-cols">

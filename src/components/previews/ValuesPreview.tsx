@@ -140,23 +140,15 @@ export function ValuesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
         </div>
       </div>
 
-      {/* The before/after story note (hidden while searching) */}
-      {!searching &&
-        (after ? (
-          <div className="vpv-note vpv-note--good">
-            <Icon name="sparkle" size={15} className="vpv-note-ic" />
-            <span>
-              Five governed links added for the partner programme; the empty templates retired.
-            </span>
-          </div>
-        ) : (
-          <div className="vpv-note vpv-note--warn">
-            <Icon name="warn" size={15} className="vpv-note-ic" />
-            <span>
-              Most values are empty review-site templates — clutter your merges scroll past.
-            </span>
-          </div>
-        ))}
+      {/* Proposed-plane story note only (hidden while searching); no warning on Current. */}
+      {!searching && after && (
+        <div className="vpv-note vpv-note--good">
+          <Icon name="sparkle" size={15} className="vpv-note-ic" />
+          <span>
+            Five governed links added for the partner programme; the empty templates retired.
+          </span>
+        </div>
+      )}
 
       {/* The table */}
       <div className="vpv-table">

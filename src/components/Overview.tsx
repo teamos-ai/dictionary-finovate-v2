@@ -127,8 +127,13 @@ export function Overview({ lib, plane }: { lib: Library; plane: Plane }) {
           )}
         </h2>
         <p className="overview-sub">
-          <span className="tnum mono">{tot.before}</span> live records today ·{" "}
-          <b className="tnum mono accent">+{tot.delta}</b> proposed. Open a folder, or click a file to inspect it.
+          <span className="tnum mono">{tot.before}</span> live records today.{" "}
+          {plane === "after" && (
+            <>
+              <b className="tnum mono accent">+{tot.delta}</b> proposed.{" "}
+            </>
+          )}
+          Open a folder, or click a file to inspect it.
         </p>
       </div>
 

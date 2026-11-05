@@ -2,7 +2,7 @@ import type { Library } from "../../types";
 import { type Plane } from "../../ecosystem";
 import { Icon } from "../Icon";
 import { InfinityBoard } from "../InfinityBoard";
-import { CurrentAutomation } from "../CurrentAutomation";
+import { CurrentAutomationMap } from "../CurrentAutomationMap";
 
 /* ============================================================================
  * Workflows preview.
@@ -17,7 +17,7 @@ export function WorkflowsPreview({ lib: _lib, plane }: { lib: Library; plane: Pl
   if (plane === "before") {
     return (
       <div className="wpv-root">
-        <CurrentAutomation mode="inline" />
+        <CurrentAutomationMap mode="inline" />
       </div>
     );
   }

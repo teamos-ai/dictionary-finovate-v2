@@ -1,0 +1,205 @@
+/* ============================================================================
+ * contact-record.css — the Current-plane GoHighLevel CONTACT panel mock (.crx-*).
+ * Masthead + tabs + search + the client's real folder structure, filled with
+ * illustrative values. Paper theme (Current plane).
+ * ========================================================================== */
+.crx {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--paper-2);
+}
+
+/* masthead */
+.crx-record {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.crx-avatar {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  object-fit: cover;
+  background: var(--paper-3);
+  outline: 1px solid rgba(0, 0, 0, 0.1);
+  outline-offset: -1px;
+}
+.crx-record-id {
+  min-width: 0;
+}
+.crx-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.crx-record-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+.crx-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--subtle);
+}
+.crx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+
+/* tabs */
+.crx-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px 0;
+}
+.crx-tab {
+  flex: 1;
+  text-align: center;
+  padding: 9px 10px;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--subtle);
+  background: var(--paper-3);
+  border: 1px solid var(--rule);
+  border-bottom: none;
+}
+.crx-tab.is-active {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* search */
+.crx-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 14px 4px;
+  padding: 9px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--subtle);
+}
+.crx-search-ph {
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+/* accordion */
+.crx-acc {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.crx-fold {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--paper);
+  overflow: hidden;
+}
+.crx-fold.is-open {
+  border-color: var(--rule-strong);
+}
+.crx-fold-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 15px;
+  border: none;
+  background: var(--paper-3);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+.crx-fold.is-open .crx-fold-head {
+  border-bottom: 1px solid var(--rule);
+}
+.crx-fold-name {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.crx-fold-count {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--subtle);
+}
+.crx-fold-caret {
+  flex: none;
+  color: var(--subtle);
+  transition: transform 0.18s ease;
+}
+.crx-fold-caret.open {
+  transform: rotate(180deg);
+}
+.crx-fold-body {
+  padding: 6px 15px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* field rows — GHL stacks the label above the value */
+.crx-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+.crx-row:first-child {
+  border-top: none;
+}
+.crx-row-label {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.crx-row-value {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--ink);
+}
+.crx-row-value.is-empty {
+  color: var(--subtle);
+}
+
+/* footer */
+.crx-foot {
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 10.5px;
+  color: var(--subtle);
+}

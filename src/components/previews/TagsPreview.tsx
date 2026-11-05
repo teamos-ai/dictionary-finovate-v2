@@ -182,7 +182,7 @@ export function TagsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
     return built.slice().sort((a, b) => hash(a.id) - hash(b.id));
   }, [tags]);
 
-  const { riskMap, riskPairs } = useMemo(() => {
+  const { riskMap } = useMemo(() => {
     const built = tags.filter(isToday);
     const map = new Map<string, string>(); // id -> the colliding tag's name
     const pairs: [string, string][] = [];
@@ -277,24 +277,7 @@ export function TagsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
           )}
         </label>
 
-        {plane === "before" ? (
-          <div className="tpv-warn" role="note">
-            <Icon name="warn" size={16} />
-            <div className="tpv-warn-body">
-              <p className="tpv-warn-main">
-                Ungoverned — your automations fire on the tag NAME, so one rename or typo
-                silently breaks a workflow.
-              </p>
-              {riskPairs.length > 0 && (
-                <p className="tpv-warn-sub">
-                  Already in your list: <b>"{riskPairs[0][0]}"</b> and{" "}
-                  <b>"{riskPairs[0][1]}"</b> both exist — a workflow keyed to one silently skips
-                  the other.
-                </p>
-              )}
-            </div>
-          </div>
-        ) : (
+        {plane === "before" ? null : (
           <Inspector
             focusTag={focusTag}
             pinnedHere={!!focusTag && focusTag.id === pinned}

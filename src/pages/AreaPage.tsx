@@ -4,7 +4,9 @@ import { byObject, isProposed, itemsOnPlane, type Plane } from "../ecosystem";
 import type { Area } from "../nav";
 import { DictionaryDrawer } from "../components/DictionaryDrawer";
 import { InfinityBoard } from "../components/InfinityBoard";
-import { CurrentAutomation } from "../components/CurrentAutomation";
+import { CurrentAutomationMap } from "../components/CurrentAutomationMap";
+import { WorkflowDictionary } from "../components/WorkflowDictionary";
+import { ghlFolderOf, folderRank } from "../data/contactRecord";
 import { Icon } from "../components/Icon";
 import { ContactsPreview } from "../components/previews/ContactsPreview";
 import { CustomFieldsPreview } from "../components/previews/CustomFieldsPreview";
@@ -41,11 +43,23 @@ export function AreaPage({
 }) {
   const all = useMemo(() => byObject(lib.items, area.objectKey), [lib, area.objectKey]);
   const onPlane = useMemo(() => itemsOnPlane(all, plane), [all, plane]);
+  // Contacts (Current): regroup the real field definitions under the GHL folders
+  // the preview shows, so the dictionary matches the contact panel.
+  const contactDict = useMemo(
+    () =>
+      onPlane
+        .map((it) => ({ ...it, category: ghlFolderOf(it.name) }))
+        .sort(
+          (a, b) => folderRank(a.category) - folderRank(b.category) || a.name.localeCompare(b.name)
+        ),
+    [onPlane]
+  );
   const newCount = all.filter(isProposed).length;
   const [boardOpen, setBoardOpen] = useState(false);
 
   const isPipeline = area.objectKey === "pipeline"; // full-width, no dictionary
   const isWorkflow = area.objectKey === "workflow"; // full-width preview + stacked dictionary
+  const isContact = area.objectKey === "contact";
 
   /* the GoHighLevel preview panel; the workflow area gets a full-screen launcher */
   const previewCard = (expandable: boolean) => (
@@ -67,13 +81,22 @@ export function AreaPage({
     </div>
   );
 
-  const dictionary = (
-    <DictionaryDrawer
-      items={onPlane}
-      label={area.label}
-      newCount={plane === "after" ? newCount : 0}
-    />
-  );
+  const dictionary =
+    isWorkflow && plane === "before" ? (
+      /* Current workflows: the dictionary now holds the automation STRUCTURE
+       * (folders · published/unpublished · what runs inside), not field defs. */
+      <WorkflowDictionary />
+    ) : isContact && plane === "before" ? (
+      /* Current contacts: field definitions grouped under the same GHL folders
+       * the contact panel shows, so the dictionary matches the preview. */
+      <DictionaryDrawer items={contactDict} label="Contact fields" newCount={0} />
+    ) : (
+      <DictionaryDrawer
+        items={onPlane}
+        label={area.label}
+        newCount={plane === "after" ? newCount : 0}
+      />
+    );
 
   return (
     <section id={area.key} className="page area-section">
@@ -105,8 +128,8 @@ export function AreaPage({
 
       {boardOpen &&
         (isWorkflow && plane === "before" ? (
-          /* Current workflows → the real folder structure deep-dive */
-          <CurrentAutomation mode="full" onClose={() => setBoardOpen(false)} />
+          /* Current workflows → the real automation node map (folders → steps) */
+          <CurrentAutomationMap mode="full" onClose={() => setBoardOpen(false)} />
         ) : (
           /* Proposed workflows → the WF-01→07 macro board (unchanged) */
           <InfinityBoard onClose={() => setBoardOpen(false)} />

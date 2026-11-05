@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Library, Item } from "../../types";
 import { type Plane, isProposed, isToday, byObject } from "../../ecosystem";
 import { Icon } from "../Icon";
+import { ContactRecordGHL } from "../ContactRecordGHL";
 
 /* ============================================================================
  * ContactsPreview — a real GoHighLevel CONTACT RECORD, before → after.
@@ -261,6 +262,9 @@ export function ContactsPreview({ lib, plane }: { lib: Library; plane: Plane }) 
       </div>
     );
   };
+
+  // Current plane: render the faithful GHL contact record (real folders + values).
+  if (plane === "before") return <ContactRecordGHL />;
 
   return (
     <div className="cpv" ref={rootRef}>
