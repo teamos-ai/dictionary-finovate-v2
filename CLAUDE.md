@@ -151,4 +151,17 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   (b) deeper **soft-blue** per-component polish (grid softened; surfaces already white/blue). (c) Tumai's **brand images** for
   the overview glass folders (round 3) — swap in when they arrive. (d) ContactsPreview shows placeholder field VALUES (the
   audit captured field definitions, not a contact's real data) — fine, but note if he wants it looking "filled".
-- **Last updated:** 2026-11-05 by Claude — Custom Fields built (`1170421`) over the data we have; rounds 4–5 all pushed + live
+- **Design round 6 PUSHED + DEPLOYED (2026-11-05, `72349d3`):** (1) **Hero fold fade** — `.overview` fades the hero bg into
+  plain white (warm `--paper` on before) via a ~300px gradient (rhythm.css). (2) **3-stage folders** — GlassFolder `onActivate`:
+  click opens (files fan), a 2nd click navigates to the section (Overview passes `jump`). (3) **Dictionary recoloured** — the
+  `--tui-*` tokens in `drawer.css` are now a white + light-blue filing cabinet; the index cards stay warm paper (`--fq-paper`,
+  + sign kept). (4) **Website images** — 12 finance-category photos from `~/Desktop/scrape-finovate/assets` optimised to
+  `public/img/customers/scrape-*.jpg`, interleaved into CustomerMarquee. (5) **All expandable sections collapse by default** —
+  tag clusters, contact folders, custom-field folders, workflow steps (state inits flipped to closed). (6) **Deal Pipelines =
+  exact GHL kanban** — `LinesPreview` rebuilt: coloured stage headers (stage.color tint on after + emoji + "N opportunities ·
+  AU$total"), cards with Business name / Source / **Loan type** / Value (AU$) + **owner avatar** (initials circle; no real
+  photos in data) + GHL action-icon row (phone/chat/tag●/notes●/task/calendar). Placeholder deal data (POOL) — swapped later;
+  **layout locked**. Added phone/chat/task icons. tsc clean; both planes structurally verified (no console errors).
+- **STILL OPEN:** visual pass (pane hidden → structural + tsc only); Tumai's brand images for the overview glass folders;
+  opportunity/company custom-field data if he wants those tabs. Owner avatars are initials circles (swap for real photos later).
+- **Last updated:** 2026-11-05 by Claude — design round 6 (6 items incl. GHL pipeline cards) pushed (`72349d3`) + live

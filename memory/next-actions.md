@@ -1,7 +1,16 @@
 # Next Actions (read first to resume)
 
-**State:** Design round **4** (GHL-fidelity previews) is BUILT + tsc/structural-verified + **PUSHED (`c49d381`) + DEPLOYED**
-(prod `dpl_2DE5…` READY) — live at **https://dictionary-finovate-v2.vercel.app**. `npm run dev` → :5297.
+**State:** Design rounds 4–6 are all BUILT + tsc/structural-verified + **PUSHED + DEPLOYED** — latest **`72349d3`** (prod
+`dpl_549k…` READY), live at **https://dictionary-finovate-v2.vercel.app**. `npm run dev` → :5297.
+
+**Round 6 (2026-11-05) — done:** (1) hero→white **fold fade** (`.overview` gradient, rhythm.css). (2) **3-stage folder clicks**
+— open (fan files) → 2nd click navigates (GlassFolder `onActivate` + Overview `jump`). (3) **dictionary white/blue** (`--tui-*`
+recolour in drawer.css; index cards stay warm `--fq-paper`). (4) **website images** — 12 from `~/Desktop/scrape-finovate/assets`
+→ `public/img/customers/scrape-*.jpg`, interleaved in CustomerMarquee. (5) **all expandable sections collapsed by default**
+(tags/contacts/custom-fields/workflows). (6) **Deal Pipelines = exact GHL kanban** (`LinesPreview` rebuilt): coloured stage
+headers (stage.color tint + emoji + "N opportunities · AU$total"); cards = Business name / Source / **Loan type** / Value (AU$)
++ **owner avatar** (initials circle) + GHL action-icon row (phone/chat/tag●/notes●/task/calendar). Placeholder deal `POOL` —
+data swaps later, **layout LOCKED**. New icons: phone, chat, task.
 
 **Round 4 (2026-11-05) — done:** (1) **CustomerMarquee** left→right brand-photo scroller (9 imgs in `public/img/customers/`;
 **Finovate 7.png was missing from Downloads**) replacing the SectionBand galleries in App.tsx. (2) **Contacts = GHL
