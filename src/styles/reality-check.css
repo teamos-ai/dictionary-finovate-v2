@@ -165,22 +165,22 @@
 .rc-k3 { background: var(--success); }
 
 /* ============================================================================
- * "What we see tomorrow" (Proposed plane) — the solution-green treatment of the
- * same four panels. Only .reality--tomorrow is affected; the Current RealityCheck
- * (.reality with no modifier) is untouched.
+ * "What we see tomorrow" (Proposed plane) — the four panels follow the on-brand
+ * blue theme only (per Tumai). Only .reality--tomorrow is affected; the Current
+ * RealityCheck (.reality with no modifier) is untouched.
  * ========================================================================== */
-/* H1 accent stays the on-brand blue (plane accent); only the indicators go green. */
 .reality--tomorrow .rc-head,
-.reality--tomorrow .rc-head svg { color: var(--success); }
+.reality--tomorrow .rc-head svg { color: var(--accent); }
 .reality--tomorrow .rc-n {
-  color: var(--success);
+  color: var(--accent);
   font-size: clamp(16px, 1.8vw, 21px);
   letter-spacing: -0.01em;
 }
 .reality--tomorrow .rc-stats b,
-.reality--tomorrow .rc-stats b.tnum { color: var(--success); }
-.reality--tomorrow .rc-bar .rc-k1 { background: var(--success); }
-.reality--tomorrow .rc-bar .rc-k2 { background: var(--accent); }
-.reality--tomorrow .rc-legend .rc-k1 { background: var(--success); }
-.reality--tomorrow .rc-legend .rc-k2 { background: var(--accent); }
+.reality--tomorrow .rc-stats b.tnum { color: var(--accent); }
+.reality--tomorrow .rc-stats li::before { background: var(--accent); }
+.reality--tomorrow .rc-bar .rc-k1 { background: var(--accent); }
+.reality--tomorrow .rc-bar .rc-k2 { background: var(--accent-200); }
+.reality--tomorrow .rc-legend .rc-k1 { background: var(--accent); }
+.reality--tomorrow .rc-legend .rc-k2 { background: var(--accent-200); }
 .reality--tomorrow .rc-legend b.tnum { color: var(--ink); }
