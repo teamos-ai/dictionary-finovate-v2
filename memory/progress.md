@@ -1,5 +1,14 @@
 # Progress
 
+## 2026-11-06 (Contacts dict reverted to fq drawer + pipelines scribble moved to the gutter)
+- **Contacts dictionary**: reverted the six-section accordion (ContactDictionary, now deleted with its css) back to the standard
+  `DictionaryDrawer` (fq card-index) used everywhere else, so it matches the page theme + the preview height (`--panel-h`, both 665px).
+  Fed it `PROPOSED_CONTACT_DICT_ITEMS` (proposedContact.ts) — the six-section fields as fq cards: section = coloured subject tab,
+  definition = card note. Search + drawer-front "Dictionary · Contact fields" as normal.
+- **Pipelines scribble**: moved OFF the preview card into the right gutter (new full-width `.pl-outer`; `.pl-scribble` absolute
+  right:16/top:92, points LEFT at the tabs). Only shows ≥1820px (where the 1560px max-width card leaves gutter room); hidden below
+  to avoid ever overlapping the board. Verified at 1880: scribble.left 1699 > card.right 1673 (off-card); board clean.
+
 ## 2026-11-06 ("New" stickers removed site-wide)
 Tumai: remove all "New" stickers, never add them again. Removed every live render (AreaPage +N-new pill; DictionaryDrawer fq-new +
 "N new" count; ContactDictionary section pill; LinesPreview tab pill; CustomFieldsPreview 3 pills; TagsPreview "N new" count). Added

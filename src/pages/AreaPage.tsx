@@ -9,7 +9,7 @@ import { PROPOSED_WORKFLOWS, PROPOSED_WF_TOTALS } from "../data/proposedWorkflow
 import { ghlFolderOf, folderRank } from "../data/contactRecord";
 import { Icon } from "../components/Icon";
 import { ContactsPreview } from "../components/previews/ContactsPreview";
-import { ContactDictionary } from "../components/ContactDictionary";
+import { PROPOSED_CONTACT_DICT_ITEMS } from "../data/proposedContact";
 import { CustomFieldsPreview } from "../components/previews/CustomFieldsPreview";
 import { TagsPreview } from "../components/previews/TagsPreview";
 import { LinesPreview } from "../components/previews/LinesPreview";
@@ -93,10 +93,10 @@ export function AreaPage({
        * the contact panel shows, so the dictionary matches the preview. */
       <DictionaryDrawer items={contactDict} label="Contact fields" newCount={0} />
     ) : isContact && plane === "after" ? (
-      /* Proposed contacts: the six-section field dictionary (Contact · Referrer ·
-       * Engagement Score · Reviews · General Info · Additional Info), each section
-       * expandable to its fields + plain-English definitions. */
-      <ContactDictionary />
+      /* Proposed contacts: the SAME fq card-index drawer as every other area (so it
+       * matches the page theme + the preview height) — the six-section fields, each
+       * card tagged by its section with its plain-English definition as the note. */
+      <DictionaryDrawer items={PROPOSED_CONTACT_DICT_ITEMS} label="Contact fields" newCount={0} />
     ) : (
       <DictionaryDrawer
         items={onPlane}
@@ -116,25 +116,27 @@ export function AreaPage({
       </header>
 
       {isPipeline ? (
-        /* Pipelines — one full-width preview, current vs proposed via the toggle */
-        <div className="solo wrap pl-wrap">
-          {previewCard(false)}
+        /* Pipelines — one full-width preview, current vs proposed via the toggle.
+         * The scribble lives in the gutter BESIDE the max-width card (never over it),
+         * pointing left at the numbered tabs. Shown only when the gutter has room. */
+        <div className="pl-outer">
+          <div className="solo wrap">{previewCard(false)}</div>
           {plane === "after" && (
             <div className="pl-scribble" aria-hidden="true">
               <span className="pl-scribble-text">Numbered, organised &amp; simplified.</span>
               <svg
                 className="pl-scribble-arrow"
-                viewBox="0 0 120 86"
+                viewBox="0 0 120 60"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                {/* sweeps down-left to point at the numbered pipeline tabs */}
-                <path d="M104 10 C 98 44, 64 64, 24 66" />
-                <path d="M24 66 l 18 5" />
-                <path d="M24 66 l 2 -19" />
+                {/* sweeps left to point at the numbered pipeline tabs */}
+                <path d="M112 10 C 96 34, 54 42, 14 34" />
+                <path d="M14 34 l 20 -2" />
+                <path d="M14 34 l 7 -18" />
               </svg>
             </div>
           )}

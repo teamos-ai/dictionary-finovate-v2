@@ -263,35 +263,37 @@
 
 /* ---- floating scribble (after plane): placed in the clear header zone above the
  * tabs (not over the board), pointing down at the numbered pipeline tabs ---- */
-.pl-wrap { position: relative; }
+.pl-outer { position: relative; }
 .pl-scribble {
   position: absolute;
-  top: 8px;
-  right: 30px;
+  top: 92px; /* beside the pipeline tabs */
+  right: 16px; /* in the gutter, to the right of the max-width (1560) card */
   z-index: 5;
-  width: 220px;
+  width: 150px;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
+  align-items: flex-start;
+  text-align: left;
   pointer-events: none;
   color: var(--success);
 }
 .pl-scribble-text {
   font-family: "Caveat", cursive;
   font-weight: 700;
-  font-size: 21px;
-  line-height: 1.08;
+  font-size: 18px;
+  line-height: 1.1;
   color: var(--success);
   transform: rotate(-2deg);
 }
 .pl-scribble-arrow {
-  width: 88px;
-  height: 50px;
-  margin-top: 0;
-  margin-right: 8px;
+  width: 96px;
+  height: 52px;
+  margin-top: 2px;
   color: var(--success);
 }
-@media (max-width: 900px) {
-  .pl-scribble { display: none; }
+/* only show when the viewport clears the 1560px card + enough gutter for the note */
+@media (max-width: 1819px) {
+  .pl-scribble {
+    display: none;
+  }
 }

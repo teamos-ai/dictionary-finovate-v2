@@ -9,6 +9,7 @@
  * fields and routing remain Tumai's to finalise. Proposed (after) plane only.
  * ========================================================================== */
 import type { GhlContact } from "./contactRecord";
+import type { Item } from "../types";
 
 export interface ProposedField {
   name: string;
@@ -91,6 +92,22 @@ export const PROPOSED_CONTACT_SECTIONS: ProposedSection[] = [
     ],
   },
 ];
+
+/* The dictionary (left panel) reuses the standard fq card-index drawer
+ * (DictionaryDrawer) like every other area, so it matches the page theme. Each
+ * contact field is a card: its section is the coloured subject tab, its
+ * plain-English definition is the card note. */
+export const PROPOSED_CONTACT_DICT_ITEMS: Item[] = PROPOSED_CONTACT_SECTIONS.flatMap((s) =>
+  s.fields.map((f, i) => ({
+    id: `pc-${s.name}-${i}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    object: "contact" as const,
+    name: f.name,
+    category: s.name,
+    source: "Finance OS",
+    status: "built" as const,
+    note: f.def,
+  }))
+);
 
 /* The record preview (right panel) reuses the Current record's GhlContact shape,
  * so the SAME faithful GHL contact panel renders the proposed six sections,
