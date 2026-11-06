@@ -1,4 +1,5 @@
 import { Icon } from "./Icon";
+import { EmptyDashboard } from "./EmptyDashboard";
 
 /* ============================================================================
  * Current-State reality check — the four hard truths from the 2026-11-05 live,
@@ -20,6 +21,11 @@ export function RealityCheck() {
           is a guess — it's what the account actually shows right now.
         </p>
       </header>
+
+      {/* Their live dashboard, reading all zeros — the "no data to decide on" proof. */}
+      <div className="wrap">
+        <EmptyDashboard />
+      </div>
 
       <div className="reality-grid wrap">
         {/* 1 — the empty cockpit */}
