@@ -88,7 +88,7 @@ export const PROPOSED_CONTACT_SECTIONS: ProposedSection[] = [
       { name: "UTM campaign", def: "Marketing attribution for the enquiry.", value: "asset-finance-oct" },
       { name: "Source URL", def: "The page they first landed on.", value: "finovatefs.com.au/apply" },
       { name: "Marketing opt-out", def: "Whether they've opted out of marketing.", value: "No" },
-      { name: "Tags", def: "Governed tags applied to this contact.", value: "refinance" },
+      { name: "Tags", def: "Governed tags applied to this contact.", value: "asset-motor-vehicle" },
     ],
   },
 ];
@@ -115,7 +115,7 @@ export const PROPOSED_CONTACT_DICT_ITEMS: Item[] = PROPOSED_CONTACT_SECTIONS.fla
 export const PROPOSED_CONTACT_RECORD: GhlContact = {
   name: "Jordan Ellison",
   avatar: "avatar-3.jpg",
-  tags: ["refinance"],
+  tags: ["asset-motor-vehicle"],
   source: "Referral · Hales Accounting",
   type: "Customer · Referrer",
   createdBy: "FINANCE OS",
