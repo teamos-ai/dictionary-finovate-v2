@@ -4,16 +4,16 @@ import { Icon } from "./Icon";
 
 /* ============================================================================
  * "Your Forms" — the proposed intake-forms catalogue (Proposed plane). Two
- * tracks (Customers · Partners), six forms. Click a form → a modal walks its
- * pages so the client sees the layout, one click from a demo. When the live
- * forms app is deployed, set FORMS_APP_URL and each demo opens the real,
- * interactive form (deep-linked by key). Sits under the Workflows section.
+ * tracks (Customers · Partners), six forms. Click a form → a modal with the
+ * REAL interactive form embedded inline: the finovate-forms app, built and
+ * vendored into `public/forms/`, loaded in an iframe and deep-linked by key
+ * (`/forms/index.html?form=<key>&embed=1`). "Open full screen" opens the same
+ * form standalone. Sits under the Workflows section (Proposed plane only).
+ *
+ * To refresh the forms: in ../finovate-forms run
+ *   npx vite build --base=/forms/
+ * then copy its dist/ into public/forms/ (see memory/next-actions.md).
  * ========================================================================== */
-
-/* Set this to the deployed finovate-forms app URL to light up the live
- * interactive demo (opened as `${FORMS_APP_URL}?form=<key>`). Empty → the
- * built-in page walkthrough only. */
-const FORMS_APP_URL = "";
 
 type FormDef = { key: string; name: string; blurb: string; pages: string[] };
 type Track = { id: string; label: string; eyebrow: string; funnel: string[]; forms: FormDef[] };
@@ -157,7 +157,7 @@ export function YourForms() {
             onClick={() => setOpen(null)}
           >
             <motion.div
-              className="fms-modal"
+              className="fms-modal is-form"
               onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, y: 16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -166,37 +166,32 @@ export function YourForms() {
             >
               <div className="fms-modal-head">
                 <div>
-                  <div className="fms-modal-k mono">{open.pages.length}-page form</div>
+                  <div className="fms-modal-k mono">
+                    {open.pages.length} {open.pages.length === 1 ? "page" : "pages"} · interactive demo
+                  </div>
                   <h3 className="fms-modal-title">{open.name}</h3>
                 </div>
                 <button type="button" className="fms-modal-x" onClick={() => setOpen(null)} aria-label="Close demo">
                   <Icon name="close" size={16} />
                 </button>
               </div>
-              <p className="fms-modal-blurb">{open.blurb}</p>
-              <ol className="fms-walk">
-                {open.pages.map((p, i) => (
-                  <li key={p} className="fms-walk-step">
-                    <span className="fms-walk-n mono">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="fms-walk-label">{p}</span>
-                  </li>
-                ))}
-              </ol>
-              {FORMS_APP_URL ? (
+              <iframe
+                className="fms-frame"
+                src={`/forms/index.html?form=${open.key}&embed=1`}
+                title={`${open.name} — interactive demo`}
+              />
+              <div className="fms-foot">
+                <span className="fms-foot-note mono">Demo only — nothing is submitted.</span>
                 <a
-                  className="fms-launch"
-                  href={`${FORMS_APP_URL}?form=${open.key}`}
+                  className="fms-foot-link mono"
+                  href={`/forms/index.html?form=${open.key}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Icon name="play" size={15} /> Open the live interactive form
-                  <Icon name="external" size={14} />
+                  <Icon name="play" size={13} /> Open full screen
+                  <Icon name="external" size={13} />
                 </a>
-              ) : (
-                <div className="fms-launch is-pending">
-                  <Icon name="bolt" size={14} /> Live interactive form — connecting
-                </div>
-              )}
+              </div>
             </motion.div>
           </motion.div>
         )}

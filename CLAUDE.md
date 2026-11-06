@@ -323,5 +323,13 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
 - **▶ Proposed custom-field + tag ecosystems (2026-11-06):** Custom Fields → `proposedCustomFields.ts` (98 fields: Contact 6-section,
   Opportunity 5-spine + Deal & Status, Referrer, Seller; CustomFieldsPreview after rebuilt). Tags → `proposedTags.ts` (44 canonical
   tags, 9 clusters, deduped from the 64 soup; TagsPreview after regrouped). Dictionaries + nav.ts copy wired. Pipelines scribble deleted.
-- **Last updated:** 2026-11-06 by Claude — governed custom-field + tag ecosystems on the Proposed plane (98 fields / 44 tags) + scribble
-  deleted. tsc + build clean; both planes verified. Committed locally; push pending Tumai's OK. Fields/tags are a proposed design to finalise.
+- **▶ Your Forms now embeds the LIVE interactive forms (2026-11-06):** the six "Your Forms" cards (Proposed plane) open a modal that
+  **iframes the REAL finovate-forms app** — built with `--base=/forms/` and **vendored into `public/forms/`** (ships with THIS deploy;
+  no second app, no second URL), deep-linked `/forms/index.html?form=<key>&embed=1`. Keys match 1:1 (enquiry / application / contact /
+  broker-enquiry / broker-application / referral). `embed=1` drops that app's top bar + hero so only the form shows inside the modal;
+  "Open full screen" opens it standalone. Only `YourForms.tsx` + `your-forms.css` changed here (+ new `public/forms/**`); **Current plane
+  untouched** (YourForms is gated `plane==="after"`). vercel.json `rewrites` serve the static `/forms/*` files before the SPA fallback.
+  **To refresh the forms:** in `../finovate-forms` run `npx vite build --base=/forms/`, then copy its `dist/` into `public/forms/`.
+  tsc + prod build clean; verified in-browser both planes — the embedded form is genuinely interactive (steps + CL-01 conditional live).
+- **Last updated:** 2026-11-06 by Claude — Your Forms cards now embed the live interactive forms (iframe → vendored `public/forms/`
+  build of finovate-forms; keyed by card). tsc + build clean; verified both planes. Committed locally; push/deploy pending Tumai's OK.
