@@ -9,6 +9,8 @@ import { Hero } from "./components/Hero";
 import { Overview } from "./components/Overview";
 import { RealityCheck } from "./components/RealityCheck";
 import { BiggestConcerns } from "./components/BiggestConcerns";
+import { WhatWeSeeTomorrow } from "./components/WhatWeSeeTomorrow";
+import { ImpactSolutions } from "./components/ImpactSolutions";
 import { AreaPage } from "./pages/AreaPage";
 import { CTA } from "./components/CTA";
 import { Icon } from "./components/Icon";
@@ -171,7 +173,9 @@ export default function App() {
         <Hero plane={plane} setPlane={setPlaneTo} />
         <Overview lib={lib} plane={plane} />
         {plane === "before" && <RealityCheck />}
+        {plane === "after" && <WhatWeSeeTomorrow />}
         {plane === "before" && <BiggestConcerns />}
+        {plane === "after" && <ImpactSolutions />}
         {AREAS.map((a, i) => (
           <Fragment key={a.key}>
             <AreaPage lib={lib} plane={plane} area={a} />

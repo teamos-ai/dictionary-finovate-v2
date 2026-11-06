@@ -8,9 +8,9 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
  * (Current plane). It demonstrates that there's no live signal to decide on.
  * ========================================================================== */
 
-const DESIGN_W = 1180;
+export const DESIGN_W = 1180;
 
-type IconName =
+export type IconName =
   | "grid" | "chart" | "users" | "activity" | "settings" | "help" | "search"
   | "bell" | "chevron" | "calendar" | "arrow" | "plus" | "inbox" | "trend" | "more";
 
@@ -32,7 +32,7 @@ const iconPaths: Record<IconName, ReactNode> = {
   more: (<><circle cx="5" cy="12" r="1" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" /><circle cx="19" cy="12" r="1" fill="currentColor" stroke="none" /></>),
 };
 
-function DIcon({ name, size = 20 }: { name: IconName; size?: number }) {
+export function DIcon({ name, size = 20 }: { name: IconName; size?: number }) {
   return (
     <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none"
       stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -41,7 +41,7 @@ function DIcon({ name, size = 20 }: { name: IconName; size?: number }) {
   );
 }
 
-const navItems: { label: string; icon: IconName }[] = [
+export const navItems: { label: string; icon: IconName }[] = [
   { label: "Launchpad", icon: "activity" }, { label: "Dashboard", icon: "grid" },
   { label: "Conversations", icon: "help" }, { label: "Calendars", icon: "calendar" },
   { label: "Contacts", icon: "users" }, { label: "Opportunities", icon: "chart" },
@@ -49,7 +49,7 @@ const navItems: { label: string; icon: IconName }[] = [
   { label: "Sellers", icon: "inbox" }, { label: "Referrers", icon: "inbox" },
   { label: "Brokers", icon: "inbox" }, { label: "Payments", icon: "activity" },
 ];
-const toolsItems: { label: string; icon: IconName }[] = [
+export const toolsItems: { label: string; icon: IconName }[] = [
   { label: "AI Agents", icon: "trend" }, { label: "Marketing", icon: "arrow" },
   { label: "Automation", icon: "activity" }, { label: "Sites", icon: "grid" },
   { label: "Memberships", icon: "users" }, { label: "Media Storage", icon: "inbox" },

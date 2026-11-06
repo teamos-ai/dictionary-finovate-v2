@@ -1,42 +1,25 @@
 import type { Library } from "../../types";
 import { type Plane } from "../../ecosystem";
-import { Icon } from "../Icon";
-import { InfinityBoard } from "../InfinityBoard";
 import { CurrentAutomationMap } from "../CurrentAutomationMap";
+import { PROPOSED_WORKFLOWS, PROPOSED_WF_TOTALS } from "../../data/proposedWorkflows";
 
 /* ============================================================================
- * Workflows preview.
- *   BEFORE (Current): the REAL GoHighLevel automation structure — 15 folders,
- *            62 workflows, each marked published / unpublished, drill into each
- *            automation's definition + what's built + flow (CurrentAutomation).
- *            No pipelines, no proposed/asset-finance flow here.
- *   AFTER  (Proposed): the proposed partner-onboarding macro map
- *            (InfinityBoard · WF-01 → 07) — unchanged, do not touch.
+ * Workflows preview — the SAME inline folder → automation → step drill on both
+ * planes (CurrentAutomationMap), themed by the plane:
+ *   BEFORE (Current):  the real GoHighLevel structure — 15 folders, 62 workflows.
+ *   AFTER  (Proposed): the governed Broker Onboarding flow — WF-01 → 07, one
+ *            spine, reshaped into the same folder/step structure.
+ * The full-screen draggable map (AutomationFlowBoard) is launched from AreaPage
+ * with the matching dataset.
  * ========================================================================== */
 export function WorkflowsPreview({ lib: _lib, plane }: { lib: Library; plane: Plane }) {
-  if (plane === "before") {
-    return (
-      <div className="wpv-root">
-        <CurrentAutomationMap />
-      </div>
-    );
-  }
-
-  /* AFTER — the proposed macro automation map, inline + zoomable (unchanged). */
+  const isAfter = plane === "after";
   return (
     <div className="wpv-root">
-      <div className="wpv-after">
-        <div className="wpv-head">
-          <span className="wpv-eyebrow">
-            <Icon name="sparkle" size={13} /> Partner onboarding automation
-          </span>
-          <span className="wpv-tally tnum">7 workflows · WF-01 → 07</span>
-        </div>
-
-        <div className="wpv-boardwrap">
-          <InfinityBoard mode="inline" />
-        </div>
-      </div>
+      <CurrentAutomationMap
+        folders={isAfter ? PROPOSED_WORKFLOWS : undefined}
+        totals={isAfter ? PROPOSED_WF_TOTALS : undefined}
+      />
     </div>
   );
 }

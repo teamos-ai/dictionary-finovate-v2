@@ -48,8 +48,19 @@ const idx = (list: string[], c: string) => {
   return i === -1 ? 999 : i;
 };
 
-const prettyFolder = (c: string) => c.replace(/\s*\(proposed\)\s*/i, "").trim();
+export const prettyFolder = (c: string) => c.replace(/\s*\(proposed\)\s*/i, "").trim();
 const prettyField = (n: string) => n.replace(/^Checklist\s*·\s*/, "").trim();
+
+/* The proposed-panel folder order (new governed folders first, then the built
+ * ones) — so the Contacts DICTIONARY can be sorted to match the record panel,
+ * exactly as the Current plane does via ghlFolderOf. */
+const AFTER_FOLDER_ORDER = [...PROPOSED_ORDER, ...BUILT_ORDER];
+export function contactFolderRank(cat: string): number {
+  let i = AFTER_FOLDER_ORDER.indexOf(cat);
+  if (i >= 0) return i;
+  i = AFTER_FOLDER_ORDER.findIndex((c) => prettyFolder(c) === prettyFolder(cat));
+  return i >= 0 ? i : 999;
+}
 
 function placeholderFor(t?: string): string {
   switch (t) {

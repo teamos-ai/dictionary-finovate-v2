@@ -3,12 +3,12 @@ import type { Library } from "../types";
 import { byObject, isProposed, itemsOnPlane, type Plane } from "../ecosystem";
 import type { Area } from "../nav";
 import { DictionaryDrawer } from "../components/DictionaryDrawer";
-import { InfinityBoard } from "../components/InfinityBoard";
 import { AutomationFlowBoard } from "../components/AutomationFlowBoard";
 import { WorkflowDictionary } from "../components/WorkflowDictionary";
+import { PROPOSED_WORKFLOWS, PROPOSED_WF_TOTALS } from "../data/proposedWorkflows";
 import { ghlFolderOf, folderRank } from "../data/contactRecord";
 import { Icon } from "../components/Icon";
-import { ContactsPreview } from "../components/previews/ContactsPreview";
+import { ContactsPreview, prettyFolder, contactFolderRank } from "../components/previews/ContactsPreview";
 import { CustomFieldsPreview } from "../components/previews/CustomFieldsPreview";
 import { TagsPreview } from "../components/previews/TagsPreview";
 import { LinesPreview } from "../components/previews/LinesPreview";
@@ -54,6 +54,20 @@ export function AreaPage({
         ),
     [onPlane]
   );
+  // Contacts (Proposed): order the dictionary by the SAME governed folders the
+  // record panel leads with (new folders first), and prettify the category tags
+  // to match the panel — so left + right line up, as they do on the Current plane.
+  const contactDictAfter = useMemo(
+    () =>
+      onPlane
+        .map((it) => ({ ...it, category: prettyFolder(it.category) }))
+        .sort(
+          (a, b) =>
+            contactFolderRank(a.category) - contactFolderRank(b.category) ||
+            a.name.localeCompare(b.name)
+        ),
+    [onPlane]
+  );
   const newCount = all.filter(isProposed).length;
   const [boardOpen, setBoardOpen] = useState(false);
 
@@ -82,14 +96,22 @@ export function AreaPage({
   );
 
   const dictionary =
-    isWorkflow && plane === "before" ? (
-      /* Current workflows: the dictionary now holds the automation STRUCTURE
-       * (folders · published/unpublished · what runs inside), not field defs. */
-      <WorkflowDictionary />
+    isWorkflow ? (
+      /* Workflows: the dictionary holds the automation STRUCTURE (folders ·
+       * published/unpublished · what runs inside), not field defs — the real
+       * 62-workflow map on Current, the governed WF-01→07 flow on Proposed. */
+      <WorkflowDictionary
+        folders={plane === "after" ? PROPOSED_WORKFLOWS : undefined}
+        totals={plane === "after" ? PROPOSED_WF_TOTALS : undefined}
+      />
     ) : isContact && plane === "before" ? (
       /* Current contacts: field definitions grouped under the same GHL folders
        * the contact panel shows, so the dictionary matches the preview. */
       <DictionaryDrawer items={contactDict} label="Contact fields" newCount={0} />
+    ) : isContact && plane === "after" ? (
+      /* Proposed contacts: dictionary ordered + labelled to match the governed
+       * record panel (new folders first), the same way the Current plane does. */
+      <DictionaryDrawer items={contactDictAfter} label="Contact fields" newCount={newCount} />
     ) : (
       <DictionaryDrawer
         items={onPlane}
@@ -126,14 +148,15 @@ export function AreaPage({
         </div>
       )}
 
-      {boardOpen &&
-        (isWorkflow && plane === "before" ? (
-          /* Current workflows → the draggable ReactFlow automation graph */
-          <AutomationFlowBoard onClose={() => setBoardOpen(false)} />
-        ) : (
-          /* Proposed workflows → the WF-01→07 macro board (unchanged) */
-          <InfinityBoard onClose={() => setBoardOpen(false)} />
-        ))}
+      {boardOpen && isWorkflow && (
+        /* Full-screen draggable ReactFlow automation graph — the real structure
+         * on Current, the governed WF-01→07 flow on Proposed (same engine). */
+        <AutomationFlowBoard
+          onClose={() => setBoardOpen(false)}
+          folders={plane === "after" ? PROPOSED_WORKFLOWS : undefined}
+          totals={plane === "after" ? PROPOSED_WF_TOTALS : undefined}
+        />
+      )}
     </section>
   );
 }

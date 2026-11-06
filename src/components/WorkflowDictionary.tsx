@@ -1,5 +1,5 @@
 import { useMemo, useState, type CSSProperties } from "react";
-import { CURRENT_WORKFLOWS, CURRENT_WF_TOTALS } from "../data/currentWorkflows";
+import { CURRENT_WORKFLOWS, CURRENT_WF_TOTALS, type CurrentWfFolder } from "../data/currentWorkflows";
 import { Icon } from "./Icon";
 
 /* ============================================================================
@@ -18,10 +18,6 @@ interface Row {
   steps: string[];
   note: string;
 }
-
-const ALL: Row[] = CURRENT_WORKFLOWS.flatMap((f) =>
-  f.workflows.map((w) => ({ folder: f.folder, ...w }))
-);
 
 /* subject tabs staggered at three stations, coloured per folder (as the drawer) */
 const STATIONS = [0.03, 0.24, 0.46];
@@ -81,9 +77,19 @@ function Card({ row, i }: { row: Row; i: number }) {
   );
 }
 
-export function WorkflowDictionary() {
+export function WorkflowDictionary({
+  folders = CURRENT_WORKFLOWS,
+  totals = CURRENT_WF_TOTALS,
+}: {
+  folders?: CurrentWfFolder[];
+  totals?: typeof CURRENT_WF_TOTALS;
+} = {}) {
   const [q, setQ] = useState("");
-  const t = CURRENT_WF_TOTALS;
+  const t = totals;
+  const ALL = useMemo<Row[]>(
+    () => folders.flatMap((f) => f.workflows.map((w) => ({ folder: f.folder, ...w }))),
+    [folders]
+  );
   const ranked = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return ALL;
@@ -93,7 +99,7 @@ export function WorkflowDictionary() {
         r.folder.toLowerCase().includes(s) ||
         r.note.toLowerCase().includes(s)
     );
-  }, [q]);
+  }, [q, ALL]);
 
   return (
     <section className="fq">

@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { CURRENT_WORKFLOWS, CURRENT_WF_TOTALS, type CurrentWorkflow } from "../data/currentWorkflows";
+import {
+  CURRENT_WORKFLOWS,
+  CURRENT_WF_TOTALS,
+  type CurrentWorkflow,
+  type CurrentWfFolder,
+} from "../data/currentWorkflows";
 import { Icon } from "./Icon";
 
 /* ============================================================================
@@ -9,11 +14,17 @@ import { Icon } from "./Icon";
  * Current (before) plane only.
  * ========================================================================== */
 
-export function CurrentAutomationMap() {
-  const t = CURRENT_WF_TOTALS;
+export function CurrentAutomationMap({
+  folders = CURRENT_WORKFLOWS,
+  totals = CURRENT_WF_TOTALS,
+}: {
+  folders?: CurrentWfFolder[];
+  totals?: typeof CURRENT_WF_TOTALS;
+} = {}) {
+  const t = totals;
   const [folderIdx, setFolderIdx] = useState<number | null>(null);
   const [openWf, setOpenWf] = useState<number | null>(null);
-  const folder = folderIdx != null ? CURRENT_WORKFLOWS[folderIdx] : null;
+  const folder = folderIdx != null ? folders[folderIdx] : null;
 
   return (
     <div className="cam-inline">
@@ -49,7 +60,7 @@ export function CurrentAutomationMap() {
               <Icon name="layers" size={13} /> {t.folders} automation folders — click one to open it
             </div>
             <div className="cam-folders">
-              {CURRENT_WORKFLOWS.map((f, i) => (
+              {folders.map((f, i) => (
                 <button
                   key={i}
                   type="button"

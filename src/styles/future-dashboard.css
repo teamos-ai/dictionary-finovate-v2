@@ -1,0 +1,147 @@
+/* ============================================================================
+ * future-dashboard.css — the ALIVE twin of the empty dashboard (.edash--future).
+ * Shares the .edash layout + the .rc-board browser frame (empty-dashboard.css);
+ * this file only adds the "alive" bits (revenue line, filled donut, activity,
+ * sources), the green metric deltas, and the green "live signal" annotation.
+ * ========================================================================== */
+
+/* green "up this period" delta under each metric */
+.edash--future .metric-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #0e6b49;
+  font-weight: 600;
+  font-size: 12px;
+}
+.edash--future .metric-delta svg { color: #0e6b49; }
+
+/* revenue line chart — a rising spark plotted over the gridlines */
+.edash--future .chart-field { position: relative; }
+.edash--future .fd-spark {
+  position: absolute;
+  left: 10px;
+  right: 12px;
+  top: 8px;
+  bottom: 26px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+.edash--future .fd-spark-line {
+  fill: none;
+  stroke: #2f57c7;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.edash--future .fd-spark-fill {
+  fill: rgba(47, 87, 199, 0.12);
+  stroke: none;
+}
+
+/* filled pipeline donut (open = blue, won = green, lost = grey) */
+.edash--future .donut--live {
+  background: conic-gradient(
+    #2f57c7 0 60.4%,
+    #0e6b49 60.4% 93.7%,
+    #cfd6e2 93.7% 100%
+  );
+}
+.edash--future .dot--ok { background: #0e6b49; }
+
+/* recent activity rows */
+.edash--future .fd-activity {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 10px;
+}
+.edash--future .fd-activity li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 2px;
+  border-bottom: 1px solid #eef0f4;
+}
+.edash--future .fd-activity li:last-child { border-bottom: none; }
+.edash--future .fd-activity-ic {
+  flex: none;
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(14, 107, 73, 0.1);
+  color: #0e6b49;
+}
+.edash--future .fd-activity-txt { display: flex; flex-direction: column; line-height: 1.25; }
+.edash--future .fd-activity-txt strong { font-size: 13.5px; color: #1b2430; font-weight: 600; }
+.edash--future .fd-activity-txt span { font-size: 12px; color: #7b8290; }
+
+/* top-sources bars */
+.edash--future .fd-sources {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 6px 0;
+}
+.edash--future .fd-source-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #3a424e;
+  margin-bottom: 7px;
+}
+.edash--future .fd-source-row b { color: #1b2430; }
+.edash--future .fd-source-track {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: #eef0f4;
+  overflow: hidden;
+}
+.edash--future .fd-source-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2f57c7, #4f74e0);
+}
+
+/* ---- the green "live signal" annotation — mirror of .rc-nodata, on the right ---- */
+.rc-live {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: 224px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+.rc-live-text {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 27px;
+  line-height: 1.08;
+  color: #0e6b49;
+  text-align: center;
+  transform: rotate(-3deg);
+}
+.rc-live-arrow {
+  width: 152px;
+  height: 102px;
+  margin-top: 6px;
+  margin-right: 8px;
+  color: #0e6b49;
+}
+@media (max-width: 1240px) {
+  .rc-live { position: static; width: auto; margin: 18px auto 0; }
+  .rc-live-arrow { display: none; }
+  .rc-live-text { transform: none; font-size: 24px; }
+}

@@ -16,6 +16,7 @@ import "./styles/drawer.css";
 import "./styles/rhythm.css";
 import "./styles/reality-check.css";
 import "./styles/empty-dashboard.css";
+import "./styles/future-dashboard.css";
 import "./styles/biggest-concerns.css";
 import "./styles/current-automation.css";
 import "./styles/current-automation-map.css";

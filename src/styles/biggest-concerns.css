@@ -101,3 +101,17 @@
     display: none;
   }
 }
+
+/* ============================================================================
+ * "Our impact solutions" (Proposed plane) — the green solution treatment of the
+ * same checklist. Only .concerns--solutions is affected; the Current
+ * BiggestConcerns (.concerns with no modifier) stays red.
+ * ========================================================================== */
+.concerns--solutions .accent { color: var(--success); }
+.concerns--solutions .bc-ic { color: var(--success); }
+.concerns--solutions .is-check { display: block; }
+.concerns--solutions .bc-chip { background: var(--success-soft); color: var(--success); }
+.concerns--solutions .bc-check {
+  background: var(--success);
+  border-color: var(--success);
+}

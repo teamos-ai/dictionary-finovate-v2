@@ -20,7 +20,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import Dagre from "@dagrejs/dagre";
-import { CURRENT_WORKFLOWS, CURRENT_WF_TOTALS } from "../data/currentWorkflows";
+import { CURRENT_WORKFLOWS, CURRENT_WF_TOTALS, type CurrentWfFolder } from "../data/currentWorkflows";
 import { Icon } from "./Icon";
 
 /* ============================================================================
@@ -145,15 +145,20 @@ function laidOut(nodes: Node[], edges: Edge[]) {
   return { nodes: placed, edges };
 }
 
-function buildGraph(ef: Set<number>, ew: Set<string>) {
+function buildGraph(
+  ef: Set<number>,
+  ew: Set<string>,
+  folders: CurrentWfFolder[],
+  totals: typeof CURRENT_WF_TOTALS
+) {
   const nodes: Node[] = [];
   const edges: Edge[] = [];
-  const t = CURRENT_WF_TOTALS;
+  const t = totals;
   nodes.push({
     id: "hub", type: "hub", position: { x: 0, y: 0 },
     data: { total: t.workflows, folders: t.folders, live: t.live, draft: t.draft, ...DIMS.hub } as HubData,
   });
-  CURRENT_WORKFLOWS.forEach((f, fi) => {
+  folders.forEach((f, fi) => {
     const fid = `f-${fi}`;
     const fopen = ef.has(fi);
     nodes.push({
@@ -191,10 +196,18 @@ function buildGraph(ef: Set<number>, ew: Set<string>) {
   return laidOut(nodes, edges);
 }
 
-function Board({ onClose }: { onClose: () => void }) {
+function Board({
+  onClose,
+  folders,
+  totals,
+}: {
+  onClose: () => void;
+  folders: CurrentWfFolder[];
+  totals: typeof CURRENT_WF_TOTALS;
+}) {
   const [ef, setEf] = useState<Set<number>>(new Set());
   const [ew, setEw] = useState<Set<string>>(new Set());
-  const graph = useMemo(() => buildGraph(ef, ew), [ef, ew]);
+  const graph = useMemo(() => buildGraph(ef, ew, folders, totals), [ef, ew, folders, totals]);
   const [nodes, setNodes, onNodesChange] = useNodesState(graph.nodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(graph.edges);
   const { fitView } = useReactFlow();
@@ -230,9 +243,9 @@ function Board({ onClose }: { onClose: () => void }) {
   }, []);
 
   const expandAll = () => {
-    setEf(new Set(CURRENT_WORKFLOWS.map((_, i) => i)));
+    setEf(new Set(folders.map((_, i) => i)));
     const all = new Set<string>();
-    CURRENT_WORKFLOWS.forEach((f, fi) => f.workflows.forEach((w, wi) => { if (w.nSteps > 0) all.add(`${fi}-${wi}`); }));
+    folders.forEach((f, fi) => f.workflows.forEach((w, wi) => { if (w.nSteps > 0) all.add(`${fi}-${wi}`); }));
     setEw(all);
   };
   const collapseAll = () => { setEf(new Set()); setEw(new Set()); };
@@ -279,10 +292,18 @@ function Board({ onClose }: { onClose: () => void }) {
   );
 }
 
-export function AutomationFlowBoard({ onClose }: { onClose: () => void }) {
+export function AutomationFlowBoard({
+  onClose,
+  folders = CURRENT_WORKFLOWS,
+  totals = CURRENT_WF_TOTALS,
+}: {
+  onClose: () => void;
+  folders?: CurrentWfFolder[];
+  totals?: typeof CURRENT_WF_TOTALS;
+}) {
   return (
     <ReactFlowProvider>
-      <Board onClose={onClose} />
+      <Board onClose={onClose} folders={folders} totals={totals} />
     </ReactFlowProvider>
   );
 }
