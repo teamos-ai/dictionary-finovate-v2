@@ -2,27 +2,33 @@ import { useEffect, useRef, useState } from "react";
 import type { Library } from "../../types";
 import { type Plane } from "../../ecosystem";
 import { Icon } from "../Icon";
+import { PROPOSED_PIPELINES } from "../../data/proposedPipelines";
 
 /* ============================================================================
  * LinesPreview — a GoHighLevel deal-pipeline KANBAN, matched to the real GHL UI.
- *   • Coloured stage headers (stage colour + emoji + "N opportunities · AU$total")
- *   • Deal cards: name · owner photo · Business name / Source / Loan type / Value
- *     + the GHL action-icon row.
- *   Names + businesses are RANDOM EXAMPLE data (never real); every card carries a
- *   random profile photo (no blanks). The board auto-scrolls left↔right so the
- *   whole pipeline is seen without grabbing a scrollbar, and fits with no vertical
- *   scroll. Data swaps later — the layout is locked across the audit.
+ *   BEFORE (Current):  the client's live pipelines (from library.json).
+ *   AFTER  (Proposed): the seven-pipeline spine (proposedPipelines.ts) as the
+ *            selector tabs, each with its proposed stages + a floating scribble
+ *            arrow calling out that it's numbered, organised and simplified.
+ *   Deal cards are RANDOM EXAMPLE data (never real); layout locked across the audit.
  * ========================================================================== */
 
-type Pipeline = NonNullable<Library["meta"]["pipelines"]>[number];
-
-const BROKER = "pl-broker-onboarding-pipeline-proposed";
-const ASSET = "pl-asset-finance-deal-pipeline-proposed";
 const LEAD_GEN = "pl-1-lead-generation-pipeline";
-
-const cleanName = (s: string) => s.replace(/\s*\(proposed\)\s*/i, "").trim();
 const stageLabel = (s: string) => s.replace(/\s+/g, " ").trim(); // keep the emoji — part of the GHL look
+const cleanName = (s: string) => s.replace(/\s*\(proposed\)\s*/i, "").trim();
 const FMT = (v: number) => "AU$" + v.toLocaleString("en-AU") + ".00";
+
+interface NStage {
+  id: string;
+  name: string;
+  color: string;
+}
+interface NPipeline {
+  id: string;
+  name: string;
+  isNew: boolean;
+  stages: NStage[];
+}
 
 /* ---- RANDOM EXAMPLE deals (never real data; swapped later) ---- */
 interface Deal {
@@ -70,13 +76,6 @@ const badge = (seed: string, salt: number) => {
   return (h % 3) + 1;
 };
 
-const tabRank = (p: Pipeline) => {
-  if (p.id === BROKER) return 0;
-  if (p.id === ASSET) return 1;
-  if (p.status === "proposed") return 2;
-  return 3;
-};
-
 const BASE = import.meta.env.BASE_URL;
 
 function DealCard({ d }: { d: Deal }) {
@@ -121,13 +120,25 @@ function DealCard({ d }: { d: Deal }) {
 }
 
 export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
-  const pipelines: Pipeline[] = lib.meta.pipelines ?? [];
-  const shown =
-    plane === "before"
-      ? pipelines.filter((p) => p.status === "live")
-      : [...pipelines].sort((a, b) => tabRank(a) - tabRank(b));
+  const livePipes: NPipeline[] = (lib.meta.pipelines ?? [])
+    .filter((p) => p.status === "live")
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      isNew: false,
+      stages: [...p.stages]
+        .sort((a, b) => a.position - b.position)
+        .map((s) => ({ id: s.id, name: stageLabel(s.name), color: s.color })),
+    }));
+  const proposedPipes: NPipeline[] = PROPOSED_PIPELINES.map((p) => ({
+    id: p.id,
+    name: p.name,
+    isNew: true,
+    stages: p.stages.map((s, i) => ({ id: `${p.id}-s${i}`, name: stageLabel(s.name), color: s.color })),
+  }));
 
-  const defaultId = plane === "before" ? LEAD_GEN : BROKER;
+  const shown = plane === "before" ? livePipes : proposedPipes;
+  const defaultId = plane === "before" ? LEAD_GEN : proposedPipes[0]?.id;
   const [picked, setPicked] = useState<string | null>(null);
   const activeId = picked && shown.some((p) => p.id === picked) ? picked : defaultId;
   const active = shown.find((p) => p.id === activeId) ?? shown[0];
@@ -176,29 +187,24 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
 
   if (!active) return null;
 
-  const baseName = cleanName(active.name).toLowerCase();
-  const stages = [...active.stages]
-    .sort((a, b) => a.position - b.position)
-    .map((s) => ({ ...s, label: stageLabel(s.name) }))
-    .filter((s) => s.label && s.label.toLowerCase().replace(/[^a-z ]/g, "").trim() !== baseName);
+  const stages = active.stages;
 
   return (
     <div className="lpv">
       <div className="lpv-tabs" role="tablist" aria-label="Pipelines">
         {shown.map((p) => {
           const on = p.id === activeId;
-          const isNew = p.status === "proposed";
           return (
             <button
               key={p.id}
               type="button"
               role="tab"
               aria-selected={on}
-              className={"lpv-tab" + (on ? " is-on" : "") + (isNew ? " is-new" : "")}
+              className={"lpv-tab" + (on ? " is-on" : "") + (p.isNew ? " is-new" : "")}
               onClick={() => setPicked(p.id)}
             >
               <span>{cleanName(p.name)}</span>
-              {isNew && (
+              {p.isNew && (
                 <span className="lpv-newpill">
                   <Icon name="sparkle" size={11} /> New
                 </span>
@@ -207,6 +213,20 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
           );
         })}
       </div>
+
+      {/* floating scribble — the spine is numbered, organised & simplified */}
+      {plane === "after" && (
+        <div className="lpv-note" aria-hidden="true">
+          <span className="lpv-note-text">Numbered, organised &amp; simplified — one spine for the whole journey.</span>
+          <svg className="lpv-note-arrow" viewBox="0 0 150 90" fill="none" stroke="currentColor"
+            strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            {/* curve sweeping up-left to point at the pipeline tabs */}
+            <path d="M140 74 C 100 64, 46 58, 20 18" />
+            <path d="M20 18 l 21 5" />
+            <path d="M20 18 l 5 21" />
+          </svg>
+        </div>
+      )}
 
       {/* the kanban — auto-scrolls horizontally; no vertical scroll */}
       <div className="lpv-board" ref={boardRef}>
@@ -221,7 +241,7 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
                   style={plane === "after" ? ({ ["--stage" as string]: s.color }) : undefined}
                 >
                   <div className="lpv-colhead-row">
-                    <span className="lpv-stage">{s.label}</span>
+                    <span className="lpv-stage">{s.name}</span>
                     <Icon name="chevron" size={13} className="lpv-collapse" />
                   </div>
                   <div className="lpv-colmeta tnum">

@@ -63,14 +63,14 @@ export const AREAS: Area[] = [
     label: "Pipelines",
     icon: "pipeline",
     objectKey: "pipeline",
-    eyebrow: "Pipelines · 6 live",
+    eyebrow: "Pipelines · 7 spine",
     eyebrowBefore: "Pipelines · 6 · 34 stages",
     title: "Your Deal",
     accentWord: "Pipelines",
     subBefore:
       "6 pipelines, 34 stages — but 97% of deals sit in just two.",
     subAfter:
-      "Two purpose-built pipelines: an 8-stage Asset Finance deal flow and an 8-stage Broker Onboarding journey.",
+      "Seven purpose-built pipelines — one spine for the whole journey: Lead Gen & Qualify, Referrals, Sales, Application, Settlements, Client Care, Reactivation.",
   },
   {
     key: "workflows",

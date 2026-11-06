@@ -1,5 +1,19 @@
 # Progress
 
+## 2026-11-06 (Proposed State — seven-pipeline Deal Pipelines)
+Rebuilt the Proposed "Your Deal Pipelines" preview to the seven-pipeline spine as the selector tabs, each with a proposed stage
+design, plus a floating green scribble arrow ("Numbered, organised & simplified…") pointing at the tabs.
+- **New data** `src/data/proposedPipelines.ts`: 7 pipelines (0 Lead Gen & Qualify … 6 Reactivation), GHL-style numbered+emoji
+  stages with colours. Grounded per source: **Referrals** from Leah's blueprint email (register→onboard→activate→refer→engage,
+  surface brokers who haven't referred); **Reactivation** kept IDENTICAL to the current pipeline's stages; **Lead Gen** + **Sales**
+  adapted from the reference screenshots (Sales re-engineered from calendar-booking statuses into a real funnel) + a webinar play
+  (Webinar Registered/Attended under Lead Gen); **Client Care** = the reference advocacy engine; **Application** + **Settlements**
+  from current-state + asset-finance process knowledge.
+- `LinesPreview.tsx` normalised: before = library live pipelines; after = PROPOSED_PIPELINES (seven) + the `.lpv-note` scribble
+  (preview-lines.css). nav.ts pipelines eyebrow/subAfter moved to the seven-pipeline spine.
+- Verified both planes: after = 7 tabs with the designed stages + scribble; before = the 6 live pipelines, no scribble, unchanged.
+  Stages are a PROPOSED design (Tumai finalises; a finance-customer stages doc can refine Application/Settlements). tsc + build clean.
+
 ## 2026-11-06 (Proposed State — Contacts six-section redesign)
 Reworked the Proposed "Your Contact Fields" to the approved six-section contact model (Contact · Referrer · Engagement Score ·
 Reviews · General Info · Additional Info), per Tumai's instruction. Application data deliberately kept off the contact (it lives

@@ -260,3 +260,39 @@
 @media (max-width: 480px) {
   .lpv-col { flex-basis: 244px; width: 244px; }
 }
+
+/* ---- floating scribble: the seven-pipeline spine is numbered/organised (after) ---- */
+.lpv { position: relative; }
+.lpv-note {
+  position: absolute;
+  top: 38px;
+  right: 8px;
+  z-index: 30;
+  width: 196px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  pointer-events: none;
+  color: var(--success);
+}
+.lpv-note-text {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.12;
+  color: var(--success);
+  transform: rotate(-2deg);
+  /* soft paper glow so the handwritten note reads over the board */
+  text-shadow: 0 0 5px var(--paper), 0 0 10px var(--paper), 0 1px 2px var(--paper);
+}
+.lpv-note-arrow {
+  width: 112px;
+  height: 68px;
+  margin-top: 2px;
+  margin-right: 26px;
+  color: var(--success);
+}
+@media (max-width: 640px) {
+  .lpv-note { display: none; }
+}

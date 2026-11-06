@@ -314,5 +314,11 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   Preview panel = clean record via parametrised `ContactRecordGHL(PROPOSED_CONTACT_RECORD)` (placeholder photo + 6 collapsed folders);
   dictionary = new `ContactDictionary` (6 expandable yellow sections + field definitions, `src/data/proposedContact.ts`). Contacts
   `subAfter`/`eyebrow` updated off the two-track framing. Current plane untouched.
-- **Last updated:** 2026-11-06 by Claude — Proposed Contacts six-section redesign (preview record + photo, yellow 6-section dictionary
-  with definitions). tsc + build clean; verified both planes in-browser. Committed + pushed.
+- **▶ Proposed Deal Pipelines seven-spine (2026-11-06):** "Your Deal Pipelines" rebuilt to the seven-pipeline spine as the selector
+  tabs, each with a PROPOSED stage design (`src/data/proposedPipelines.ts`) + a floating green scribble arrow (`.lpv-note`).
+  Grounded per source: Referrals = Leah's blueprint; Reactivation = current pipeline verbatim; Lead Gen/Sales = reference screenshots
+  (Sales re-engineered) + webinar play; Client Care = reference; Application/Settlements = current-state + asset-finance knowledge.
+  `LinesPreview` normalised (before = live library pipelines, after = PROPOSED_PIPELINES). Stages are proposed — Tumai finalises;
+  a finance-customer stages doc can refine Application/Settlements.
+- **Last updated:** 2026-11-06 by Claude — Proposed Deal Pipelines rebuilt to the seven-pipeline spine (tabs + proposed stages +
+  scribble arrow). tsc + build clean; both planes verified in-browser. Committed locally (7d84c74); push pending Tumai's OK.
