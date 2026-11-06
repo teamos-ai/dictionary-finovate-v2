@@ -907,6 +907,17 @@
 
 /* ---- sidebar: ALWAYS one clean dark navy, every state (never paper/brown) ---- */
 .edash .sidebar { background: #1f2a37 !important; border-right: 1px solid #2c3845; color: #c7cfd8; }
+/* the dashboard's <nav class="nav"> collides with the site's global sticky .nav
+ * (shell.css) — a paper-86% backdrop-blur bar. Neutralise it so the navy shows. */
+.edash .sidebar .nav {
+  background: transparent !important;
+  position: static !important;
+  z-index: auto !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
+}
+.edash .sidebar .nav::after { display: none !important; }
 .edash .brand__legacy { background: #141c25; border: 1px solid #0f151c; color: #aeb6bf; }
 .edash .workspace-switcher { background: #27333f; border: 1px solid #39454f; color: #dbe1e7; }
 .edash .workspace-switcher__icon { border-color: #4a5661; }
