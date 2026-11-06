@@ -222,8 +222,8 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   leak), 7 nodes each.
 - **Booking button (2026-11-05, `d7dfc92`):** the CTA now points to **https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG**
   (was `.../widget/bookings/lets-chat-os`). It is the only button in the CTA.
-- **▶ Focus now:** Current-state COMPLETE & live — "What we see today" opens with their empty GoHighLevel dashboard as a 16:9
-  board (navy sidebar, all zeros) + a side "No data available…" pointer, above the four panels. **Proposed State is next** (frozen until his go).
+- **▶ Focus now:** Current-state COMPLETE & live — 12 concerns, the empty dashboard (Leah, navy sidebar, clean pointer), and the
+  full-screen workflow map now has Expand all / Collapse all + a drill-to-steps layer (dagre). **Proposed State is next** (frozen until his go).
 - **▶ CRM verification (2026-11-05):** read-only live-GHL pass done. Frozen read-only dossier at
   `~/Documents/ChatGPT/Finovate/verification-2026-11-05/` (CURRENT-STATE-VERIFICATION / -DEEP-CAPTURE / -FLOW-BUILDS,
   OWNER-MANUAL-REVIEW-NOTES, CLI-FIREBASE-CONNECTION-BRIEFING, 22 owner screenshots, config snapshots). Source-of-truth,
@@ -283,10 +283,19 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   reading brown); the red pointer moved **outside the board** to the right side ("No data available due to ecosystem set up.",
   drops below on narrow screens); more spacing — folders→"What we see today" header (`.reality` top 54→104), below the board
   (`.rc-board-outer` margin), and section rhythm (`.area-section` 60→84, `.concerns` 40→80, both planes).
+- **▶ Concerns + Leah + workflow-map rework SHIPPED (2026-11-06, `13da1e7`, PUSHED + DEPLOYED):**
+  (1) **"Our biggest concerns" → 12 flags** (`BiggestConcerns.tsx`): added forms-run-on-WordPress-not-GHL, client-history-typed-by-hand-
+  into-Notes, 15,814-contacts-smart-lists-that-don't-make-sense, tags-point-to-a-webinar-funnel-with-no-build; softened the unverified
+  "tag spelling stops the journey" → "44 ad-hoc tags with no tagging system" (same softening in RealityCheck's Automation panel, since
+  workflow triggers were never captured). (2) **Empty dashboard** (`EmptyDashboard.tsx` / `empty-dashboard.css`): "Good morning, Leah"
+  (avatar LR); sidebar locked navy in every state incl. hover (`!important`); red pointer redrawn as one clean single curved arrow.
+  (3) **Full-screen workflow map** (`AutomationFlowBoard.tsx` / `automation-flow-board.css`): rebuilt on **dagre** (added dep
+  **`@dagrejs/dagre`**) — **Expand all / Collapse all**, the whole tree (hub → folders → automations → steps) auto-laid-out LR, drill
+  any automation to its numbered arrow-connected steps + definition. Current plane only; tsc + build clean.
 - **▶ Next step (await Tumai):** **Current state is COMPLETE** — next is the **Proposed-state** build (still frozen; do not touch
   `after` without his go). Optional backlog: tighten Contacts secondary-folder fields to exact GHL lists; code-split ReactFlow +
-  the empty-dashboard board for a leaner initial load.
+  dagre + the empty-dashboard board for a leaner initial load.
 - **Don't:** push/deploy without Tumai's OK; touch any Proposed/`after` content (`recommended` items, `subAfter`, after-plane
   design); edit the frozen verification dossier; touch `../audit-finovate/`.
-- **Last updated:** 2026-11-06 by Claude — empty dashboard refined to a 16:9 board + side "no data" pointer + navy sidebar + more
-  section spacing, committed `13cc631`, PUSHED + DEPLOYED. Current state complete; Proposed next (frozen).
+- **Last updated:** 2026-11-06 by Claude — 12 concerns + Leah dashboard (navy / clean arrow) + full-screen workflow map rework
+  (dagre, expand/collapse-all, step drill), committed `13da1e7`, PUSHED + DEPLOYED. Current state complete; Proposed next (frozen).
