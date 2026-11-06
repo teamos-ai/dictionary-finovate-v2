@@ -67,9 +67,6 @@ export function AreaPage({
     <div className="preview card">
       <div className="pane-tab">
         <Icon name={area.icon} size={15} /> GoHighLevel · {area.label}
-        {plane === "after" && newCount > 0 && !isWorkflow && !isPipeline && (
-          <span className="pill-new">+{newCount} new</span>
-        )}
         {expandable && (
           <button type="button" className="pane-expand" onClick={() => setBoardOpen(true)}>
             <Icon name="expand" size={14} /> Full screen

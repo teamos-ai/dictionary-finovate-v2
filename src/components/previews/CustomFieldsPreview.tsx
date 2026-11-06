@@ -113,11 +113,6 @@ export function CustomFieldsPreview({ lib, plane }: { lib: Library; plane: Plane
         <span className="cfp-bar-l tnum">
           {totalShown} {totalShown === 1 ? "field" : "fields"}
         </span>
-        {plane === "after" && newShown > 0 && (
-          <span className="pill-new">
-            <Icon name="sparkle" size={11} />+{newShown} new
-          </span>
-        )}
       </div>
 
       {/* the field list — folder-grouped tabs collapse by default; flat tabs show inline */}
@@ -136,11 +131,6 @@ export function CustomFieldsPreview({ lib, plane }: { lib: Library; plane: Plane
                 >
                   <Icon name="book" size={13} />
                   <span className="cfp-folder-name">{g.folder}</span>
-                  {newInFolder > 0 && (
-                    <span className="pill-new cfp-folder-new">
-                      <Icon name="sparkle" size={9} />+{newInFolder}
-                    </span>
-                  )}
                   <span className="cfp-folder-n tnum">{g.fields.length}</span>
                   <Icon name="chevdown" size={14} className={"cfp-folder-caret" + (fOpen ? " open" : "")} />
                 </button>
@@ -153,12 +143,6 @@ export function CustomFieldsPreview({ lib, plane }: { lib: Library; plane: Plane
                       <div key={it.id} className={"cfp-field" + (isNew ? " is-new" : "")}>
                         <span className="cfp-field-name">
                           {prettyField(it.name)}
-                          {isNew && (
-                            <span className="pill-new cfp-field-pill">
-                              <Icon name="sparkle" size={9} />
-                              New
-                            </span>
-                          )}
                         </span>
                         <span className="cfp-field-type">{typeOf(it)}</span>
                         <span className="cfp-field-key mono">{it.mergeTag || it.fieldKey}</span>

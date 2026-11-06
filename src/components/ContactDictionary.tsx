@@ -39,9 +39,6 @@ export function ContactDictionary() {
                 onClick={() => toggle(sec.name)}
               >
                 <span className="cdx-sec-name">{sec.name}</span>
-                <span className="pill-new cdx-sec-pill">
-                  <Icon name="sparkle" size={10} /> New
-                </span>
                 <span className="cdx-sec-count tnum">{sec.fields.length}</span>
                 <Icon name="chevdown" size={16} className={"cdx-caret" + (isOpen ? " open" : "")} />
               </button>

@@ -26,6 +26,7 @@ import "./styles/automation-flow-board.css";
 import "./styles/section-band.css";
 import "./styles/customer-marquee.css";
 import "./styles/infinity-board.css";
+import "./styles/hide-new-stickers.css";
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

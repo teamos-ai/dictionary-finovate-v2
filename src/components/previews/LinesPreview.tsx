@@ -204,11 +204,6 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
               onClick={() => setPicked(p.id)}
             >
               <span>{cleanName(p.name)}</span>
-              {p.isNew && (
-                <span className="lpv-newpill">
-                  <Icon name="sparkle" size={11} /> New
-                </span>
-              )}
             </button>
           );
         })}

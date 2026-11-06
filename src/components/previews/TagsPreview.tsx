@@ -245,7 +245,7 @@ export function TagsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
             <span className="tpv-count tnum">
               {plane === "before"
                 ? `${soup.length} tags`
-                : `${tags.length} tags · ${newCount} new`}
+                : `${tags.length} tags`}
             </span>
           </div>
           {plane === "after" && (

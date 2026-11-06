@@ -43,7 +43,6 @@ function Card({ it, i, name }: { it: Item; i: number; name: string }) {
         {it.category ? <span className="fq-tab">{it.category}</span> : null}
         <span className="fq-no">{cardNo(i)}</span>
         <span className="fq-q">{it.name}</span>
-        {New ? <span className="fq-new">New</span> : null}
         <span className="fq-mark" aria-hidden="true" />
       </summary>
       <div className="fq-face">
@@ -109,15 +108,7 @@ export function DictionaryDrawer({
           spellCheck={false}
           aria-label={`Search ${label}`}
         />
-        <span className="fq-count">
-          {ranked.length}
-          {newCount > 0 ? (
-            <>
-              {" · "}
-              <b>{newCount}</b> new
-            </>
-          ) : null}
-        </span>
+        <span className="fq-count">{ranked.length}</span>
       </div>
       <div className="fq-drawer">
         <div className="fq-tray">

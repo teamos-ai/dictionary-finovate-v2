@@ -1,5 +1,12 @@
 # Progress
 
+## 2026-11-06 ("New" stickers removed site-wide)
+Tumai: remove all "New" stickers, never add them again. Removed every live render (AreaPage +N-new pill; DictionaryDrawer fq-new +
+"N new" count; ContactDictionary section pill; LinesPreview tab pill; CustomFieldsPreview 3 pills; TagsPreview "N new" count). Added
+`src/styles/hide-new-stickers.css` — a defensive kill-switch (`display:none !important`) on every "New" badge class (pill-new,
+lpv-newpill, fq-new, chip--new, vpv-badge, dict-count-new, cfp-folder-new, cfp-field-pill, cdx-sec-pill), imported last in main.tsx,
+so none can ever reappear (covers the old `variations/` too). Verified both planes: 0 sticker elements. Policy: do not add "New" badges.
+
 ## 2026-11-06 (Proposed State — seven-pipeline Deal Pipelines)
 Rebuilt the Proposed "Your Deal Pipelines" preview to the seven-pipeline spine as the selector tabs, each with a proposed stage
 design, plus a floating green scribble arrow ("Numbered, organised & simplified…") pointing at the tabs.

@@ -1,0 +1,17 @@
+/* ============================================================================
+ * hide-new-stickers.css — "New" stickers are NOT used anywhere in this build
+ * (Tumai, 2026-11-06: remove all "New" stickers, never add them again). The live
+ * renders were removed; this is a defensive kill-switch so any "New" badge class
+ * — now or in future, in any component or layout variation — never shows.
+ * ========================================================================== */
+.pill-new,
+.lpv-newpill,
+.fq-new,
+.chip--new,
+.vpv-badge,
+.dict-count-new,
+.cfp-folder-new,
+.cfp-field-pill,
+.cdx-sec-pill {
+  display: none !important;
+}
