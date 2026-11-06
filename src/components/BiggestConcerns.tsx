@@ -25,10 +25,14 @@ type Concern = { pre?: string; chip: string; post?: string };
 const CONCERNS: Concern[] = [
   { pre: "The business runs on a", chip: "one-way mirror", post: "it doesn't own" },
   { pre: "No pipeline for the", chip: "product you actually sell" },
+  { pre: "Application forms run on", chip: "WordPress, not GoHighLevel" },
   { chip: "97% of deals", post: "crammed into 2 of 6 pipelines" },
-  { pre: "Automations fire on", chip: "tag spelling" },
+  { chip: "44 ad-hoc tags", post: "with no tagging system" },
   { chip: "74% of settings", post: "sit empty" },
   { pre: "The same data", chip: "modelled twice" },
+  { pre: "Client history", chip: "typed by hand", post: "into Notes" },
+  { chip: "15,814 contacts", post: "sorted by smart lists that don't make sense" },
+  { pre: "Tags point to a", chip: "webinar funnel", post: "— but no real build to run it" },
   { pre: "A cockpit with", chip: "nothing to decide on" },
   { chip: "62 workflows", post: "across 15 chaotic folders" },
 ];

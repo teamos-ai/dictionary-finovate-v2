@@ -2,6 +2,7 @@ import type React from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ReactFlow,
+  ReactFlowProvider,
   Background,
   BackgroundVariant,
   Controls,
@@ -11,60 +12,47 @@ import {
   MarkerType,
   useNodesState,
   useEdgesState,
+  useReactFlow,
   type Node,
   type Edge,
   type NodeProps,
   type NodeTypes,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
+import Dagre from "@dagrejs/dagre";
 import { CURRENT_WORKFLOWS, CURRENT_WF_TOTALS } from "../data/currentWorkflows";
 import { Icon } from "./Icon";
 
 /* ============================================================================
- * AutomationFlowBoard — the FULL-SCREEN automation map: a draggable, pannable,
- * zoomable node graph (ReactFlow) of the real GoHighLevel automations.
- *   Hub (the account) → 15 folder nodes. Click a folder to fan out its
- *   automations as connected nodes; click again to collapse. Grab any node and
- *   move it. Minimal by default, detail on demand. Current (before) plane only.
+ * AutomationFlowBoard — the FULL-SCREEN automation map (ReactFlow + dagre).
+ *   Hub → 15 folders → each folder's automations → each automation's steps.
+ *   Click any node to expand/collapse its children; "Expand all" / "Collapse
+ *   all" fan out or fold the entire tree at once. dagre auto-lays-out every
+ *   state (left→right); drag any node to fine-tune. Current (before) plane only.
  * ========================================================================== */
 
-const EDGE = "#b7b1a4"; // muted paper-grey for connectors
+const EDGE = "#b7b1a4";
+const AUTO_W = 304;
+const DIMS = {
+  hub: { w: 238, h: 74 },
+  folder: { w: 294, h: 70 },
+  autoClosed: 60,
+  autoOpen: 104,
+  step: { w: 252, h: 48 },
+};
 
-const FOLDER_X = 400;
-const AUTO_X = 820;
-const ROW = 104;
-
-interface HubData extends Record<string, unknown> {
-  total: number;
-  folders: number;
-  live: number;
-  draft: number;
-}
-interface FolderData extends Record<string, unknown> {
-  folder: string;
-  live: number;
-  draft: number;
-  count: number;
-  idx: number;
-  open: boolean;
-}
-interface AutoData extends Record<string, unknown> {
-  name: string;
-  status: "live" | "draft";
-  nSteps: number;
-}
+interface HubData extends Record<string, unknown> { total: number; folders: number; live: number; draft: number; w: number; h: number }
+interface FolderData extends Record<string, unknown> { folder: string; live: number; draft: number; count: number; idx: number; open: boolean; w: number; h: number }
+interface AutoData extends Record<string, unknown> { name: string; status: "live" | "draft"; nSteps: number; note: string; key: string; open: boolean; hasSteps: boolean; w: number; h: number }
+interface StepData extends Record<string, unknown> { index: number; label: string; more?: boolean; w: number; h: number }
 
 function HubNode({ data }: NodeProps) {
   const d = data as HubData;
   return (
     <div className="afb-hub">
       <Handle type="source" position={Position.Right} className="afb-handle" />
-      <span className="afb-hub-k">
-        <Icon name="workflow" size={16} /> Finovate · GoHighLevel
-      </span>
-      <span className="afb-hub-v tnum">
-        {d.total} automations · {d.folders} folders · {d.live} live / {d.draft} draft
-      </span>
+      <span className="afb-hub-k"><Icon name="workflow" size={16} /> Finovate · GoHighLevel</span>
+      <span className="afb-hub-v tnum">{d.total} automations · {d.folders} folders · {d.live} live / {d.draft} draft</span>
     </div>
   );
 }
@@ -74,9 +62,7 @@ function FolderNode({ data }: NodeProps) {
   return (
     <div className={"afb-folder" + (d.open ? " is-open" : "")}>
       <Handle type="target" position={Position.Left} className="afb-handle" />
-      <span className="afb-folder-ic">
-        <Icon name="layers" size={16} />
-      </span>
+      <span className="afb-folder-ic"><Icon name="layers" size={16} /></span>
       <span className="afb-folder-main">
         <span className="afb-folder-name">{d.folder}</span>
         <span className="afb-folder-tally">
@@ -85,7 +71,7 @@ function FolderNode({ data }: NodeProps) {
           <span className="afb-folder-count tnum">{d.count}</span>
         </span>
       </span>
-      <Icon name={d.open ? "minus" : "plus"} size={14} className="afb-folder-toggle" />
+      <Icon name={d.open ? "minus" : "plus"} size={14} className="afb-toggle" />
       <Handle type="source" position={Position.Right} className="afb-handle" />
     </div>
   );
@@ -95,131 +81,172 @@ function AutomationNode({ data }: NodeProps) {
   const d = data as AutoData;
   const live = d.status === "live";
   return (
-    <div className={"afb-auto" + (live ? " is-live" : " is-draft")}>
+    <div className={"afb-auto" + (d.open ? " is-open" : "")}>
       <Handle type="target" position={Position.Left} className="afb-handle" />
-      <span className={"afb-auto-dot " + (live ? "afb-auto-dot--live" : "afb-auto-dot--draft")} />
-      <span className="afb-auto-main">
-        <span className="afb-auto-name">{d.name}</span>
-        <span className="afb-auto-meta">
-          <span className={"afb-auto-badge " + (live ? "afb-auto-badge--live" : "afb-auto-badge--draft")}>
-            {live ? "Published" : "Unpublished"}
-          </span>
-          <span className="tnum afb-auto-steps">
-            {d.nSteps} {d.nSteps === 1 ? "step" : "steps"}
+      <span className="afb-auto-head">
+        <span className={"afb-auto-dot " + (live ? "afb-auto-dot--live" : "afb-auto-dot--draft")} />
+        <span className="afb-auto-main">
+          <span className="afb-auto-name">{d.name}</span>
+          <span className="afb-auto-meta">
+            <span className={"afb-auto-badge " + (live ? "afb-auto-badge--live" : "afb-auto-badge--draft")}>
+              {live ? "Published" : "Unpublished"}
+            </span>
+            <span className="tnum afb-auto-steps">{d.nSteps} {d.nSteps === 1 ? "step" : "steps"}</span>
           </span>
         </span>
+        {d.hasSteps && <Icon name={d.open ? "minus" : "plus"} size={13} className="afb-toggle" />}
       </span>
+      {d.open && d.note && <span className="afb-auto-note">{d.note}</span>}
+      <Handle type="source" position={Position.Right} className="afb-handle" />
     </div>
   );
 }
 
-function buildInitial(): { nodes: Node[]; edges: Edge[] } {
-  const N = CURRENT_WORKFLOWS.length;
-  const hubY = ((N - 1) * ROW) / 2;
-  const t = CURRENT_WF_TOTALS;
-  const nodes: Node[] = [
-    {
-      id: "hub",
-      type: "hub",
-      position: { x: 0, y: hubY },
-      data: { total: t.workflows, folders: t.folders, live: t.live, draft: t.draft } as HubData,
-    },
-  ];
-  const edges: Edge[] = [];
-  CURRENT_WORKFLOWS.forEach((f, i) => {
-    nodes.push({
-      id: `f-${i}`,
-      type: "folder",
-      position: { x: FOLDER_X, y: i * ROW },
-      data: { folder: f.folder, live: f.live, draft: f.draft, count: f.workflows.length, idx: i, open: false } as FolderData,
-    });
-    edges.push({
-      id: `e-hub-${i}`,
-      source: "hub",
-      target: `f-${i}`,
-      type: "smoothstep",
-      style: { stroke: EDGE, strokeWidth: 1.5 },
-      markerEnd: { type: MarkerType.ArrowClosed, color: EDGE, width: 16, height: 16 },
-    });
-  });
-  return { nodes, edges };
+function StepNode({ data }: NodeProps) {
+  const d = data as StepData;
+  return (
+    <div className={"afb-step" + (d.more ? " afb-step--more" : "")}>
+      <Handle type="target" position={Position.Left} className="afb-handle" />
+      <span className="afb-step-no">{d.more ? "+" : d.index}</span>
+      <span className="afb-step-label">{d.label}</span>
+      <Handle type="source" position={Position.Right} className="afb-handle" />
+    </div>
+  );
 }
 
-const nodeTypes: NodeTypes = { hub: HubNode, folder: FolderNode, automation: AutomationNode };
+const nodeTypes: NodeTypes = { hub: HubNode, folder: FolderNode, automation: AutomationNode, step: StepNode };
 
-export function AutomationFlowBoard({ onClose }: { onClose: () => void }) {
-  const init = useMemo(buildInitial, []);
-  const [nodes, setNodes, onNodesChange] = useNodesState(init.nodes);
-  const [edges, setEdges, onEdgesChange] = useEdgesState(init.edges);
-  const [expanded, setExpanded] = useState<number | null>(null);
+function edge(source: string, target: string): Edge {
+  return {
+    id: `e-${source}-${target}`,
+    source,
+    target,
+    type: "smoothstep",
+    style: { stroke: EDGE, strokeWidth: 1.5 },
+    markerEnd: { type: MarkerType.ArrowClosed, color: EDGE, width: 15, height: 15 },
+  };
+}
+
+function laidOut(nodes: Node[], edges: Edge[]) {
+  const g = new Dagre.graphlib.Graph();
+  g.setGraph({ rankdir: "LR", nodesep: 18, ranksep: 72, marginx: 28, marginy: 28 });
+  g.setDefaultEdgeLabel(() => ({}));
+  nodes.forEach((n) => {
+    const d = n.data as { w: number; h: number };
+    g.setNode(n.id, { width: d.w, height: d.h });
+  });
+  edges.forEach((e) => g.setEdge(e.source, e.target));
+  Dagre.layout(g);
+  const placed = nodes.map((n) => {
+    const p = g.node(n.id);
+    const d = n.data as { w: number; h: number };
+    return { ...n, position: { x: p.x - d.w / 2, y: p.y - d.h / 2 }, style: { width: d.w } };
+  });
+  return { nodes: placed, edges };
+}
+
+function buildGraph(ef: Set<number>, ew: Set<string>) {
+  const nodes: Node[] = [];
+  const edges: Edge[] = [];
+  const t = CURRENT_WF_TOTALS;
+  nodes.push({
+    id: "hub", type: "hub", position: { x: 0, y: 0 },
+    data: { total: t.workflows, folders: t.folders, live: t.live, draft: t.draft, ...DIMS.hub } as HubData,
+  });
+  CURRENT_WORKFLOWS.forEach((f, fi) => {
+    const fid = `f-${fi}`;
+    const fopen = ef.has(fi);
+    nodes.push({
+      id: fid, type: "folder", position: { x: 0, y: 0 },
+      data: { folder: f.folder, live: f.live, draft: f.draft, count: f.workflows.length, idx: fi, open: fopen, ...DIMS.folder } as FolderData,
+    });
+    edges.push(edge("hub", fid));
+    if (!fopen) return;
+    f.workflows.forEach((w, wi) => {
+      const key = `${fi}-${wi}`;
+      const aid = `a-${key}`;
+      const hasSteps = w.nSteps > 0;
+      const aopen = ew.has(key) && hasSteps;
+      nodes.push({
+        id: aid, type: "automation", position: { x: 0, y: 0 },
+        data: { name: w.name, status: w.status, nSteps: w.nSteps, note: w.note, key, open: aopen, hasSteps, w: AUTO_W, h: aopen ? DIMS.autoOpen : DIMS.autoClosed } as AutoData,
+      });
+      edges.push(edge(fid, aid));
+      if (!aopen) return;
+      let prev = aid;
+      w.steps.forEach((s, si) => {
+        const sid = `s-${key}-${si}`;
+        nodes.push({ id: sid, type: "step", position: { x: 0, y: 0 }, data: { index: si + 1, label: s, ...DIMS.step } as StepData });
+        edges.push(edge(prev, sid));
+        prev = sid;
+      });
+      const more = w.nSteps - w.steps.length;
+      if (more > 0) {
+        const sid = `s-${key}-more`;
+        nodes.push({ id: sid, type: "step", position: { x: 0, y: 0 }, data: { index: 0, label: `${more} more steps`, more: true, ...DIMS.step } as StepData });
+        edges.push(edge(prev, sid));
+      }
+    });
+  });
+  return laidOut(nodes, edges);
+}
+
+function Board({ onClose }: { onClose: () => void }) {
+  const [ef, setEf] = useState<Set<number>>(new Set());
+  const [ew, setEw] = useState<Set<string>>(new Set());
+  const graph = useMemo(() => buildGraph(ef, ew), [ef, ew]);
+  const [nodes, setNodes, onNodesChange] = useNodesState(graph.nodes);
+  const [edges, setEdges, onEdgesChange] = useEdgesState(graph.edges);
+  const { fitView } = useReactFlow();
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
+    setNodes(graph.nodes);
+    setEdges(graph.edges);
+  }, [graph, setNodes, setEdges]);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() =>
+      requestAnimationFrame(() => fitView({ padding: 0.14, duration: 350 }))
+    );
+    return () => cancelAnimationFrame(id);
+  }, [graph, fitView]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
   }, [onClose]);
 
-  const onNodeClick = useCallback(
-    (_e: React.MouseEvent, node: Node) => {
-      if (node.type !== "folder") return;
+  const onNodeClick = useCallback((_e: React.MouseEvent, node: Node) => {
+    if (node.type === "folder") {
       const idx = (node.data as FolderData).idx;
-      const collapse = expanded === idx;
-      const folderNode = nodes.find((n) => n.id === `f-${idx}`);
-      const fy = folderNode?.position.y ?? 0;
-      const wfs = CURRENT_WORKFLOWS[idx].workflows;
+      setEf((s) => { const n = new Set(s); n.has(idx) ? n.delete(idx) : n.add(idx); return n; });
+    } else if (node.type === "automation" && (node.data as AutoData).hasSteps) {
+      const key = (node.data as AutoData).key;
+      setEw((s) => { const n = new Set(s); n.has(key) ? n.delete(key) : n.add(key); return n; });
+    }
+  }, []);
 
-      setNodes((cur) => {
-        const base = cur
-          .filter((n) => n.type !== "automation")
-          .map((n) =>
-            n.type === "folder"
-              ? { ...n, data: { ...n.data, open: n.id === `f-${idx}` ? !collapse : false } }
-              : n
-          );
-        if (collapse) return base;
-        const autos: Node[] = wfs.map((w, j) => ({
-          id: `a-${idx}-${j}`,
-          type: "automation",
-          position: { x: AUTO_X, y: fy + (j - (wfs.length - 1) / 2) * 70 },
-          data: { name: w.name, status: w.status, nSteps: w.nSteps } as AutoData,
-        }));
-        return [...base, ...autos];
-      });
-      setEdges((cur) => {
-        const base = cur.filter((e) => !String(e.id).startsWith("ea-"));
-        if (collapse) return base;
-        const es: Edge[] = wfs.map((w, j) => ({
-          id: `ea-${idx}-${j}`,
-          source: `f-${idx}`,
-          target: `a-${idx}-${j}`,
-          type: "smoothstep",
-          style: { stroke: EDGE, strokeWidth: 1.5 },
-          markerEnd: { type: MarkerType.ArrowClosed, color: EDGE, width: 15, height: 15 },
-        }));
-        return [...base, ...es];
-      });
-      setExpanded(collapse ? null : idx);
-    },
-    [expanded, nodes, setNodes, setEdges]
-  );
+  const expandAll = () => {
+    setEf(new Set(CURRENT_WORKFLOWS.map((_, i) => i)));
+    const all = new Set<string>();
+    CURRENT_WORKFLOWS.forEach((f, fi) => f.workflows.forEach((w, wi) => { if (w.nSteps > 0) all.add(`${fi}-${wi}`); }));
+    setEw(all);
+  };
+  const collapseAll = () => { setEf(new Set()); setEw(new Set()); };
 
   return (
     <div className="afb-overlay" role="dialog" aria-modal="true" aria-label="Automation map">
       <div className="afb-bar">
-        <span className="afb-title">
-          <Icon name="workflow" size={16} /> Automation Map — your workflows
-        </span>
-        <span className="afb-hint mono">Drag a node to move it · scroll to zoom · click a folder to fan out its automations</span>
-        <button type="button" className="afb-close" onClick={onClose} aria-label="Close map">
-          <Icon name="close" size={15} /> Esc
-        </button>
+        <span className="afb-title"><Icon name="workflow" size={16} /> Automation Map — your workflows</span>
+        <span className="afb-hint mono">Click a node to open it · drag to move · scroll to zoom</span>
+        <div className="afb-actions">
+          <button type="button" className="afb-btn" onClick={expandAll}><Icon name="plus" size={13} /> Expand all</button>
+          <button type="button" className="afb-btn" onClick={collapseAll}><Icon name="minus" size={13} /> Collapse all</button>
+          <button type="button" className="afb-close" onClick={onClose} aria-label="Close map"><Icon name="close" size={15} /> Esc</button>
+        </div>
       </div>
       <div className="afb-canvas">
         <ReactFlow
@@ -230,9 +257,9 @@ export function AutomationFlowBoard({ onClose }: { onClose: () => void }) {
           onNodeClick={onNodeClick}
           nodeTypes={nodeTypes}
           fitView
-          fitViewOptions={{ padding: 0.2 }}
-          minZoom={0.2}
-          maxZoom={2.2}
+          fitViewOptions={{ padding: 0.14 }}
+          minZoom={0.1}
+          maxZoom={2.4}
           proOptions={{ hideAttribution: true }}
           nodesConnectable={false}
           elementsSelectable={false}
@@ -243,11 +270,19 @@ export function AutomationFlowBoard({ onClose }: { onClose: () => void }) {
           <MiniMap
             pannable
             zoomable
-            nodeColor={(n) => (n.type === "hub" ? "#33488f" : n.type === "folder" ? "#8a8578" : "#c7c2b5")}
+            nodeColor={(n) => (n.type === "hub" ? "#33488f" : n.type === "folder" ? "#8a8578" : n.type === "automation" ? "#aba699" : "#cbc7ba")}
             maskColor="rgba(245,243,236,0.72)"
           />
         </ReactFlow>
       </div>
     </div>
+  );
+}
+
+export function AutomationFlowBoard({ onClose }: { onClose: () => void }) {
+  return (
+    <ReactFlowProvider>
+      <Board onClose={onClose} />
+    </ReactFlowProvider>
   );
 }

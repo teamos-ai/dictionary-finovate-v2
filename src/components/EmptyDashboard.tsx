@@ -133,7 +133,7 @@ function Board() {
               <DIcon name="bell" size={19} />
               <span className="notification-dot" />
             </span>
-            <div className="topbar__avatar">AS</div>
+            <div className="topbar__avatar">LR</div>
           </div>
         </header>
 
@@ -141,7 +141,7 @@ function Board() {
           <div className="page-heading">
             <div>
               <p className="eyebrow">Analytics overview</p>
-              <h1>Good morning, Alex</h1>
+              <h1>Good morning, Leah</h1>
               <p className="page-heading__subtitle">Your workspace is ready. Reporting will appear here as activity comes in.</p>
             </div>
             <div className="page-heading__actions">
@@ -250,11 +250,12 @@ export function EmptyDashboard() {
 
       <div className="rc-nodata" aria-hidden="true">
         <span className="rc-nodata-text">No data available<br />due to ecosystem set&nbsp;up.</span>
-        <svg className="rc-nodata-arrow" viewBox="0 0 160 96" fill="none" stroke="currentColor"
-          strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M152 16 C 118 6, 66 18, 20 60" />
-          <path d="M20 60 l 24 -2" />
-          <path d="M20 60 l 6 -22" />
+        <svg className="rc-nodata-arrow" viewBox="0 0 180 120" fill="none" stroke="currentColor"
+          strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          {/* one clean curved line — dips low, then points up at the board */}
+          <path d="M160 14 C 156 70, 104 104, 30 90" />
+          <path d="M30 90 l 14 11" />
+          <path d="M30 90 l 18 -4" />
         </svg>
       </div>
     </div>

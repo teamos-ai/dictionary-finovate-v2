@@ -97,7 +97,7 @@ export function RealityCheck() {
               <span className="rc-dim">— sorts every record Settled / Not-Settled</span>
             </li>
             <li>
-              Many fire on <b>tag spelling</b> <span className="rc-dim">— a typo quietly stops the journey</span>
+              <b className="tnum">44</b> ad-hoc tags <span className="rc-dim">— no shared naming system</span>
             </li>
           </ul>
         </article>

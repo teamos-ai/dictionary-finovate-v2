@@ -905,15 +905,17 @@
 .edash .sidebar__close,
 .edash .mobile-menu { display: none !important; }
 
-/* ---- sidebar: one clean dark navy (matches the client's live GHL), no brown ---- */
-.edash .sidebar { background: #1f2a37; border-right: 1px solid #2c3845; color: #c7cfd8; }
+/* ---- sidebar: ALWAYS one clean dark navy, every state (never paper/brown) ---- */
+.edash .sidebar { background: #1f2a37 !important; border-right: 1px solid #2c3845; color: #c7cfd8; }
 .edash .brand__legacy { background: #141c25; border: 1px solid #0f151c; color: #aeb6bf; }
 .edash .workspace-switcher { background: #27333f; border: 1px solid #39454f; color: #dbe1e7; }
 .edash .workspace-switcher__icon { border-color: #4a5661; }
 .edash .sidebar-search { background: #27333f; border: 1px solid #39454f; color: #aab3bc; }
-.edash .sidebar .nav__item { color: #c3ccd4; }
-.edash .sidebar .nav__item:hover { background: #28343f; color: #fff; }
-.edash .sidebar .nav__item--active { background: #2d3a46; color: #fff; }
+.edash .sidebar .nav__item { background: transparent; color: #c3ccd4; }
+/* kill the light base hover inside the board — hover stays navy, never light */
+.edash .nav__item:hover,
+.edash .sidebar .nav__item:hover { background: #2a3744 !important; color: #fff !important; }
+.edash .sidebar .nav__item--active { background: #2d3a46 !important; color: #fff !important; }
 .edash .nav__divider { border-top-color: #3a4651; }
 .edash .sidebar__bottom { border-top-color: #38444f; }
 
@@ -956,12 +958,13 @@
 }
 .rc-board-inner { transform-origin: top left; }
 
-/* ---- the red "no data" pointer — OUTSIDE the board, on the right ---- */
+/* ---- the red "no data" pointer — OUTSIDE the board, on the right; a loose,
+ * hand-drawn loop that sweeps underneath and points across at the board ---- */
 .rc-nodata {
   position: absolute;
-  top: 58px;
+  top: 40px;
   right: 0;
-  width: 200px;
+  width: 224px;
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -978,10 +981,10 @@
   transform: rotate(-3deg);
 }
 .rc-nodata-arrow {
-  width: 150px;
-  height: 92px;
+  width: 152px;
+  height: 102px;
   margin-top: 6px;
-  margin-right: 30px;
+  margin-right: 8px;
   color: var(--danger);
 }
 /* no room for a side pointer on narrower screens — drop below the board */
