@@ -222,8 +222,9 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   leak), 7 nodes each.
 - **Booking button (2026-11-05, `d7dfc92`):** the CTA now points to **https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG**
   (was `.../widget/bookings/lets-chat-os`). It is the only button in the CTA.
-- **▶ Focus now:** Current-state COMPLETE & live — 12 concerns, the empty dashboard (Leah, navy sidebar, clean pointer), and the
-  full-screen workflow map now has Expand all / Collapse all + a drill-to-steps layer (dagre). **Proposed State is next** (frozen until his go).
+- **▶ Focus now:** **Proposed State build is active** (Tumai directing). Phase 1 (design+function parity) is live; now applying the
+  approved **seven-pipeline spine** + **11-row solution set** to "What we see tomorrow" and "Our impact solutions". The CURRENT
+  plane is now the frozen baseline — don't change it. Architecture decisions live in the dossier context folder (see Next step).
 - **▶ CRM verification (2026-11-05):** read-only live-GHL pass done. Frozen read-only dossier at
   `~/Documents/ChatGPT/Finovate/verification-2026-11-05/` (CURRENT-STATE-VERIFICATION / -DEEP-CAPTURE / -FLOW-BUILDS,
   OWNER-MANUAL-REVIEW-NOTES, CLI-FIREBASE-CONNECTION-BRIEFING, 22 owner screenshots, config snapshots). Source-of-truth,
@@ -292,10 +293,21 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   (3) **Full-screen workflow map** (`AutomationFlowBoard.tsx` / `automation-flow-board.css`): rebuilt on **dagre** (added dep
   **`@dagrejs/dagre`**) — **Expand all / Collapse all**, the whole tree (hub → folders → automations → steps) auto-laid-out LR, drill
   any automation to its numbered arrow-connected steps + definition. Current plane only; tsc + build clean.
-- **▶ Next step (await Tumai):** **Current state is COMPLETE** — next is the **Proposed-state** build (still frozen; do not touch
-  `after` without his go). Optional backlog: tighten Contacts secondary-folder fields to exact GHL lists; code-split ReactFlow +
-  dagre + the empty-dashboard board for a leaner initial load.
-- **Don't:** push/deploy without Tumai's OK; touch any Proposed/`after` content (`recommended` items, `subAfter`, after-plane
-  design); edit the frozen verification dossier; touch `../audit-finovate/`.
-- **Last updated:** 2026-11-06 by Claude — 12 concerns + Leah dashboard (navy / clean arrow) + full-screen workflow map rework
-  (dagre, expand/collapse-all, step drill), committed `13da1e7`, PUSHED + DEPLOYED. Current state complete; Proposed next (frozen).
+- **▶ Proposed State SHIPPED so far (2026-11-06, PUSHED + DEPLOYED):** Phase-1 parity — "What we see tomorrow" (real
+  `ProposedBoard` pipeline dashboard scoped `.pdash` + green "Real-time data for business decisions" pointer, `FutureDashboard`),
+  "Our impact solutions" (green), Contacts + Workflows parity (same engines as Current, themed blue). Then the **seven-pipeline
+  spine content update** (this change): tomorrow's 4 panels → source-of-truth / governed contact model / automation folders mirror
+  the 7 pipelines + 99·Other / "Seven purpose-built pipelines" 7-seg bar; solutions → the approved **11-row** table
+  (`ImpactSolutions.tsx`, chevron detail on rows 2/4/9; two-track + WF-01→07 rows removed; count derived).
+- **▶ Architecture source of truth:** the 6-Nov conversation handoff lives (read-only) at `~/Documents/ChatGPT/Finovate/context/` —
+  `CLAUDE-CODE-HANDOFF.md`, `ECOSYSTEM-DECISIONS.md`, `PROPOSED-STATE-SPINE.md`, `PROPOSED-OPPORTUNITY-SPINE.md`,
+  `IMPACT-SOLUTIONS-UPDATE.md`. Seven pipelines = 0 Lead Gen & Qualify · 1 Referrals · 2 Sales · 3 Application · 4 Settlements ·
+  5 Client Care & Advocacy · 6 Reactivation (+99 Other for automations). Two forms (Finance Enquiry / Finance Application) feed one
+  opportunity. Opportunity: Purpose · Asset Purchase · Employment & Income · Assets & Liabilities · Expenses. Contact: Contact ·
+  Referrer · Engagement Score · Reviews · General Info · Additional Info. GHL = source of truth; apps lodged via Ambition.
+- **▶ Next step (await Tumai):** bring in the real proposed DATA — iterate the ProposedBoard dashboard; detailed pipeline stages,
+  fields and opportunity/contact detail per the approved spine. Spine/forms/opportunity NAMES are decided; stages/mappings remain open.
+- **Don't:** push/deploy without Tumai's OK; **change the CURRENT/`before` plane** (now the frozen approved baseline); edit the
+  frozen verification dossier or the `~/Documents/ChatGPT/Finovate/` context files; touch `../audit-finovate/`.
+- **Last updated:** 2026-11-06 by Claude — applied the approved seven-pipeline spine + 11-row solution set to "What we see tomorrow"
+  and "Our impact solutions" (per the 6 Nov conversation handoff). tsc + build clean; verified in-browser. Commit + deploy pending Tumai's OK.

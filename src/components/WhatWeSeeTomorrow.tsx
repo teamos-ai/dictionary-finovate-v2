@@ -65,16 +65,16 @@ export function WhatWeSeeTomorrow() {
           <h3 className="rc-title">A governed data model</h3>
           <ul className="rc-stats">
             <li>
-              One <b>two-track model</b> <span className="rc-dim">— who a contact IS, kept separate from onboarding</span>
+              GoHighLevel is your <b>source of truth</b> <span className="rc-dim">— applications lodged through Ambition</span>
             </li>
             <li>
-              <b className="tnum">28</b> governed fields added <span className="rc-dim">— Relationship Type is the spine</span>
+              One governed <b>contact model</b> <span className="rc-dim">— Contact, Referrer, Engagement, Reviews, Info</span>
             </li>
             <li>
-              <b>Zero</b> duplicate field keys <span className="rc-dim">— each entity modelled once</span>
+              Client history in <b>structured fields</b> <span className="rc-dim">— not typed into Notes</span>
             </li>
             <li>
-              Custom values <b>populated &amp; owned</b> <span className="rc-dim">— no blank trigger links</span>
+              <b>Custom values</b> populated, owned &amp; governed <span className="rc-dim">— no blank trigger links</span>
             </li>
           </ul>
         </article>
@@ -84,44 +84,42 @@ export function WhatWeSeeTomorrow() {
           <div className="rc-head">
             <Icon name="workflow" size={16} /> Automation
           </div>
-          <h3 className="rc-title">Orchestrated on one model</h3>
+          <h3 className="rc-title">Orchestrated on one spine</h3>
           <ul className="rc-stats">
             <li>
-              <b className="tnum">7</b> workflows <span className="rc-dim">(WF-01 → 07) on one governed spine</span>
+              Automation folders mirror your <b>seven pipelines</b> <span className="rc-dim">— one shared structure</span>
             </li>
             <li>
               They fire on <b>structure, not spelling</b> <span className="rc-dim">— a typo can't break the journey</span>
             </li>
             <li>
-              One onboarding journey, one deal flow <span className="rc-dim">— no scattered folders</span>
+              Shared functions in one <b>99 · Other</b> folder <span className="rc-dim">— sync, unsubscribes</span>
             </li>
             <li>
-              A governed <b>tag taxonomy</b> <span className="rc-dim">— onboarding, source, asset-type, product, deal</span>
+              A governed <b>tag taxonomy</b> <span className="rc-dim">— onboarding, source, asset-type, follow-up</span>
             </li>
           </ul>
         </article>
 
-        {/* 4 — purpose-built pipelines */}
+        {/* 4 — purpose-built pipelines (the seven-part spine) */}
         <article className="rc-card">
           <div className="rc-head">
             <Icon name="pipeline" size={16} /> Pipelines
           </div>
-          <h3 className="rc-title">Two purpose-built flows</h3>
-          <div className="rc-bar" role="img" aria-label="Two purpose-built pipelines carry the whole deal flow">
-            <span className="rc-seg rc-k1" style={{ width: "50%" }} />
-            <span className="rc-seg rc-k2" style={{ width: "50%" }} />
+          <h3 className="rc-title">Seven purpose-built pipelines</h3>
+          <div className="rc-bar" role="img" aria-label="Seven purpose-built pipelines carry the whole journey">
+            {Array.from({ length: 7 }).map((_, i) => (
+              <span
+                key={i}
+                className="rc-seg"
+                style={{ width: "14.2857%", background: i % 2 ? "var(--accent-200)" : "var(--accent)" }}
+              />
+            ))}
           </div>
-          <ul className="rc-legend">
-            <li>
-              <i className="rc-k1" /> Asset Finance <b className="tnum">8</b> <span className="rc-dim">stages · the product you sell</span>
-            </li>
-            <li>
-              <i className="rc-k2" /> Broker Onboarding <b className="tnum">8</b> <span className="rc-dim">stages · the partner journey</span>
-            </li>
-          </ul>
           <p className="rc-sub">
-            Every deal sits in a stage that means something — the real flow is tracked end-to-end,
-            not crammed into two of six.
+            <b>0</b> Lead Gen &amp; Qualify · <b>1</b> Referrals · <b>2</b> Sales · <b>3</b> Application ·{" "}
+            <b>4</b> Settlements · <b>5</b> Client Care &amp; Advocacy · <b>6</b> Reactivation. Automation folders
+            mirror the same seven, plus a shared <b>99 · Other</b>.
           </p>
         </article>
       </div>

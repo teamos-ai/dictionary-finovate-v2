@@ -1,5 +1,20 @@
 # Progress
 
+## 2026-11-06 (Proposed State — seven-pipeline spine content update)
+Applied the 6-Nov conversation handoff (`~/Documents/ChatGPT/Finovate/context/`: CLAUDE-CODE-HANDOFF, ECOSYSTEM-DECISIONS,
+PROPOSED-STATE-SPINE, PROPOSED-OPPORTUNITY-SPINE, IMPACT-SOLUTIONS-UPDATE) to the two Proposed sections:
+- **"What we see tomorrow"** (`WhatWeSeeTomorrow.tsx`): dashboard kept; the four panels updated off the superseded architecture —
+  Data model → GHL source-of-truth (apps via Ambition) / governed contact model / structured fields / custom values (dropped the
+  two-track model + 28-fields/Relationship-Type-spine); Automation → "Orchestrated on one spine", folders mirror the 7 pipelines +
+  99·Other, tag taxonomy (dropped WF-01→07); Pipelines → "Seven purpose-built pipelines" with a 7-segment blue bar + the numbered spine.
+- **"Our impact solutions"** (`ImpactSolutions.tsx`): rebuilt to the approved **11-row** table (was 12). Merged Asset-Finance +
+  deal-tracking into one "Every deal tracked across seven purpose-built pipelines" row; removed "two-track model" and "Seven governed
+  workflows (WF-01→07)"; kept the webinar row (explicit exception). Added a collapsed **chevron** detail on rows 2 (the spine), 4
+  (opportunity headers) and 9 (contact headers). Count derived from the list. Green treatment retained; H1 accent stays blue.
+- CSS: `biggest-concerns.css` chevron/detail styles scoped to `.concerns--solutions`; pipelines panel uses inline blue-shade segments.
+- Verified in-browser (both planes): 11 rows + working chevrons, panel copy correct, no horizontal overflow; Current plane untouched.
+  tsc + build clean. **Commit + deploy pending Tumai's OK.**
+
 ## 2026-11-05 (polish rounds 7–8 + #3 + booking) — shipped + deployed
 - **Round 7 (`bd2eb6f`):** below-fold plain backdrop (grid starts under Contact Fields); one hero gradual fade; Deal Pipelines
   rebuilt to GHL fidelity (RANDOM example names only, real profile photos per card from `~/Desktop/corporate-profiles 2 copy` →

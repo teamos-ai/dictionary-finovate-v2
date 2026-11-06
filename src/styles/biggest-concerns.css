@@ -115,3 +115,39 @@
   background: var(--success);
   border-color: var(--success);
 }
+
+/* ---- collapsible supporting detail (approved solution set) — scoped to the
+ * proposed solutions table; the Current concerns (.concerns) are untouched ---- */
+.concerns--solutions .bc-row { flex-direction: column; align-items: stretch; gap: 0; }
+.concerns--solutions .bc-row-main { display: flex; align-items: center; gap: 15px; }
+.concerns--solutions .bc-toggle {
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  color: var(--subtle);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.concerns--solutions .bc-toggle:hover,
+.concerns--solutions .bc-toggle.is-open { border-color: var(--success); color: var(--success); }
+.concerns--solutions .bc-toggle svg { transition: transform 0.18s ease; }
+.concerns--solutions .bc-toggle.is-open svg { transform: rotate(180deg); }
+.concerns--solutions .bc-detail {
+  margin: 11px 0 1px 37px;
+  padding: 10px 14px;
+  background: var(--success-soft);
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+@media (max-width: 560px) {
+  .concerns--solutions .bc-detail { margin-left: 0; }
+}
