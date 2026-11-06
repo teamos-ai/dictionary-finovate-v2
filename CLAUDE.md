@@ -320,5 +320,8 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   (Sales re-engineered) + webinar play; Client Care = reference; Application/Settlements = current-state + asset-finance knowledge.
   `LinesPreview` normalised (before = live library pipelines, after = PROPOSED_PIPELINES). Stages are proposed — Tumai finalises;
   a finance-customer stages doc can refine Application/Settlements.
-- **Last updated:** 2026-11-06 by Claude — Proposed Deal Pipelines rebuilt to the seven-pipeline spine (tabs + proposed stages +
-  scribble arrow). tsc + build clean; both planes verified in-browser. Committed locally (7d84c74); push pending Tumai's OK.
+- **▶ Proposed custom-field + tag ecosystems (2026-11-06):** Custom Fields → `proposedCustomFields.ts` (98 fields: Contact 6-section,
+  Opportunity 5-spine + Deal & Status, Referrer, Seller; CustomFieldsPreview after rebuilt). Tags → `proposedTags.ts` (44 canonical
+  tags, 9 clusters, deduped from the 64 soup; TagsPreview after regrouped). Dictionaries + nav.ts copy wired. Pipelines scribble deleted.
+- **Last updated:** 2026-11-06 by Claude — governed custom-field + tag ecosystems on the Proposed plane (98 fields / 44 tags) + scribble
+  deleted. tsc + build clean; both planes verified. Committed locally; push pending Tumai's OK. Fields/tags are a proposed design to finalise.

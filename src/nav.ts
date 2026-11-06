@@ -35,28 +35,28 @@ export const AREAS: Area[] = [
     label: "Custom Fields",
     icon: "field",
     objectKey: "custom_object",
-    eyebrow: "Custom Fields · 6 objects",
+    eyebrow: "Custom Fields · 98 governed",
     eyebrowBefore: "Custom Fields · 199 across 5 objects",
     title: "Your Custom",
     accentWord: "Fields",
     subBefore:
       "199 fields across five custom objects — 27 of them duplicates.",
     subAfter:
-      "The same fields, organised by object the GoHighLevel way — plus the two-track contact model adding 28 governed fields.",
+      "One governed home per data point — Contact, the five-section Opportunity deal spine, Referrer and Seller. Nothing modelled twice.",
   },
   {
     key: "tags",
     label: "Tags",
     icon: "tag",
     objectKey: "tag",
-    eyebrow: "Tags · 64",
+    eyebrow: "Tags · 44 governed",
     eyebrowBefore: "Tags · 44 today",
     title: "Your Tagging",
     accentWord: "System",
     subBefore:
       "44 ad-hoc tags, with no governing system.",
     subAfter:
-      "A governed taxonomy — onboarding, source, asset-type, product and deal. 20 new tags, grouped and named.",
+      "A governed taxonomy — one canonical tag per meaning, grouped by source, lifecycle, deal, partner, asset, product, automation, consent and webinar.",
   },
   {
     key: "lines",

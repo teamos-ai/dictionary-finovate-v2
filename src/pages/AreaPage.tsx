@@ -10,6 +10,8 @@ import { ghlFolderOf, folderRank } from "../data/contactRecord";
 import { Icon } from "../components/Icon";
 import { ContactsPreview } from "../components/previews/ContactsPreview";
 import { PROPOSED_CONTACT_DICT_ITEMS } from "../data/proposedContact";
+import { PROPOSED_TAGS } from "../data/proposedTags";
+import { PROPOSED_CUSTOM_FIELD_ITEMS } from "../data/proposedCustomFields";
 import { CustomFieldsPreview } from "../components/previews/CustomFieldsPreview";
 import { TagsPreview } from "../components/previews/TagsPreview";
 import { LinesPreview } from "../components/previews/LinesPreview";
@@ -61,6 +63,8 @@ export function AreaPage({
   const isPipeline = area.objectKey === "pipeline"; // full-width, no dictionary
   const isWorkflow = area.objectKey === "workflow"; // full-width preview + stacked dictionary
   const isContact = area.objectKey === "contact";
+  const isTag = area.objectKey === "tag";
+  const isValues = area.objectKey === "custom_object";
 
   /* the GoHighLevel preview panel; the workflow area gets a full-screen launcher */
   const previewCard = (expandable: boolean) => (
@@ -97,6 +101,13 @@ export function AreaPage({
        * matches the page theme + the preview height) — the six-section fields, each
        * card tagged by its section with its plain-English definition as the note. */
       <DictionaryDrawer items={PROPOSED_CONTACT_DICT_ITEMS} label="Contact fields" newCount={0} />
+    ) : isTag && plane === "after" ? (
+      /* Proposed tags: the governed, deduplicated taxonomy (same fq drawer). */
+      <DictionaryDrawer items={PROPOSED_TAGS} label="Tags" newCount={0} />
+    ) : isValues && plane === "after" ? (
+      /* Proposed custom fields: the governed ecosystem (Contact · Opportunity ·
+       * Referrer · Seller), each card tagged by its object + section. */
+      <DictionaryDrawer items={PROPOSED_CUSTOM_FIELD_ITEMS} label="Custom fields" newCount={0} />
     ) : (
       <DictionaryDrawer
         items={onPlane}
@@ -116,31 +127,8 @@ export function AreaPage({
       </header>
 
       {isPipeline ? (
-        /* Pipelines — one full-width preview, current vs proposed via the toggle.
-         * The scribble lives in the gutter BESIDE the max-width card (never over it),
-         * pointing left at the numbered tabs. Shown only when the gutter has room. */
-        <div className="pl-outer">
-          <div className="solo wrap">{previewCard(false)}</div>
-          {plane === "after" && (
-            <div className="pl-scribble" aria-hidden="true">
-              <span className="pl-scribble-text">Numbered, organised &amp; simplified.</span>
-              <svg
-                className="pl-scribble-arrow"
-                viewBox="0 0 120 60"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                {/* sweeps left to point at the numbered pipeline tabs */}
-                <path d="M112 10 C 96 34, 54 42, 14 34" />
-                <path d="M14 34 l 20 -2" />
-                <path d="M14 34 l 7 -18" />
-              </svg>
-            </div>
-          )}
-        </div>
+        /* Pipelines — one full-width preview, current vs proposed via the toggle */
+        <div className="solo wrap">{previewCard(false)}</div>
       ) : isWorkflow ? (
         /* Workflows — full-width preview (with the infinity-board launcher), the
          * dictionary stacked full-width beneath it */

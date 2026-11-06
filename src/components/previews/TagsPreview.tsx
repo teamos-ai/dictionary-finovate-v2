@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import type { Library, Item } from "../../types";
 import { type Plane, isProposed, isToday, byObject } from "../../ecosystem";
 import { Icon } from "../Icon";
+import { PROPOSED_TAGS } from "../../data/proposedTags";
 
 /* ============================================================================
  * Tags — from an ungoverned "tag soup" to a governed taxonomy.
@@ -14,108 +15,37 @@ import { Icon } from "../Icon";
  *  Every tag, note and count traces to public/library.json.
  * ========================================================================== */
 
-type GroupKey = "onboarding" | "source" | "asset" | "product" | "deal" | "existing";
+type GroupKey =
+  | "source"
+  | "lifecycle"
+  | "deal"
+  | "partner"
+  | "asset"
+  | "product"
+  | "flow"
+  | "consent"
+  | "webinar";
 
 interface GroupSpec {
   key: GroupKey;
   title: string;
   icon: string;
   governs: string; // one-line "what this cluster governs"
-  match: (t: Item) => boolean; // membership predicate
-  order?: string[]; // optional explicit order (else alphabetical)
 }
 
-const ONB_ORDER = [
-  "partner-prospect",
-  "partner-application",
-  "partner-docs-outstanding",
-  "partner-under-review",
-  "partner-approved",
-  "partner-active",
-  "partner-engaged",
-  "partner-on-hold",
-];
-
+/* The governed taxonomy clusters (proposed plane) — aligned to the seven-pipeline
+ * ecosystem, forms and automation. Tags match by their `category` (= group key). */
 const GROUPS: GroupSpec[] = [
-  {
-    key: "onboarding",
-    title: "Onboarding stage",
-    icon: "workflow",
-    governs: "The partner journey — WF-01→07 · Broker Onboarding stages 01–08",
-    match: (t) => t.name.startsWith("partner-"),
-    order: ONB_ORDER,
-  },
-  {
-    key: "source",
-    title: "Lead source",
-    icon: "link",
-    governs: "Where the contact came from — stamped once at intake",
-    match: (t) => t.name.startsWith("source-"),
-    order: ["source-website", "source-manual"],
-  },
-  {
-    key: "asset",
-    title: "Asset type",
-    icon: "custom_object",
-    governs: "The asset class — routes the Asset Finance deal pipeline",
-    match: (t) => t.name.startsWith("asset-type-"),
-  },
-  {
-    key: "product",
-    title: "Product",
-    icon: "layers",
-    governs: "The finance product — routes the Asset Finance deal pipeline",
-    match: (t) => t.name.startsWith("product-"),
-  },
-  {
-    key: "deal",
-    title: "Deal status",
-    icon: "pipeline",
-    governs: "Deal milestones — drive deal-stage automation",
-    match: (t) => t.name.startsWith("deal-") || t.name === "repeat-customer",
-    order: ["deal-pre-approved", "deal-settled", "repeat-customer"],
-  },
-  {
-    key: "existing",
-    title: "Existing (kept)",
-    icon: "tag",
-    governs: "Your current tags — kept, now inside a governed system",
-    match: (t) => isToday(t),
-  },
+  { key: "source", title: "Lead source", icon: "link", governs: "Where the contact came from — stamped once at intake." },
+  { key: "lifecycle", title: "Lifecycle", icon: "contact", governs: "What the contact is right now — one at a time." },
+  { key: "deal", title: "Deal stage", icon: "pipeline", governs: "The asset-finance deal's state — drives 3 Application / 4 Settlements." },
+  { key: "partner", title: "Partner & referral", icon: "workflow", governs: "The broker / referrer journey — 1 Referrals." },
+  { key: "asset", title: "Asset type", icon: "custom_object", governs: "The asset class — routes the Asset Finance deal." },
+  { key: "product", title: "Product", icon: "layers", governs: "The finance product — routes the deal." },
+  { key: "flow", title: "Automation state", icon: "workflow", governs: "Comms & sequence state — drives follow-up automation." },
+  { key: "consent", title: "Consent & comms", icon: "tag", governs: "Consent gates — govern every outbound send." },
+  { key: "webinar", title: "Webinar", icon: "play", governs: "The webinar play — under 0 Lead Gen & Qualify." },
 ];
-
-/* What each proposed tag actually drives — blueprint-consistent hints. */
-const DRIVES: Record<string, string> = {
-  "partner-prospect": "Set by WF-01 · Broker Onboarding stage 01 New Enquiry",
-  "partner-application": "Set by WF-02 · stage 03 Application Received",
-  "partner-docs-outstanding": "Drives WF-03 document chase · stage 04 Documents Outstanding",
-  "partner-under-review": "Set by WF-04 · stage 05 Under Review",
-  "partner-approved": "Fires WF-05 Partner welcome · stage 06 Approved / Activation",
-  "partner-active": "Set by WF-06 · stage 07 Active Referrer (portal access)",
-  "partner-engaged": "WF-07 first-referral trigger · stage 07 Active Referrer",
-  "partner-on-hold": "Suspends reminders · stage 08 On Hold / Declined",
-  "source-website": "Stamped at intake · registration source = website",
-  "source-manual": "Stamped at intake · registration source = manual entry",
-  "asset-type-motor-vehicle": "Routes the Asset Finance pipeline · motor vehicle",
-  "asset-type-equipment": "Routes the Asset Finance pipeline · plant & equipment",
-  "asset-type-yellow-goods": "Routes the Asset Finance pipeline · yellow goods",
-  "asset-type-marine": "Routes the Asset Finance pipeline · marine",
-  "product-chattel-mortgage": "Routes the Asset Finance pipeline · chattel mortgage",
-  "product-finance-lease": "Routes the Asset Finance pipeline · finance lease",
-  "product-novated-lease": "Routes the Asset Finance pipeline · novated lease",
-  "deal-pre-approved": "Drives deal-stage automation · submission cadence",
-  "deal-settled": "Drives deal-stage automation · moves to retention + repeat",
-  "repeat-customer": "Drives deal-stage automation · shortcuts the fact-find",
-};
-
-const GROUP_FALLBACK: Record<GroupKey, string> = {
-  onboarding: "Drives the Broker Onboarding journey (WF-01→07).",
-  source: "Stamped at intake (website vs manual).",
-  asset: "Routes the Asset Finance deal pipeline.",
-  product: "Routes the Asset Finance deal pipeline.",
-  deal: "Drives deal-stage automation.",
-  existing: "Fires on the tag name — now inside a governed system.",
-};
 
 /* Is the edit distance between a and b exactly 1? (cheap, no DP matrix) */
 function isDistance1(a: string, b: string): boolean {
@@ -164,7 +94,10 @@ function Hl({ text, q }: { text: string; q: string }) {
 }
 
 export function TagsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
-  const tags = useMemo(() => byObject(lib.items, "tag"), [lib]);
+  const tags = useMemo(
+    () => (plane === "after" ? PROPOSED_TAGS : byObject(lib.items, "tag")),
+    [lib, plane]
+  );
 
   const [query, setQuery] = useState("");
   // collapsed by default — hierarchy first; the buyer clicks a cluster to reveal its tags
@@ -202,23 +135,11 @@ export function TagsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
 
   /* ---- after: the governed clusters ---- */
   const grouped = useMemo(
-    () =>
-      GROUPS.map((spec) => {
-        const items = tags.filter(spec.match);
-        const sorted = spec.order
-          ? items.slice().sort((a, b) => {
-              const ia = spec.order!.indexOf(a.name);
-              const ib = spec.order!.indexOf(b.name);
-              return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
-            })
-          : items.slice().sort((a, b) => a.name.localeCompare(b.name));
-        return { spec, items: sorted };
-      }),
+    () => GROUPS.map((spec) => ({ spec, items: tags.filter((t) => t.category === spec.key) })),
     [tags],
   );
 
-  const groupKeyOf = (t: Item): GroupKey => GROUPS.find((g) => g.match(t))?.key ?? "existing";
-  const hintFor = (t: Item): string => DRIVES[t.name] ?? GROUP_FALLBACK[groupKeyOf(t)];
+  const hintFor = (t: Item): string => t.note ?? "";
 
   const q = query.trim().toLowerCase();
   const matchQ = (t: Item) => !q || t.name.toLowerCase().includes(q);
@@ -319,12 +240,8 @@ export function TagsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
               const shown = items.filter(matchQ);
               if (!shown.length) return null;
               const isOpen = q ? true : open[spec.key] ?? true;
-              const proposed = spec.key !== "existing";
               return (
-                <section
-                  key={spec.key}
-                  className={"tpv-cluster" + (proposed ? " is-proposed" : "")}
-                >
+                <section key={spec.key} className="tpv-cluster is-proposed">
                   <button
                     className="tpv-cluster-h"
                     onClick={() =>
@@ -340,14 +257,7 @@ export function TagsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
                       <span className="tpv-cluster-title">{spec.title}</span>
                       <span className="tpv-cluster-gov">{spec.governs}</span>
                     </span>
-                    {proposed ? (
-                      <span className="tpv-pill">
-                        <Icon name="sparkle" size={11} />
-                        {items.length} new
-                      </span>
-                    ) : (
-                      <span className="tpv-kept tnum">{shown.length}</span>
-                    )}
+                    <span className="tpv-kept tnum">{shown.length}</span>
                     <Icon
                       name="chevdown"
                       size={15}

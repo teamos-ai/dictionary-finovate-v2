@@ -1,16 +1,15 @@
 import { useMemo, useState } from "react";
 import type { Library, Item } from "../../types";
-import { type Plane, isProposed, itemsOnPlane, byObject } from "../../ecosystem";
+import { type Plane, itemsOnPlane, byObject } from "../../ecosystem";
 import { Icon } from "../Icon";
+import { PROPOSED_CUSTOM_FIELD_OBJECTS } from "../../data/proposedCustomFields";
 
 /* ============================================================================
  * CustomFieldsPreview — the GoHighLevel "Custom fields" settings screen.
- *   Object tabs (Contact + the five custom objects) + a field list grouped by
- *   folder, each row a field: name · type · key. The before→after story lives on
- *   the CONTACT tab, where 28 governed fields are added (badged "New" on after).
- *   Custom-object fields (Applicant / Application / Seller / Referrer / Broker)
- *   are the existing library, shown the GHL way. Everything reads from the real
- *   library.json; built over the data we have (no invented opportunity/company).
+ *   BEFORE (Current): the real library fields, object tabs + folder groups.
+ *   AFTER  (Proposed): the governed custom-field ecosystem — Contact /
+ *            Opportunity (the 5 spine sections + Deal & Status) / Referrer /
+ *            Seller — organised by section, one clean home per data point.
  * ========================================================================== */
 
 const CUSTOM_OBJECTS = ["Applicant", "Application", "Seller", "Referrer", "Broker"];
@@ -40,6 +39,86 @@ interface Group {
   fields: Item[];
 }
 
+/* ---- AFTER: the governed proposed ecosystem ---- */
+function ProposedCustomFields() {
+  const objects = PROPOSED_CUSTOM_FIELD_OBJECTS;
+  const tabs = useMemo(
+    () => [{ id: "all", label: "All", icon: "layers" }, ...objects.map((o) => ({ id: o.id, label: o.label, icon: o.icon }))],
+    [objects]
+  );
+  const [tab, setTab] = useState("contact");
+  const [openFolders, setOpenFolders] = useState<Record<string, boolean>>({});
+
+  const folderCount = (id: string) =>
+    id === "all"
+      ? objects.reduce((n, o) => n + o.folders.reduce((m, f) => m + f.fields.length, 0), 0)
+      : (objects.find((o) => o.id === id)?.folders.reduce((m, f) => m + f.fields.length, 0) ?? 0);
+
+  const shownFolders = useMemo(() => {
+    if (tab === "all") return objects.flatMap((o) => o.folders);
+    return objects.find((o) => o.id === tab)?.folders ?? [];
+  }, [tab, objects]);
+  const total = shownFolders.reduce((n, f) => n + f.fields.length, 0);
+
+  return (
+    <div className="cfp">
+      <div className="cfp-tabs" role="tablist" aria-label="Field objects">
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            className={"cfp-tab" + (tab === t.id ? " is-on" : "")}
+            onClick={() => setTab(t.id)}
+          >
+            <Icon name={t.icon} size={13} />
+            {t.label}
+            <span className="cfp-tab-n tnum">{folderCount(t.id)}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="cfp-bar">
+        <span className="cfp-bar-l tnum">
+          {total} {total === 1 ? "field" : "fields"}
+        </span>
+      </div>
+
+      <div className="cfp-list">
+        {shownFolders.map((g) => {
+          const fOpen = openFolders[g.folder] ?? false;
+          return (
+            <section className="cfp-folder" key={g.folder}>
+              <button
+                type="button"
+                className="cfp-folder-h cfp-folder-btn"
+                aria-expanded={fOpen}
+                onClick={() => setOpenFolders((o) => ({ ...o, [g.folder]: !fOpen }))}
+              >
+                <Icon name="book" size={13} />
+                <span className="cfp-folder-name">{g.folder}</span>
+                <span className="cfp-folder-n tnum">{g.fields.length}</span>
+                <Icon name="chevdown" size={14} className={"cfp-folder-caret" + (fOpen ? " open" : "")} />
+              </button>
+              {fOpen && (
+                <div className="cfp-fields">
+                  {g.fields.map((fl) => (
+                    <div key={fl.name} className="cfp-field">
+                      <span className="cfp-field-name">{fl.name}</span>
+                      <span className="cfp-field-type">{fl.type}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function CustomFieldsPreview({ lib, plane }: { lib: Library; plane: Plane }) {
   const contact = useMemo(() => byObject(lib.items, "contact"), [lib]);
   const customObj = useMemo(() => byObject(lib.items, "custom_object"), [lib]);
@@ -53,7 +132,6 @@ export function CustomFieldsPreview({ lib, plane }: { lib: Library; plane: Plane
     []
   );
   const [tab, setTab] = useState("contact");
-  // folders collapsed by default (hierarchy first) — click a folder to reveal its fields
   const [openFolders, setOpenFolders] = useState<Record<string, boolean>>({});
 
   const countFor = (id: string) => {
@@ -62,7 +140,6 @@ export function CustomFieldsPreview({ lib, plane }: { lib: Library; plane: Plane
     return customObj.filter((i) => i.category === id).length;
   };
 
-  // folders=true → group rows by folder (Contact / All); false → flat (one custom object)
   const { groups, folders } = useMemo<{ groups: Group[]; folders: boolean }>(() => {
     let items: Item[];
     let grouped: boolean;
@@ -87,11 +164,12 @@ export function CustomFieldsPreview({ lib, plane }: { lib: Library; plane: Plane
   }, [tab, plane, contact, customObj]);
 
   const totalShown = groups.reduce((n, g) => n + g.fields.length, 0);
-  const newShown = groups.reduce((n, g) => n + g.fields.filter(isProposed).length, 0);
+
+  // AFTER plane → the governed proposed ecosystem
+  if (plane === "after") return <ProposedCustomFields />;
 
   return (
     <div className="cfp">
-      {/* object tabs — the GHL custom-fields switcher */}
       <div className="cfp-tabs" role="tablist" aria-label="Field objects">
         {tabs.map((t) => (
           <button
@@ -115,11 +193,9 @@ export function CustomFieldsPreview({ lib, plane }: { lib: Library; plane: Plane
         </span>
       </div>
 
-      {/* the field list — folder-grouped tabs collapse by default; flat tabs show inline */}
       <div className="cfp-list">
         {groups.map((g) => {
           const fOpen = !folders || (openFolders[g.folder] ?? false);
-          const newInFolder = g.fields.filter(isProposed).length;
           return (
             <section className="cfp-folder" key={g.folder}>
               {folders && (
@@ -137,18 +213,13 @@ export function CustomFieldsPreview({ lib, plane }: { lib: Library; plane: Plane
               )}
               {fOpen && (
                 <div className="cfp-fields">
-                  {g.fields.map((it) => {
-                    const isNew = isProposed(it);
-                    return (
-                      <div key={it.id} className={"cfp-field" + (isNew ? " is-new" : "")}>
-                        <span className="cfp-field-name">
-                          {prettyField(it.name)}
-                        </span>
-                        <span className="cfp-field-type">{typeOf(it)}</span>
-                        <span className="cfp-field-key mono">{it.mergeTag || it.fieldKey}</span>
-                      </div>
-                    );
-                  })}
+                  {g.fields.map((it) => (
+                    <div key={it.id} className="cfp-field">
+                      <span className="cfp-field-name">{prettyField(it.name)}</span>
+                      <span className="cfp-field-type">{typeOf(it)}</span>
+                      <span className="cfp-field-key mono">{it.mergeTag || it.fieldKey}</span>
+                    </div>
+                  ))}
                 </div>
               )}
             </section>

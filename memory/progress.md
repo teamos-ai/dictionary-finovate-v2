@@ -1,5 +1,18 @@
 # Progress
 
+## 2026-11-06 (Proposed custom-field + tag ecosystems; scribble deleted)
+- **Pipelines scribble**: deleted (JSX + `.pl-*` css removed) per Tumai.
+- **Custom Fields** (`proposedCustomFields.ts`): governed ecosystem — 98 fields in 4 objects: Contact (6 sections), Opportunity
+  (the 5 approved spine sections Purpose · Asset Purchase · Employment & Income · Assets & Liabilities · Expenses + Deal & Status),
+  Referrer, Seller. Consolidates the current 63 Applicant + 98 Application (modelled twice) into one deal spine. CustomFieldsPreview
+  (after) rebuilt to render objects→sections with types; values dictionary fed PROPOSED_CUSTOM_FIELD_ITEMS. Types are a proposed design.
+- **Tags** (`proposedTags.ts`): governed, deduplicated taxonomy — 44 canonical tags in 9 clusters (source · lifecycle · deal ·
+  partner · asset · product · automation flow · consent · webinar). Collapses the 64-tag soup: unsubcribed/unsubscribed → one,
+  the email/sms 1st/2nd/3rd attempt sets → flow-review-requested / flow-referral-sequence, new lead variants → lead-new. TagsPreview
+  (after) regrouped to these clusters (match by category, hint = tag note, "N new" pill removed); tags dictionary fed PROPOSED_TAGS.
+- nav.ts values/tags subAfter + eyebrow moved off the two-track / "20 new tags" framing. Current plane untouched (soup + library
+  objects unchanged). tsc + build clean; both planes verified in-browser. Proposed — Tumai finalises exact fields/tags/routing.
+
 ## 2026-11-06 (Contacts dict reverted to fq drawer + pipelines scribble moved to the gutter)
 - **Contacts dictionary**: reverted the six-section accordion (ContactDictionary, now deleted with its css) back to the standard
   `DictionaryDrawer` (fq card-index) used everywhere else, so it matches the page theme + the preview height (`--panel-h`, both 665px).
