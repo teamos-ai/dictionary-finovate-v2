@@ -1,37 +1,50 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 /* ============================================================================
- * "Your New Spine" — the interactive journey spine on the Proposed plane. Eight
- * SQUARE stage tiles on an animated progress rail; tap one to reveal a clean,
- * short explanation. Shows the client how the whole customer journey is
- * organised on one spine. Sits directly under "Our impact solutions".
+ * "Your New Spine" — the proposed customer-journey spine (Proposed plane).
+ * ONE calm white card holds a single vertical rail; each of the 8 stages is a
+ * solid Atlas-Blue numbered circle on the rail, paired with an ALWAYS-VISIBLE
+ * inline title + description. Nothing hidden, nothing to tap — the whole journey
+ * reads top-to-bottom at a glance (this replaces the rejected horizontal
+ * tap-to-reveal tiles). Stages 0–6 are the sequential journey; "99 · Other" is
+ * shared background automation, set apart (dashed lead-in rail, extra gap, a
+ * labelled rule) — NOT step 7. The 0–6 / 99 numbers tie to the pipeline/tag/
+ * workflow numbering used everywhere else, so they stay visible.
  *
- * After-plane only (gated by the caller). Plain CSS + framer-motion. Keeps the
- * spine emojis (the page's shared language across pipelines, tags & workflows).
- * No "New" sticker. spn- prefix.
+ * After-plane only (gated by the caller). Plain CSS + framer-motion 11. spn-.
  * ========================================================================== */
 
 type SpineStep = { n: string; title: string; short: string; emoji: string; blurb: string };
 
 const SPINE: SpineStep[] = [
-  { n: "0", title: "Lead Gen & Qualify", short: "Lead Gen", emoji: "🧲", blurb: "Capture every enquiry and qualify it before it reaches sales." },
-  { n: "1", title: "Referrals", short: "Referrals", emoji: "🤝", blurb: "Onboard referral partners and keep their deals flowing." },
-  { n: "2", title: "Sales", short: "Sales", emoji: "💬", blurb: "Turn qualified leads into deals ready to apply." },
-  { n: "3", title: "Application", short: "Application", emoji: "📝", blurb: "Collect the documents, package the deal and lodge it." },
-  { n: "4", title: "Settlements", short: "Settlements", emoji: "💰", blurb: "Move approved deals through to funded and settled." },
-  { n: "5", title: "Client Care & Advocacy", short: "Client Care", emoji: "🌟", blurb: "Look after settled clients and turn them into advocates." },
-  { n: "6", title: "Reactivation", short: "Reactivation", emoji: "🔄", blurb: "Re-engage past clients and dormant enquiries." },
-  { n: "99", title: "Other", short: "Other", emoji: "⚙️", blurb: "Shared automations — data sync, unsubscribes and housekeeping." },
+  { n: "0",  title: "Lead Gen & Qualify",      short: "Lead Gen",     emoji: "🧲", blurb: "Capture every enquiry and qualify it before it reaches sales." },
+  { n: "1",  title: "Referrals",               short: "Referrals",    emoji: "🤝", blurb: "Onboard referral partners and keep their deals flowing." },
+  { n: "2",  title: "Sales",                   short: "Sales",        emoji: "💬", blurb: "Turn qualified leads into deals ready to apply." },
+  { n: "3",  title: "Application",             short: "Application",  emoji: "📝", blurb: "Collect the documents, package the deal and lodge it." },
+  { n: "4",  title: "Settlements",            short: "Settlements",  emoji: "💰", blurb: "Move approved deals through to funded and settled." },
+  { n: "5",  title: "Client Care & Advocacy",  short: "Client Care",  emoji: "🌟", blurb: "Look after settled clients and turn them into advocates." },
+  { n: "6",  title: "Reactivation",           short: "Reactivation", emoji: "🔄", blurb: "Re-engage past clients and dormant enquiries." },
+  { n: "99", title: "Other",                  short: "Other",        emoji: "⚙️", blurb: "Shared automations: data sync, unsubscribes and housekeeping." },
 ];
 
+/* the single authored moment: the spine assembles top-to-bottom, once, on scroll-in.
+ * node + rail are plain spans (not nested motion children) → nothing relies on
+ * framer variant inheritance, so the resting layout is always fully legible. */
+const listV: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
+};
+const rowV: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+};
+
 export function NewSpine() {
-  const [active, setActive] = useState(0);
-  const step = SPINE[active];
-  const pct = SPINE.length > 1 ? (active / (SPINE.length - 1)) * 100 : 0;
+  const reduce = useReducedMotion();
 
   return (
     <section id="spine" className="page spine-section">
+      {/* KEPT: the existing section header */}
       <header className="page-head wrap">
         <div className="eyebrow">Proposed State · the spine</div>
         <h2 className="page-title">
@@ -40,64 +53,59 @@ export function NewSpine() {
         <p className="page-sub">One spine for the whole journey.</p>
       </header>
 
+      {/* the stepper body — one calm card, capped to a composed reading width */}
       <div className="wrap">
-        <div className="spn">
-          <div className="spn-hint mono">
-            <span className="spn-hint-dot" aria-hidden="true" /> Tap a stage
-          </div>
-
-          {/* the rail: square stage tiles on an animated progress track */}
-          <div className="spn-rail" role="tablist" aria-label="Journey spine">
-            <div className="spn-track" aria-hidden="true">
-              <motion.div
-                className="spn-track-fill"
-                initial={false}
-                animate={{ width: `${pct}%` }}
-                transition={{ type: "spring", duration: 0.55, bounce: 0 }}
-              />
-            </div>
-
+        <div className="spn-card">
+          <motion.ol
+            className="spn"
+            variants={reduce ? undefined : listV}
+            initial={reduce ? false : "hidden"}
+            whileInView={reduce ? undefined : "show"}
+            viewport={{ once: true, margin: "-80px 0px -80px 0px" }}
+          >
             {SPINE.map((s, i) => {
-              const state = i === active ? "on" : i < active ? "done" : "off";
+              const isLast = i === SPINE.length - 1;
+              const nextIsAside = SPINE[i + 1]?.n === "99";
+              const isAside = s.n === "99";
               return (
-                <button
+                <motion.li
                   key={s.n}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === active}
-                  className={`spn-step is-${state}`}
-                  onClick={() => setActive(i)}
+                  variants={reduce ? undefined : rowV}
+                  className={
+                    "spn-row" +
+                    (isAside ? " spn-row--aside" : "") +
+                    (nextIsAside ? " spn-row--pre-aside" : "")
+                  }
                 >
-                  <span className="spn-tile">
-                    <span className="spn-tile-n mono">{s.n}</span>
-                    <span className="spn-emoji" aria-hidden="true">{s.emoji}</span>
+                  {/* the rail segment: this node's centre → the next node's centre
+                      (the one leading into 99 branches off, dashed) */}
+                  {!isLast && (
+                    <span
+                      aria-hidden="true"
+                      className={"spn-line" + (nextIsAside ? " spn-line--branch" : "")}
+                    />
+                  )}
+
+                  {/* the node — solid Atlas-Blue circle, white tabular numeral */}
+                  <span className="spn-node">
+                    <span className="spn-n tnum">{s.n}</span>
                   </span>
-                  <span className="spn-label">{s.short}</span>
-                </button>
+
+                  {/* the copy — always visible */}
+                  <div className="spn-copy">
+                    {isAside && (
+                      <p className="spn-aside-k mono">Shared · runs across every stage</p>
+                    )}
+                    <h3 className="spn-title">
+                      <span className="spn-emoji" aria-hidden="true">{s.emoji}</span>
+                      {s.title}
+                    </h3>
+                    <p className="spn-blurb">{s.blurb}</p>
+                  </div>
+                </motion.li>
               );
             })}
-          </div>
-
-          {/* the reveal — a clean, short explanation for the active stage */}
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={active}
-              className="spn-panel"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <span className="spn-panel-tile" aria-hidden="true">{step.emoji}</span>
-              <div className="spn-panel-body">
-                <div className="spn-panel-k mono">
-                  <span className="spn-panel-n">{step.n}</span> · Journey stage
-                </div>
-                <h3 className="spn-panel-title">{step.title}</h3>
-                <p className="spn-panel-blurb">{step.blurb}</p>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+          </motion.ol>
         </div>
       </div>
     </section>

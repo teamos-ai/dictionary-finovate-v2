@@ -1,215 +1,201 @@
 /* ============================================================================
- * NewSpine — "Your New Spine" journey spine (Proposed plane). Square stage tiles
- * on an animated progress rail + a reveal panel. All colour from tokens; the
- * after-plane accent (blue) applies automatically. spn-. No "New" sticker.
+ * NewSpine — "Your New Spine" · the proposed customer-journey spine (Proposed
+ * plane). ONE calm white card holds a single vertical rail; each of the 8 stages
+ * is a solid Atlas-Blue numbered circle on the rail, paired with an always-visible
+ * inline title + description. Nothing hidden, nothing to click — the whole journey
+ * reads top-to-bottom like a typeset document. 0–6 are the sequential journey;
+ * 99 · Other is shared background automation, set apart by a dashed lead-in, extra
+ * gap and a labelled rule. All colour from tokens (after-plane = Atlas Blue on
+ * white + blue hairlines). Perfect circles are the ONLY full-rounds (the sanctioned
+ * step indicators); every surface stays <= 8px. Depth via offset shadows — never a
+ * border-as-elevation and NEVER a left-accent bar. spn- prefix.
  * ========================================================================== */
 
-/* Generous breathing room above and below the centrepiece (sits under
- * "Our impact solutions"). Matches the sibling sections' architect grid. */
 .spine-section {
   padding-top: clamp(84px, 11vh, 144px);
   padding-bottom: clamp(84px, 11vh, 144px);
   scroll-margin-top: calc(var(--nav-h) + 16px);
 }
 
-/* the frame — one calm surface, a whisper of accent at the top edge */
-.spn {
+/* the card — white on white, lifted by a blue hairline + soft shadow (not a
+ * border-as-elevation), capped to a composed reading width so the 8 rows read as
+ * one premium object, not an endless list. A whisper of accent along the TOP edge
+ * (::before) — never a left-side bar. */
+.spn-card {
   position: relative;
-  padding: clamp(30px, 4vw, 54px) clamp(20px, 4vw, 56px) clamp(26px, 3vw, 40px);
-  background:
-    linear-gradient(180deg, color-mix(in oklab, var(--accent) 5%, var(--paper-2)), var(--paper-2) 46%);
+  max-width: 720px;
+  margin-inline: auto;
+  padding: clamp(26px, 3.4vw, 40px) clamp(22px, 3vw, 44px) clamp(22px, 2.8vw, 32px);
+  background: var(--paper-2);
   border: 1px solid var(--rule);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-md);
 }
-
-.spn-hint {
+.spn-card::before {
+  content: "";
   position: absolute;
-  top: clamp(16px, 2vw, 26px);
-  right: clamp(18px, 3vw, 34px);
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--subtle);
-}
-.spn-hint-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-ghost);
+  inset: 0 0 auto 0;
+  height: 120px;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: linear-gradient(180deg, var(--accent-ghost), transparent);
+  pointer-events: none;
 }
 
-/* ------------------------------- the rail -------------------------------- */
-.spn-rail {
-  --tile: clamp(74px, 8vw, 100px);
+/* the ledger — a calm reading column inside the card */
+.spn {
+  --spn-node: 44px;
+  --spn-gap: clamp(18px, 2.4vw, 28px);
+  --spn-gap-aside: clamp(30px, 4vw, 46px);
+  --spn-rail: color-mix(in oklab, var(--accent) 40%, var(--paper));
+
   position: relative;
-  display: flex;
-  justify-content: space-between;
-  gap: clamp(8px, 1.4vw, 16px);
-  padding: 10px 0 0;
-  overflow-x: auto;
-  scrollbar-width: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.spn-rail::-webkit-scrollbar { display: none; }
 
-/* the connecting track, centred on the tile row, behind the opaque tiles */
-.spn-track {
+/* a stage row: [ node ] [ title + description ]. Contiguous rows (rhythm via
+ * padding-bottom) so the rail can span the gap; li is the positioning context. */
+.spn-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--spn-node) 1fr;
+  column-gap: clamp(10px, 1.3vw, 16px);
+  padding-bottom: var(--spn-gap);
+}
+.spn-row:last-child { padding-bottom: 0; }
+
+/* the rail — a thin blue line from this node's centre to the next node's centre.
+ * height:100% resolves against the li padding-box, so it lands exactly on the
+ * next centre at ANY row height (and auto-stretches across the pre-99 gap).
+ * z-index 0: it runs behind (through) the solid nodes. NOT a left-accent bar —
+ * it lives in a dedicated node gutter with circles sitting on it. */
+.spn-line {
   position: absolute;
-  top: calc(10px + var(--tile) / 2);
-  left: calc(var(--tile) / 2);
-  right: calc(var(--tile) / 2);
-  height: 3px;
-  border-radius: 3px;
-  background: var(--rule-strong);
   z-index: 0;
-}
-.spn-track-fill {
+  top: calc(var(--spn-node) / 2);
+  left: calc(var(--spn-node) / 2);
+  transform: translateX(-50%);
+  width: 2px;
   height: 100%;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--accent-200), var(--accent));
-  box-shadow: 0 0 10px -1px color-mix(in oklab, var(--accent) 45%, transparent);
+  background: var(--spn-rail);
+  border-radius: 2px;
 }
 
-.spn-step {
+/* the node — the one sanctioned perfect circle; solid Atlas Blue, white numeral.
+ * Depth is shadow, never a border. The paper halo lifts it off the rail so the
+ * blue line reads as passing cleanly UNDER the circle. */
+.spn-node {
   position: relative;
   z-index: 1;
-  flex: 0 0 var(--tile);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  font-family: var(--font-mono);
-}
-
-/* the SQUARE tile */
-.spn-tile {
-  position: relative;
-  width: var(--tile);
-  height: var(--tile);
+  align-self: start;
+  width: var(--spn-node);
+  height: var(--spn-node);
   display: grid;
   place-items: center;
-  border-radius: clamp(15px, 1.7vw, 20px);
-  background: var(--paper-2);
-  border: 1.5px solid var(--rule-strong);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--dur-base) var(--ease-spring),
-    border-color var(--dur-fast) var(--ease-out),
-    background var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out);
-}
-.spn-tile-n {
-  position: absolute;
-  top: 7px;
-  left: 9px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--subtle);
-  font-variant-numeric: tabular-nums;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-.spn-emoji {
-  font-size: clamp(22px, 2.6vw, 30px);
-  line-height: 1;
-  filter: grayscale(0.3) opacity(0.85);
-  transition: filter var(--dur-base) var(--ease-out);
-}
-.spn-label {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--muted);
-  white-space: nowrap;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-/* done — a quiet accent tint */
-.spn-step.is-done .spn-tile { border-color: var(--accent-200); background: var(--accent-ghost); }
-.spn-step.is-done .spn-emoji { filter: grayscale(0.08); }
-
-/* active — the square lifts, with real depth + an accent glow */
-.spn-step.is-on .spn-tile {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  transform: translateY(-6px) scale(1.06);
+  border-radius: 50%;
+  background: var(--accent);
   box-shadow:
-    0 14px 26px -12px color-mix(in oklab, var(--accent) 60%, transparent),
-    0 2px 6px -2px rgba(16, 19, 27, 0.12);
+    0 0 0 4px var(--paper),
+    0 3px 8px -3px color-mix(in oklab, var(--accent) 62%, transparent),
+    0 1px 2px -1px rgba(16, 19, 27, 0.16);
 }
-.spn-step.is-on .spn-tile-n { color: var(--accent-text); }
-.spn-step.is-on .spn-emoji { filter: none; }
-.spn-step.is-on .spn-label { color: var(--ink); }
+.spn-n {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
 
-.spn-step:hover .spn-tile { transform: translateY(-3px); border-color: var(--accent); }
-.spn-step.is-on:hover .spn-tile { transform: translateY(-6px) scale(1.06); }
-.spn-step:active .spn-tile { transform: translateY(-2px) scale(0.98); }
-.spn-step:focus-visible { outline: none; }
-.spn-step:focus-visible .spn-tile { box-shadow: 0 0 0 2px var(--paper-2), 0 0 0 4px var(--accent); }
-
-/* ------------------------------- the reveal ------------------------------ */
-.spn-panel {
-  margin-top: clamp(30px, 4vw, 50px);
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 2.4vw, 28px);
-  padding: clamp(18px, 2.4vw, 26px) clamp(20px, 2.6vw, 30px);
-  background: var(--paper-3);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-lg);
+/* the copy — always visible; title (display) + description (mono, muted) */
+.spn-copy {
+  min-width: 0;
+  padding: 1px 12px 6px;
+  border-radius: var(--r-md);
+  transition: background var(--dur-fast) var(--ease-out);
 }
-.spn-panel-tile {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: clamp(56px, 6vw, 72px);
-  height: clamp(56px, 6vw, 72px);
-  border-radius: clamp(13px, 1.4vw, 18px);
-  background: var(--paper-2);
-  border: 1px solid var(--rule);
-  box-shadow: var(--shadow-sm);
-  font-size: clamp(28px, 3.2vw, 38px);
-}
-.spn-panel-body { min-width: 0; flex: 1 1 auto; }
-.spn-panel-k {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--subtle);
-}
-.spn-panel-n { color: var(--accent-text); }
-.spn-panel-title {
-  margin: 4px 0 6px;
-  font-size: clamp(18px, 2.2vw, 23px);
-  font-weight: 700;
+.spn-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(16px, 0.95rem + 0.35vw, 19px);
+  line-height: 1.2;
   letter-spacing: -0.01em;
   color: var(--ink);
   text-wrap: balance;
 }
-.spn-panel-blurb {
+.spn-emoji {
+  margin-right: 9px;
+  font-size: 0.9em;
+  line-height: 1;
+}
+.spn-blurb {
   margin: 0;
-  max-width: 70ch;
-  font-size: clamp(14px, 1.4vw, 15.5px);
+  max-width: 54ch;
+  font-family: var(--font-mono);
+  font-size: 14px;
   line-height: 1.55;
   color: var(--muted);
   text-wrap: pretty;
 }
 
-@media (max-width: 720px) {
-  .spn-rail { --tile: 76px; justify-content: flex-start; }
-  .spn-hint { display: none; }
-  .spn-panel { flex-direction: column; align-items: flex-start; text-align: left; }
+/* optional, whisper-quiet hover — nothing is hidden, this is just warmth.
+ * A COLOUR FADE only (no transform); the tint is the static cue, and the global
+ * prefers-reduced-motion rule (tokens.css) collapses the transition to instant. */
+@media (hover: hover) {
+  .spn-row:hover .spn-copy { background: var(--paper-3); }
+  .spn-row:hover .spn-blurb { color: var(--ink-2); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .spn-tile, .spn-step:hover .spn-tile, .spn-step.is-on .spn-tile { transition: none; }
+/* -------- "99 · Other" — shared background automation, NOT step 7 ---------- */
+/* extra gap before it (the dashed rail auto-stretches to cover it) */
+.spn-row--pre-aside { padding-bottom: var(--spn-gap-aside); }
+
+/* its lead-in rail branches off: dashed + lighter blue = "reaches across to
+ * something attached, off the main sequence" */
+.spn-line--branch {
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--accent-200) 0 5px,
+    transparent 5px 12px
+  );
 }
+
+/* a labelled rule across the TEXT column only (never the rail gutter) — the clear
+ * "this is set apart" separator for the coda. The 99 node itself stays a solid
+ * blue circle with its number, so it still reads as built/all-adopted. */
+.spn-row--aside .spn-copy { position: relative; }
+.spn-row--aside .spn-copy::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--spn-gap-aside) / -2);
+  left: 12px;
+  right: 0;
+  height: 1px;
+  background: var(--rule);
+}
+.spn-aside-k {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+@media (max-width: 640px) {
+  .spn { --spn-node: 40px; }
+  .spn-blurb { font-size: 13.5px; }
+  .spn-card {
+    padding-left: clamp(16px, 4vw, 22px);
+    padding-right: clamp(16px, 4vw, 22px);
+  }
+}
+
+/* Motion is handled in-component (framer-motion whileInView, once) with a full
+ * reduced-motion fallback to the resting layout; the global reduced-motion rule
+ * in tokens.css also neutralises the hover transition. */
