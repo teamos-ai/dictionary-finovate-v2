@@ -209,20 +209,6 @@ export function LinesPreview({ lib, plane }: { lib: Library; plane: Plane }) {
         })}
       </div>
 
-      {/* floating scribble — the spine is numbered, organised & simplified */}
-      {plane === "after" && (
-        <div className="lpv-note" aria-hidden="true">
-          <span className="lpv-note-text">Numbered, organised &amp; simplified — one spine for the whole journey.</span>
-          <svg className="lpv-note-arrow" viewBox="0 0 150 90" fill="none" stroke="currentColor"
-            strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            {/* curve sweeping up-left to point at the pipeline tabs */}
-            <path d="M140 74 C 100 64, 46 58, 20 18" />
-            <path d="M20 18 l 21 5" />
-            <path d="M20 18 l 5 21" />
-          </svg>
-        </div>
-      )}
-
       {/* the kanban — auto-scrolls horizontally; no vertical scroll */}
       <div className="lpv-board" ref={boardRef}>
         <div className="lpv-cols">

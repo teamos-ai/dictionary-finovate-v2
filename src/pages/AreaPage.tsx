@@ -117,7 +117,28 @@ export function AreaPage({
 
       {isPipeline ? (
         /* Pipelines — one full-width preview, current vs proposed via the toggle */
-        <div className="solo wrap">{previewCard(false)}</div>
+        <div className="solo wrap pl-wrap">
+          {previewCard(false)}
+          {plane === "after" && (
+            <div className="pl-scribble" aria-hidden="true">
+              <span className="pl-scribble-text">Numbered, organised &amp; simplified.</span>
+              <svg
+                className="pl-scribble-arrow"
+                viewBox="0 0 120 86"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {/* sweeps down-left to point at the numbered pipeline tabs */}
+                <path d="M104 10 C 98 44, 64 64, 24 66" />
+                <path d="M24 66 l 18 5" />
+                <path d="M24 66 l 2 -19" />
+              </svg>
+            </div>
+          )}
+        </div>
       ) : isWorkflow ? (
         /* Workflows — full-width preview (with the infinity-board launcher), the
          * dictionary stacked full-width beneath it */
