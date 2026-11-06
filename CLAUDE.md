@@ -222,8 +222,8 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   leak), 7 nodes each.
 - **Booking button (2026-11-05, `d7dfc92`):** the CTA now points to **https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG**
   (was `.../widget/bookings/lets-chat-os`). It is the only button in the CTA.
-- **▶ Focus now:** Current-state polished & live — Proposed below-fold is now pure white (grid only on the data sections) and the
-  Current contact panel loads with all folders collapsed. Earlier v3: ReactFlow full-screen workflow graph. Next move is Tumai's.
+- **▶ Focus now:** Current-state COMPLETE & live — "What we see today" now opens with their empty GoHighLevel dashboard (all
+  zeros) + a "no data available" arrow, above the four reality panels. **Proposed State is next** (still frozen until Tumai's go).
 - **▶ CRM verification (2026-11-05):** read-only live-GHL pass done. Frozen read-only dossier at
   `~/Documents/ChatGPT/Finovate/verification-2026-11-05/` (CURRENT-STATE-VERIFICATION / -DEEP-CAPTURE / -FLOW-BUILDS,
   OWNER-MANUAL-REVIEW-NOTES, CLI-FIREBASE-CONNECTION-BRIEFING, 22 owner screenshots, config snapshots). Source-of-truth,
@@ -271,10 +271,17 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   `rhythm.css` after-plane grid no longer forced on every section; it follows the per-section rhythm, so hero/fold stay white
   (hero fades into white) and the blue grid appears only on the data sections (#values/#tags/#lines). (b) **Contact panel loads
   all folders collapsed** — `ContactRecordGHL` `OPEN_BY_DEFAULT` now empty (viewer expands manually). Verified in-browser; paper untouched.
-- **▶ Next step (await Tumai):** nothing owed. Sections decision = **keep in scroll** (resolved, Tumai 2026-11-06). Optional:
-  tighten Contacts secondary-folder fields to exact GHL lists if recaptured; code-split ReactFlow for a leaner initial load.
-  Else (a) share with Finovate, or (b) start the **Proposed-state** build (still frozen — do not touch `after` without his go).
+- **▶ Empty-dashboard SHIPPED (2026-11-06, `f3c987e`, PUSHED + DEPLOYED):** added the client's empty GoHighLevel dashboard to
+  RealityCheck ("What we see today"), above the 4 panels. NEW `EmptyDashboard.tsx` + `empty-dashboard.css` — a faithful static port
+  of Tumai's Figma Make export (`~/Downloads/Finovate Empty Dashboard.zip`), SCOPED under `.edash` so its generic class names
+  (.card/.main/.sidebar/.search/.nav) don't collide (transform: `scratchpad/scope_css.py`). Framed as a browser "screenshot"
+  (chrome `app.innovaladvisory.com.au · Dashboard`) reading all zeros; responsive scale via ResizeObserver (design width 1180);
+  hand-drawn red "no data available" arrow (Caveat font). Current plane only (RealityCheck gated to before). tsc + build clean.
+  NOTE: sizeable add (~1k lines scoped CSS) → could lazy-load later.
+- **▶ Next step (await Tumai):** **Current state is COMPLETE** — next is the **Proposed-state** build (still frozen; do not touch
+  `after` without his go). Optional backlog: tighten Contacts secondary-folder fields to exact GHL lists; code-split ReactFlow +
+  the empty-dashboard board for a leaner initial load.
 - **Don't:** push/deploy without Tumai's OK; touch any Proposed/`after` content (`recommended` items, `subAfter`, after-plane
   design); edit the frozen verification dossier; touch `../audit-finovate/`.
-- **Last updated:** 2026-11-06 by Claude — polish: Proposed below-fold now pure white (grid only on data sections) + Current
-  contact panel loads all folders collapsed, committed `968882c` + `a778e6d`, PUSHED + DEPLOYED; Proposed untouched.
+- **Last updated:** 2026-11-06 by Claude — empty GoHighLevel dashboard added to "What we see today" (scoped Figma port + "no data
+  available" arrow), committed `f3c987e`, PUSHED + DEPLOYED. Current state complete; Proposed next (frozen).
