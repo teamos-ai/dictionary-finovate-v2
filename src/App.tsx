@@ -12,6 +12,7 @@ import { BiggestConcerns } from "./components/BiggestConcerns";
 import { WhatWeSeeTomorrow } from "./components/WhatWeSeeTomorrow";
 import { ImpactSolutions } from "./components/ImpactSolutions";
 import { NewSpine } from "./components/NewSpine";
+import { YourForms } from "./components/YourForms";
 import { AreaPage } from "./pages/AreaPage";
 import { CTA } from "./components/CTA";
 import { Icon } from "./components/Icon";
@@ -25,12 +26,13 @@ const BG_MAP: [string, string][] = [
   [".overview", "plain"], // folder section sits on the plain fold backdrop (paper / white)
   ["#reality", "plain"], // Current-only "what we see" section sits on the plain fold too
   ["#concerns", "plain"], // Current-only "our biggest concerns" red-flag chart, plain fold
+  ["#spine", "plain"], // "Your New Spine" — sits under Our impact solutions (Proposed only)
   ["#contacts", "plain"], // …and stays plain all the way through Contact Fields
   ["#values", "grid"], // the grid background begins here
   ["#tags", "grid"],
-  ["#spine", "grid"], // "Your New Spine" stepper (Proposed plane only)
   ["#lines", "grid"],
   ["#workflows", "plain"],
+  ["#forms", "grid"], // "Your Forms" catalogue (Proposed plane only)
   [".cta", "warm"],
 ];
 
@@ -178,13 +180,14 @@ export default function App() {
         {plane === "after" && <WhatWeSeeTomorrow />}
         {plane === "before" && <BiggestConcerns />}
         {plane === "after" && <ImpactSolutions />}
+        {plane === "after" && <NewSpine />}
         {AREAS.map((a, i) => (
           <Fragment key={a.key}>
             <AreaPage lib={lib} plane={plane} area={a} />
-            {plane === "after" && a.key === "tags" && <NewSpine />}
             {i < AREAS.length - 1 && <CustomerMarquee delay={-i * 18} />}
           </Fragment>
         ))}
+        {plane === "after" && <YourForms />}
         <CTA />
       </main>
 

@@ -19,6 +19,7 @@ export function WorkflowsPreview({ lib: _lib, plane }: { lib: Library; plane: Pl
       <CurrentAutomationMap
         folders={isAfter ? PROPOSED_WORKFLOWS : undefined}
         totals={isAfter ? PROPOSED_WF_TOTALS : undefined}
+        proposed={isAfter}
       />
     </div>
   );

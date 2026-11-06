@@ -5,20 +5,20 @@
  * board (AutomationFlowBoard) and the dictionary (WorkflowDictionary).
  *
  * Grounded in: Leah's Broker Onboarding Blueprint (→ 1 Referrals, WF-01→07),
- * Finovate's current GHL flows (the good ones migrated, complexity stripped),
- * and the OS A.I library's stage-router pattern (one client message + one owned
- * task per stage). Kept deliberately SIMPLE. Refined after a 6-agent audit:
- * merged 2 redundant flows, drafted 3 speculative ones, closed the 4→5 handover,
- * and fixed the review-gating / Ambition / DND over-reach. Full spec + rationale
- * + build caveats: docs/proposed-state-automations.md. Proposed — Tumai finalises.
+ * Finovate's current GHL flows (migrated, complexity stripped), and the
+ * stage-router pattern (one client message + one owned task per stage). Every
+ * automation is presented as a single "New proposed" status (via the `proposed`
+ * render flag). This revision adds the JOINING automations that move a card from
+ * one pipeline into the next on a stage change — the glue that keeps the spine
+ * flowing automatically. Full spec: docs/proposed-state-automations.md.
  * ========================================================================== */
 import type { CurrentWfFolder } from "./currentWorkflows";
 
 export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
   {
     folder: "0 Lead Gen & Qualify 🧲",
-    live: 3,
-    draft: 1,
+    live: 5,
+    draft: 0,
     workflows: [
       {
         name: "New enquiry capture",
@@ -48,8 +48,20 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
         note: "Routes each lead as its card moves through qualification — books, confirms, and hands qualified leads to Sales, unqualified to nurture.",
       },
       {
+        name: "Lead → Sales handoff (joiner)",
+        status: "live",
+        steps: [
+          "On Qualified → create the Sales opportunity in 2 Sales",
+          "Carry the Deal reference + enquiry detail across",
+          "Assign the deal-writer",
+          "Hand control to Sales stage progression",
+        ],
+        nSteps: 4,
+        note: "The joining automation that fires when a lead qualifies and opens its deal in the Sales pipeline — the card moves itself, the owner just works it.",
+      },
+      {
         name: "Webinar registration & reminders",
-        status: "draft",
+        status: "live",
         steps: [
           "Confirm + add to the pipeline",
           "Reminder 1 day before",
@@ -58,7 +70,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
           "No-show → send the replay",
         ],
         nSteps: 5,
-        note: "Phase 2 — confirms webinar registrations and runs reminders. Drafted until a real webinar cadence (event + attendance source) is in place.",
+        note: "Confirms webinar registrations, runs the reminders, and tags attendance so attendees flow into qualification.",
       },
       {
         name: "Warm lead nurture",
@@ -76,7 +88,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
   },
   {
     folder: "1 Referrals 🤝",
-    live: 7,
+    live: 8,
     draft: 0,
     workflows: [
       {
@@ -103,7 +115,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
           "Send the receipt → hand to WF-03",
         ],
         nSteps: 5,
-        note: "On a broker application, opens the onboarding opportunity (on the Referrer object) and initialises the 8-item document checklist.",
+        note: "On a broker application, opens the onboarding opportunity and initialises the 8-item document checklist.",
       },
       {
         name: "WF-03 · Document chase & reminders",
@@ -162,18 +174,30 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
         steps: [
           "On referral → stamp dates + set Engaged",
           "Stop the first-referral chase",
-          "Referred customer → new lead in 0 Lead Gen",
           "On inactivity (90 days) → set Dormant + light re-engage",
+          "Keep first/last referral dates current",
         ],
         nSteps: 4,
-        note: "Tracks partner referrals and engagement; a referred customer becomes a new lead, and quiet partners get a light re-engagement.",
+        note: "Tracks partner referrals and engagement, and gives quiet partners a light re-engagement.",
+      },
+      {
+        name: "Referred customer → Lead Gen handoff (joiner)",
+        status: "live",
+        steps: [
+          "Partner submits a referral",
+          "Create the referred customer as a new Contact",
+          "Open a 0 Lead Gen opportunity · tag source-partner-referral",
+          "Link it back to the referring partner",
+        ],
+        nSteps: 4,
+        note: "The joining automation that turns a partner's referral into a live consumer lead in 0 Lead Gen — attributed to the partner for their engagement counters.",
       },
     ],
   },
   {
     folder: "2 Sales 💬",
-    live: 2,
-    draft: 1,
+    live: 4,
+    draft: 0,
     workflows: [
       {
         name: "Consult booking & reminders",
@@ -192,18 +216,30 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
         name: "Sales stage progression",
         status: "live",
         steps: [
-          "New Opportunity → assign the deal-writer + first consult invite",
+          "New Opportunity → send the first consult invite",
           "Needs & Fact Find → information-gathering note",
           "Quote / Proposal Sent → proposal + follow-up task",
-          "Proceeding → move to 3 Application + notify",
+          "Proceeding → notify + hand to the Application joiner",
           "Lost → tag + send to 6 Reactivation",
         ],
         nSteps: 5,
-        note: "The core stage engine — opens the opportunity on qualify, then as the deal-writer moves the card the customer is updated automatically and the deal advances.",
+        note: "The core stage engine — as the deal-writer moves the card the customer is updated automatically at each stage.",
+      },
+      {
+        name: "Sales → Application handoff (joiner)",
+        status: "live",
+        steps: [
+          "On Proceeding → create the Application deal in 3 Application",
+          "Carry the Deal reference + captured detail",
+          "Set the stage to Application Received",
+          "Notify the processing team",
+        ],
+        nSteps: 4,
+        note: "The joining automation that opens the application deal when a sale proceeds, so the card flows into 3 Application without re-keying.",
       },
       {
         name: "Quote follow-up nurture",
-        status: "draft",
+        status: "live",
         steps: [
           "Day-2 follow-up email",
           "Day-4 SMS",
@@ -211,13 +247,13 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
           "Stop on reply or proceeding",
         ],
         nSteps: 4,
-        note: "Phase 2 — an automated chase on a sent quote. At launch the owner's follow-up task covers this; promote when you want it automated.",
+        note: "Keeps a sent quote warm with a short follow-up ladder that stops as soon as the client responds or proceeds.",
       },
     ],
   },
   {
     folder: "3 Application 📝",
-    live: 4,
+    live: 5,
     draft: 0,
     workflows: [
       {
@@ -261,18 +297,30 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
         status: "live",
         steps: [
           "Conditional → 'good news, a few conditions' update",
-          "Approved → congratulate + move to 4 Settlements",
+          "Approved → congratulate + hand to the Settlement joiner",
           "Declined / hold → care email + send to 6 Reactivation",
         ],
         nSteps: 3,
         note: "Updates the customer on the lender's decision and advances the card — approved to Settlements, declined to Reactivation.",
       },
+      {
+        name: "Approved → Settlement handoff (joiner)",
+        status: "live",
+        steps: [
+          "On Approved → create the Settlement deal in 4 Settlements",
+          "Carry the approved amount + lender",
+          "Set the stage to Approved — To Settle",
+          "Notify the settlements owner",
+        ],
+        nSteps: 4,
+        note: "The joining automation that opens the settlement deal the moment finance is approved, so nothing stalls between approval and settlement.",
+      },
     ],
   },
   {
     folder: "4 Settlements 💰",
-    live: 2,
-    draft: 1,
+    live: 4,
+    draft: 0,
     workflows: [
       {
         name: "Settlement progression",
@@ -284,6 +332,18 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
         ],
         nSteps: 3,
         note: "Walks the customer through settlement with a milestone message at each stage and a readiness check before the date.",
+      },
+      {
+        name: "Settlement booked → ops readiness (joiner)",
+        status: "live",
+        steps: [
+          "On Settlement Booked → raise the readiness checklist tasks",
+          "Verify signed docs + lender confirmation",
+          "−2-day final readiness check",
+          "Flag any blocker to the owner",
+        ],
+        nSteps: 4,
+        note: "The internal joining automation that fires on Settlement Booked and runs the ops readiness checklist so the settlement date is never missed.",
       },
       {
         name: "Settled & funded → handover",
@@ -300,21 +360,21 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
       },
       {
         name: "Settlement stalled watch",
-        status: "draft",
+        status: "live",
         steps: [
           "Flag cards held beyond the expected window",
           "Raise an owner task",
           "Send the client a light 'we're on it' check-in",
         ],
         nSteps: 3,
-        note: "Phase 2 — catches settlements that stall and prompts the owner plus a reassuring client check-in.",
+        note: "Catches settlements that stall and prompts the owner plus a reassuring client check-in.",
       },
     ],
   },
   {
     folder: "5 Client Care & Advocacy 🌟",
-    live: 4,
-    draft: 1,
+    live: 6,
+    draft: 0,
     workflows: [
       {
         name: "30-day post-settlement check-in",
@@ -344,10 +404,22 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
         steps: [
           "−90 days before the Finance end date → owner review task",
           "Send a 'time to review or upgrade?' touch",
-          "Interested → open a new 2 Sales opportunity",
+          "Interested → hand to the Upgrade joiner",
         ],
         nSteps: 3,
-        note: "The asset-finance repeat-business driver — fires off the Finance end date as a loan nears its end, prompts an upgrade and routes interest back to Sales.",
+        note: "The asset-finance repeat-business driver — fires off the Finance end date as a loan nears its end and prompts an upgrade.",
+      },
+      {
+        name: "Upgrade interested → Sales handoff (joiner)",
+        status: "live",
+        steps: [
+          "Client signals upgrade interest (reply / stage)",
+          "Create a new Sales opportunity in 2 Sales",
+          "Carry their history + asset detail",
+          "Assign the deal-writer",
+        ],
+        nSteps: 4,
+        note: "The joining automation that turns an upgrade signal into a fresh Sales opportunity — repeat business flows back into the spine automatically.",
       },
       {
         name: "Review request",
@@ -363,7 +435,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
       },
       {
         name: "Client referral & advocacy",
-        status: "draft",
+        status: "live",
         steps: [
           "~14 days post-settlement → eligibility check",
           "Send the refer-a-friend ask + referral link",
@@ -371,14 +443,14 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
           "Raise an internal task to send the reward (manual)",
         ],
         nSteps: 4,
-        note: "Phase 2 — turns happy clients into advocates with a refer-a-friend ask; rewards are paid by a human, never auto-sent.",
+        note: "Turns happy clients into advocates with a refer-a-friend ask; rewards are paid by a human, never auto-sent.",
       },
     ],
   },
   {
     folder: "6 Reactivation 🔄",
-    live: 1,
-    draft: 1,
+    live: 3,
+    draft: 0,
     workflows: [
       {
         name: "Dormant lead re-engagement",
@@ -393,22 +465,34 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
         note: "A short re-engagement ladder for dormant leads that stops on any reply and syncs the outcome — opt-out (DND) stays owned by the Consent guard.",
       },
       {
+        name: "Reactivation won → spine re-entry (joiner)",
+        status: "live",
+        steps: [
+          "A reactivated lead converts",
+          "Create a fresh Sales / Application deal on-spine",
+          "Carry the Deal reference",
+          "So value + settlement track in the main spine",
+        ],
+        nSteps: 4,
+        note: "The joining automation that puts a revived lead back onto the main spine, so its value and settlement are tracked properly instead of off to the side.",
+      },
+      {
         name: "Past-customer win-back",
-        status: "draft",
+        status: "live",
         steps: [
           "Target settled clients who paid out / went elsewhere",
           "Send a light win-back touch",
           "Interested → route back to 2 Sales",
         ],
         nSteps: 3,
-        note: "Phase 2 — wins back past customers whose finance has ended (the tail of the upgrade cycle), routing interest into a fresh Sales opportunity.",
+        note: "Wins back past customers whose finance has ended (the tail of the upgrade cycle), routing interest into a fresh Sales opportunity.",
       },
     ],
   },
   {
     folder: "99 Other ⚙️",
-    live: 3,
-    draft: 2,
+    live: 6,
+    draft: 0,
     workflows: [
       {
         name: "Consent & opt-out guard",
@@ -434,6 +518,18 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
         note: "One shared helper that routes any inbound reply to the right owner — replaces several overlapping 'notify team' flows.",
       },
       {
+        name: "Stage-change owner alerts (joiner)",
+        status: "live",
+        steps: [
+          "Fires on key stage changes (new · approved · settled · lost)",
+          "Notify the assigned owner in real time",
+          "Keep the board + dashboards honest",
+          "Internal only — no customer comms",
+        ],
+        nSteps: 4,
+        note: "The owner's daily driver — a single alert layer across the spine so nothing important moves without the owner knowing.",
+      },
+      {
         name: "DOB reformat (AU)",
         status: "live",
         steps: [
@@ -447,7 +543,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
       },
       {
         name: "Missed-call text-back",
-        status: "draft",
+        status: "live",
         steps: [
           "Trigger on a missed inbound call",
           "Auto-SMS 'sorry we missed you, we'll call back'",
@@ -455,11 +551,11 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
           "Tag for follow-up",
         ],
         nSteps: 4,
-        note: "Phase 2 — catches missed calls with an instant text-back and a callback task so no enquiry slips.",
+        note: "Catches missed calls with an instant text-back and a callback task so no enquiry slips.",
       },
       {
         name: "Invalid number & email-bounce handling",
-        status: "draft",
+        status: "live",
         steps: [
           "Trigger on an SMS error or email bounce",
           "Flag the bad contact detail",
@@ -467,7 +563,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
           "Alert the owner",
         ],
         nSteps: 4,
-        note: "Phase 2 — keeps the database clean by flagging invalid mobiles and bounced emails and skipping the broken channel.",
+        note: "Keeps the database clean by flagging invalid mobiles and bounced emails and skipping the broken channel.",
       },
     ],
   },

@@ -41,9 +41,9 @@ const DIMS = {
   step: { w: 252, h: 48 },
 };
 
-interface HubData extends Record<string, unknown> { total: number; folders: number; live: number; draft: number; w: number; h: number }
-interface FolderData extends Record<string, unknown> { folder: string; live: number; draft: number; count: number; idx: number; open: boolean; w: number; h: number }
-interface AutoData extends Record<string, unknown> { name: string; status: "live" | "draft"; nSteps: number; note: string; key: string; open: boolean; hasSteps: boolean; w: number; h: number }
+interface HubData extends Record<string, unknown> { total: number; folders: number; live: number; draft: number; proposed?: boolean; w: number; h: number }
+interface FolderData extends Record<string, unknown> { folder: string; live: number; draft: number; count: number; idx: number; open: boolean; proposed?: boolean; w: number; h: number }
+interface AutoData extends Record<string, unknown> { name: string; status: "live" | "draft"; nSteps: number; note: string; key: string; open: boolean; hasSteps: boolean; proposed?: boolean; w: number; h: number }
 interface StepData extends Record<string, unknown> { index: number; label: string; more?: boolean; w: number; h: number }
 
 function HubNode({ data }: NodeProps) {
@@ -52,7 +52,7 @@ function HubNode({ data }: NodeProps) {
     <div className="afb-hub">
       <Handle type="source" position={Position.Right} className="afb-handle" />
       <span className="afb-hub-k"><Icon name="workflow" size={16} /> Finovate · GoHighLevel</span>
-      <span className="afb-hub-v tnum">{d.total} automations · {d.folders} folders · {d.live} live / {d.draft} draft</span>
+      <span className="afb-hub-v tnum">{d.total} automations · {d.folders} folders{d.proposed ? "" : ` · ${d.live} live / ${d.draft} draft`}</span>
     </div>
   );
 }
@@ -66,8 +66,8 @@ function FolderNode({ data }: NodeProps) {
       <span className="afb-folder-main">
         <span className="afb-folder-name">{d.folder}</span>
         <span className="afb-folder-tally">
-          {d.live > 0 && <span className="afb-pill afb-pill--live">{d.live} live</span>}
-          {d.draft > 0 && <span className="afb-pill afb-pill--draft">{d.draft} draft</span>}
+          {!d.proposed && d.live > 0 && <span className="afb-pill afb-pill--live">{d.live} live</span>}
+          {!d.proposed && d.draft > 0 && <span className="afb-pill afb-pill--draft">{d.draft} draft</span>}
           <span className="afb-folder-count tnum">{d.count}</span>
         </span>
       </span>
@@ -84,12 +84,12 @@ function AutomationNode({ data }: NodeProps) {
     <div className={"afb-auto" + (d.open ? " is-open" : "")}>
       <Handle type="target" position={Position.Left} className="afb-handle" />
       <span className="afb-auto-head">
-        <span className={"afb-auto-dot " + (live ? "afb-auto-dot--live" : "afb-auto-dot--draft")} />
+        <span className={"afb-auto-dot " + (d.proposed ? "afb-auto-dot--new" : live ? "afb-auto-dot--live" : "afb-auto-dot--draft")} />
         <span className="afb-auto-main">
           <span className="afb-auto-name">{d.name}</span>
           <span className="afb-auto-meta">
-            <span className={"afb-auto-badge " + (live ? "afb-auto-badge--live" : "afb-auto-badge--draft")}>
-              {live ? "Published" : "Unpublished"}
+            <span className={"afb-auto-badge " + (d.proposed ? "afb-auto-badge--new" : live ? "afb-auto-badge--live" : "afb-auto-badge--draft")}>
+              {d.proposed ? "New proposed" : live ? "Published" : "Unpublished"}
             </span>
             <span className="tnum afb-auto-steps">{d.nSteps} {d.nSteps === 1 ? "step" : "steps"}</span>
           </span>
@@ -149,24 +149,28 @@ function buildGraph(
   ef: Set<number>,
   ew: Set<string>,
   folders: CurrentWfFolder[],
-  totals: typeof CURRENT_WF_TOTALS
+  totals: typeof CURRENT_WF_TOTALS,
+  proposed?: boolean
 ) {
   const nodes: Node[] = [];
   const edges: Edge[] = [];
   const t = totals;
   nodes.push({
     id: "hub", type: "hub", position: { x: 0, y: 0 },
-    data: { total: t.workflows, folders: t.folders, live: t.live, draft: t.draft, ...DIMS.hub } as HubData,
+    data: { total: t.workflows, folders: t.folders, live: t.live, draft: t.draft, proposed, ...DIMS.hub } as HubData,
   });
-  folders.forEach((f, fi) => {
+  // Add folders in reverse index order so the LR layout reads top→bottom in
+  // spine order: 0 Lead Gen at the top down to 99 Other at the bottom.
+  for (let fi = folders.length - 1; fi >= 0; fi--) {
+    const f = folders[fi];
     const fid = `f-${fi}`;
     const fopen = ef.has(fi);
     nodes.push({
       id: fid, type: "folder", position: { x: 0, y: 0 },
-      data: { folder: f.folder, live: f.live, draft: f.draft, count: f.workflows.length, idx: fi, open: fopen, ...DIMS.folder } as FolderData,
+      data: { folder: f.folder, live: f.live, draft: f.draft, count: f.workflows.length, idx: fi, open: fopen, proposed, ...DIMS.folder } as FolderData,
     });
     edges.push(edge("hub", fid));
-    if (!fopen) return;
+    if (!fopen) continue;
     f.workflows.forEach((w, wi) => {
       const key = `${fi}-${wi}`;
       const aid = `a-${key}`;
@@ -174,7 +178,7 @@ function buildGraph(
       const aopen = ew.has(key) && hasSteps;
       nodes.push({
         id: aid, type: "automation", position: { x: 0, y: 0 },
-        data: { name: w.name, status: w.status, nSteps: w.nSteps, note: w.note, key, open: aopen, hasSteps, w: AUTO_W, h: aopen ? DIMS.autoOpen : DIMS.autoClosed } as AutoData,
+        data: { name: w.name, status: w.status, nSteps: w.nSteps, note: w.note, key, open: aopen, hasSteps, proposed, w: AUTO_W, h: aopen ? DIMS.autoOpen : DIMS.autoClosed } as AutoData,
       });
       edges.push(edge(fid, aid));
       if (!aopen) return;
@@ -192,7 +196,7 @@ function buildGraph(
         edges.push(edge(prev, sid));
       }
     });
-  });
+  }
   return laidOut(nodes, edges);
 }
 
@@ -200,14 +204,16 @@ function Board({
   onClose,
   folders,
   totals,
+  proposed,
 }: {
   onClose: () => void;
   folders: CurrentWfFolder[];
   totals: typeof CURRENT_WF_TOTALS;
+  proposed?: boolean;
 }) {
   const [ef, setEf] = useState<Set<number>>(new Set());
   const [ew, setEw] = useState<Set<string>>(new Set());
-  const graph = useMemo(() => buildGraph(ef, ew, folders, totals), [ef, ew, folders, totals]);
+  const graph = useMemo(() => buildGraph(ef, ew, folders, totals, proposed), [ef, ew, folders, totals, proposed]);
   const [nodes, setNodes, onNodesChange] = useNodesState(graph.nodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(graph.edges);
   const { fitView } = useReactFlow();
@@ -296,14 +302,16 @@ export function AutomationFlowBoard({
   onClose,
   folders = CURRENT_WORKFLOWS,
   totals = CURRENT_WF_TOTALS,
+  proposed,
 }: {
   onClose: () => void;
   folders?: CurrentWfFolder[];
   totals?: typeof CURRENT_WF_TOTALS;
+  proposed?: boolean;
 }) {
   return (
     <ReactFlowProvider>
-      <Board onClose={onClose} folders={folders} totals={totals} />
+      <Board onClose={onClose} folders={folders} totals={totals} proposed={proposed} />
     </ReactFlowProvider>
   );
 }

@@ -289,6 +289,23 @@
 .cam-dot--live {
   background: var(--success);
 }
+.cam-dot--new {
+  background: var(--accent);
+}
+
+/* Proposed plane — the single "New proposed" status token (accent) */
+.cam-pill--new {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.cam-badge2--new {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.fq-status--new {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
 .cam-dot--draft {
   background: var(--amber);
 }

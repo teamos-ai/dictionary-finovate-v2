@@ -2,14 +2,14 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 /* ============================================================================
- * "Your New Spine" — an interactive journey stepper on the Proposed plane. A
- * horizontal rail of the eight spine stages (0–6 + 99 Other) with an animated
- * progress line; clicking a stage reveals a clean, short explanation below.
- * Teaches the client how the whole customer journey is organised on one spine.
+ * "Your New Spine" — the interactive journey spine on the Proposed plane. Eight
+ * SQUARE stage tiles on an animated progress rail; tap one to reveal a clean,
+ * short explanation. Shows the client how the whole customer journey is
+ * organised on one spine. Sits directly under "Our impact solutions".
  *
- * After-plane only (gated by the caller). Plain CSS + framer-motion (already a
- * dep) + emoji markers that match the pipeline tabs. No "New" sticker — ever.
- * spn- prefix.
+ * After-plane only (gated by the caller). Plain CSS + framer-motion. Keeps the
+ * spine emojis (the page's shared language across pipelines, tags & workflows).
+ * No "New" sticker. spn- prefix.
  * ========================================================================== */
 
 type SpineStep = { n: string; title: string; short: string; emoji: string; blurb: string };
@@ -41,17 +41,19 @@ export function NewSpine() {
       </header>
 
       <div className="wrap">
-        <div className="spn card">
-          <div className="spn-hint mono">Tap a stage</div>
+        <div className="spn">
+          <div className="spn-hint mono">
+            <span className="spn-hint-dot" aria-hidden="true" /> Tap a stage
+          </div>
 
-          {/* the rail: emoji steps + an animated progress line */}
+          {/* the rail: square stage tiles on an animated progress track */}
           <div className="spn-rail" role="tablist" aria-label="Journey spine">
-            <div className="spn-line" aria-hidden="true">
+            <div className="spn-track" aria-hidden="true">
               <motion.div
-                className="spn-line-fill"
+                className="spn-track-fill"
                 initial={false}
                 animate={{ width: `${pct}%` }}
-                transition={{ type: "spring", duration: 0.5, bounce: 0 }}
+                transition={{ type: "spring", duration: 0.55, bounce: 0 }}
               />
             </div>
 
@@ -66,10 +68,10 @@ export function NewSpine() {
                   className={`spn-step is-${state}`}
                   onClick={() => setActive(i)}
                 >
-                  <span className="spn-dot">
+                  <span className="spn-tile">
+                    <span className="spn-tile-n mono">{s.n}</span>
                     <span className="spn-emoji" aria-hidden="true">{s.emoji}</span>
                   </span>
-                  <span className="spn-num mono">{s.n}</span>
                   <span className="spn-label">{s.short}</span>
                 </button>
               );
@@ -81,12 +83,12 @@ export function NewSpine() {
             <motion.div
               key={active}
               className="spn-panel"
-              initial={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="spn-panel-emoji" aria-hidden="true">{step.emoji}</div>
+              <span className="spn-panel-tile" aria-hidden="true">{step.emoji}</span>
               <div className="spn-panel-body">
                 <div className="spn-panel-k mono">
                   <span className="spn-panel-n">{step.n}</span> · Journey stage

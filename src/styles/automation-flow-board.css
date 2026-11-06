@@ -255,6 +255,13 @@
 .afb-auto-dot--live {
   background: var(--success);
 }
+.afb-auto-dot--new {
+  background: var(--accent);
+}
+.afb-auto-badge--new {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
 .afb-auto-dot--draft {
   background: var(--amber);
 }

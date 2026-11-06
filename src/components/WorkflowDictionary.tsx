@@ -29,7 +29,7 @@ function hueFor(cat: string): number {
 }
 const cardNo = (i: number) => `A.${String(i + 1).padStart(2, "0")}`;
 
-function Card({ row, i }: { row: Row; i: number }) {
+function Card({ row, i, proposed }: { row: Row; i: number; proposed?: boolean }) {
   const live = row.status === "live";
   const shown = row.steps.length;
   const more = row.nSteps - shown;
@@ -43,8 +43,8 @@ function Card({ row, i }: { row: Row; i: number }) {
         <span className="fq-tab">{row.folder}</span>
         <span className="fq-no">{cardNo(i)}</span>
         <span className="fq-q">{row.name}</span>
-        <span className={"fq-status " + (live ? "fq-status--live" : "fq-status--draft")}>
-          {live ? "Published" : "Unpublished"}
+        <span className={"fq-status " + (proposed ? "fq-status--new" : live ? "fq-status--live" : "fq-status--draft")}>
+          {proposed ? "New proposed" : live ? "Published" : "Unpublished"}
         </span>
         <span className="fq-mark" aria-hidden="true" />
       </summary>
@@ -52,7 +52,7 @@ function Card({ row, i }: { row: Row; i: number }) {
         {row.note ? <p className="fq-a">{row.note}</p> : null}
         <p className="fq-metaline">
           Folder <b>{row.folder}</b>
-          {" · "}Status <b>{live ? "Published" : "Unpublished"}</b>
+          {" · "}Status <b>{proposed ? "New proposed" : live ? "Published" : "Unpublished"}</b>
           {" · "}
           <b className="tnum">{row.nSteps}</b> {row.nSteps === 1 ? "step" : "steps"}
         </p>
@@ -80,9 +80,11 @@ function Card({ row, i }: { row: Row; i: number }) {
 export function WorkflowDictionary({
   folders = CURRENT_WORKFLOWS,
   totals = CURRENT_WF_TOTALS,
+  proposed,
 }: {
   folders?: CurrentWfFolder[];
   totals?: typeof CURRENT_WF_TOTALS;
+  proposed?: boolean;
 } = {}) {
   const [q, setQ] = useState("");
   const t = totals;
@@ -113,13 +115,17 @@ export function WorkflowDictionary({
           aria-label="Search automations"
         />
         <span className="fq-count">
-          {ranked.length} · <b>{t.live}</b> live · <b>{t.draft}</b> draft
+          {proposed ? (
+            <>{ranked.length} shown · <b>{t.workflows}</b> new proposed</>
+          ) : (
+            <>{ranked.length} · <b>{t.live}</b> live · <b>{t.draft}</b> draft</>
+          )}
         </span>
       </div>
       <div className="fq-drawer">
         <div className="fq-tray">
           {ranked.map((r, i) => (
-            <Card key={r.folder + "#" + r.name + "#" + i} row={r} i={i} />
+            <Card key={r.folder + "#" + r.name + "#" + i} row={r} i={i} proposed={proposed} />
           ))}
           {ranked.length === 0 ? <div className="fq-empty">No matches.</div> : null}
         </div>

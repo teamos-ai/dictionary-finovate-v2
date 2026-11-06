@@ -91,6 +91,7 @@ export function AreaPage({
       <WorkflowDictionary
         folders={plane === "after" ? PROPOSED_WORKFLOWS : undefined}
         totals={plane === "after" ? PROPOSED_WF_TOTALS : undefined}
+        proposed={plane === "after"}
       />
     ) : isContact && plane === "before" ? (
       /* Current contacts: field definitions grouped under the same GHL folders
@@ -151,6 +152,7 @@ export function AreaPage({
           onClose={() => setBoardOpen(false)}
           folders={plane === "after" ? PROPOSED_WORKFLOWS : undefined}
           totals={plane === "after" ? PROPOSED_WF_TOTALS : undefined}
+          proposed={plane === "after"}
         />
       )}
     </section>

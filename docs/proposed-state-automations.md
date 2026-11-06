@@ -8,8 +8,18 @@ every proposed automation, organised on the spine. Grounded in three sources, ke
 2. **Finovate's own current GHL workflows** (the good ones migrated, the complexity stripped).
 3. **The OS A.I automation library** (the reference doc) → adapted *patterns only*, never copied.
 
-**Count:** 33 automations across 8 folders — **26 live · 7 draft (phase-2)**. Status: **proposed** —
-Tumai finalises. Last updated 2026-11-06 (post-audit).
+**Count:** 41 automations across 8 folders, every one shown as a single **New proposed** status.
+Status: proposed — Tumai finalises. Last updated 2026-11-06 (rev 2).
+
+> **Rev 2 (6 Nov):** +8 joining / stage-update automations (33 → 41) — the glue that moves a card from
+> one pipeline into the next on a stage change: Lead → Sales, Sales → Application, Approved → Settlement,
+> Upgrade → Sales, Reactivation → spine re-entry, plus the referred-customer, ops-readiness and
+> owner-stage-change-alert joiners. Live/draft is replaced by one **New proposed** token across the
+> preview, node board and dictionary, and the fullscreen board now reads 0 Lead Gen (top) → 99 Other
+> (bottom). (Same revision, outside the automation layer: the New Spine is redesigned as square tiles and
+> moved under Our impact solutions; the Referrer & Seller custom-field objects are removed; a Your Forms
+> catalogue section is added.) The built data in `src/data/proposedWorkflows.ts` is authoritative; the
+> per-folder entries below predate the joiners.
 
 ---
 

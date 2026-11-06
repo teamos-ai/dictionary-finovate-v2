@@ -17,9 +17,11 @@ import { Icon } from "./Icon";
 export function CurrentAutomationMap({
   folders = CURRENT_WORKFLOWS,
   totals = CURRENT_WF_TOTALS,
+  proposed,
 }: {
   folders?: CurrentWfFolder[];
   totals?: typeof CURRENT_WF_TOTALS;
+  proposed?: boolean;
 } = {}) {
   const t = totals;
   const [folderIdx, setFolderIdx] = useState<number | null>(null);
@@ -35,8 +37,12 @@ export function CurrentAutomationMap({
           </span>
           <span className="cam-sub">
             {folder
-              ? `${folder.workflows.length} automations · ${folder.live} live · ${folder.draft} draft`
-              : `${t.folders} folders · ${t.workflows} automations · ${t.live} live · ${t.draft} draft`}
+              ? proposed
+                ? `${folder.workflows.length} automations`
+                : `${folder.workflows.length} automations · ${folder.live} live · ${folder.draft} draft`
+              : proposed
+                ? `${t.folders} folders · ${t.workflows} automations`
+                : `${t.folders} folders · ${t.workflows} automations · ${t.live} live · ${t.draft} draft`}
           </span>
         </div>
         {folder && (
@@ -75,8 +81,9 @@ export function CurrentAutomationMap({
                   </span>
                   <span className="cam-folder-name">{f.folder}</span>
                   <span className="cam-folder-tally">
-                    {f.live > 0 && <span className="cam-pill cam-pill--live">{f.live} live</span>}
-                    {f.draft > 0 && <span className="cam-pill cam-pill--draft">{f.draft} draft</span>}
+                    {!proposed && f.live > 0 && <span className="cam-pill cam-pill--live">{f.live} live</span>}
+                    {!proposed && f.draft > 0 && <span className="cam-pill cam-pill--draft">{f.draft} draft</span>}
+                    {proposed && <span className="cam-pill cam-pill--new">New proposed</span>}
                   </span>
                   <span className="cam-folder-foot">
                     <span className="tnum">{f.workflows.length}</span> automations
@@ -98,6 +105,7 @@ export function CurrentAutomationMap({
                   wf={w}
                   open={openWf === i}
                   onToggle={() => setOpenWf(openWf === i ? null : i)}
+                  proposed={proposed}
                 />
               ))}
             </div>
@@ -108,17 +116,17 @@ export function CurrentAutomationMap({
   );
 }
 
-function WfNode({ wf, open, onToggle }: { wf: CurrentWorkflow; open: boolean; onToggle: () => void }) {
+function WfNode({ wf, open, onToggle, proposed }: { wf: CurrentWorkflow; open: boolean; onToggle: () => void; proposed?: boolean }) {
   const live = wf.status === "live";
   const shown = wf.steps.length;
   const more = wf.nSteps - shown;
   return (
     <div className={"cam-wf" + (open ? " is-open" : "")}>
       <button type="button" className="cam-wf-head" onClick={onToggle} aria-expanded={open}>
-        <span className={"cam-dot " + (live ? "cam-dot--live" : "cam-dot--draft")} aria-hidden="true" />
+        <span className={"cam-dot " + (proposed ? "cam-dot--new" : live ? "cam-dot--live" : "cam-dot--draft")} aria-hidden="true" />
         <span className="cam-wf-name">{wf.name}</span>
-        <span className={"cam-badge2 " + (live ? "cam-badge2--live" : "cam-badge2--draft")}>
-          {live ? "Published" : "Unpublished"}
+        <span className={"cam-badge2 " + (proposed ? "cam-badge2--new" : live ? "cam-badge2--live" : "cam-badge2--draft")}>
+          {proposed ? "New proposed" : live ? "Published" : "Unpublished"}
         </span>
         <span className="cam-wf-steps tnum">
           {wf.nSteps} {wf.nSteps === 1 ? "step" : "steps"}
