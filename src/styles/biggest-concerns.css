@@ -107,7 +107,7 @@
  * same checklist. Only .concerns--solutions is affected; the Current
  * BiggestConcerns (.concerns with no modifier) stays red.
  * ========================================================================== */
-.concerns--solutions .accent { color: var(--success); }
+/* H1 accent stays the on-brand blue (plane accent); only the indicators go green. */
 .concerns--solutions .bc-ic { color: var(--success); }
 .concerns--solutions .is-check { display: block; }
 .concerns--solutions .bc-chip { background: var(--success-soft); color: var(--success); }

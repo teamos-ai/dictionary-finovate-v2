@@ -169,7 +169,7 @@
  * same four panels. Only .reality--tomorrow is affected; the Current RealityCheck
  * (.reality with no modifier) is untouched.
  * ========================================================================== */
-.reality--tomorrow .accent { color: var(--success); }
+/* H1 accent stays the on-brand blue (plane accent); only the indicators go green. */
 .reality--tomorrow .rc-head,
 .reality--tomorrow .rc-head svg { color: var(--success); }
 .reality--tomorrow .rc-n {
