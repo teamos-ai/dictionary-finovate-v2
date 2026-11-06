@@ -892,9 +892,8 @@
 
 
 /* ===========================================================================
- * Containment + framing — render the full-page board as a contained, scalable
- * "screenshot" inside RealityCheck. Overrides the export's fixed/full-viewport
- * layout so the sidebar sits in-flow and the board has a natural height.
+ * Containment + framing — render the full-page board as a contained 16:9
+ * "screenshot" inside RealityCheck, floating in its own space.
  * ======================================================================== */
 .edash .app-shell { min-height: 0; display: flex; align-items: stretch; }
 .edash .sidebar { position: static; inset: auto; height: auto; flex: 0 0 184px; }
@@ -906,13 +905,21 @@
 .edash .sidebar__close,
 .edash .mobile-menu { display: none !important; }
 
-/* ---- the scaled board frame (reads as a screenshot of their live dashboard) ---- */
-.rc-board-stage {
-  position: relative;
-  width: 100%;
-  max-width: 1060px;
-  margin: 10px auto 6px;
-}
+/* ---- sidebar: one clean dark navy (matches the client's live GHL), no brown ---- */
+.edash .sidebar { background: #1f2a37; border-right: 1px solid #2c3845; color: #c7cfd8; }
+.edash .brand__legacy { background: #141c25; border: 1px solid #0f151c; color: #aeb6bf; }
+.edash .workspace-switcher { background: #27333f; border: 1px solid #39454f; color: #dbe1e7; }
+.edash .workspace-switcher__icon { border-color: #4a5661; }
+.edash .sidebar-search { background: #27333f; border: 1px solid #39454f; color: #aab3bc; }
+.edash .sidebar .nav__item { color: #c3ccd4; }
+.edash .sidebar .nav__item:hover { background: #28343f; color: #fff; }
+.edash .sidebar .nav__item--active { background: #2d3a46; color: #fff; }
+.edash .nav__divider { border-top-color: #3a4651; }
+.edash .sidebar__bottom { border-top-color: #38444f; }
+
+/* ---- the 16:9 board frame, centred and floating ---- */
+.rc-board-outer { position: relative; width: 100%; margin: 16px 0 60px; }
+.rc-board-stage { width: 100%; max-width: 900px; margin: 0 auto; }
 .rc-chrome {
   border: 1px solid var(--rule);
   border-radius: var(--r-lg);
@@ -940,39 +947,46 @@
   border-radius: 7px;
   padding: 4px 14px;
 }
-.rc-board { position: relative; overflow: hidden; background: #f5f6fa; }
+.rc-board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;   /* the board is a 16:9 rectangle */
+  overflow: hidden;       /* clip the full dashboard to the viewport, top-anchored */
+  background: #f5f6fa;
+}
 .rc-board-inner { transform-origin: top left; }
 
-/* ---- hand-drawn "no data available" callout + curved arrow ---- */
+/* ---- the red "no data" pointer — OUTSIDE the board, on the right ---- */
 .rc-nodata {
   position: absolute;
-  top: 70px;
-  right: 2.5%;
+  top: 58px;
+  right: 0;
+  width: 200px;
   z-index: 4;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  width: 190px;
+  align-items: center;
   pointer-events: none;
 }
 .rc-nodata-text {
   font-family: "Caveat", cursive;
   font-weight: 700;
-  font-size: 32px;
-  line-height: 1;
+  font-size: 27px;
+  line-height: 1.08;
   color: var(--danger);
-  transform: rotate(-4deg);
-  white-space: nowrap;
+  text-align: center;
+  transform: rotate(-3deg);
 }
 .rc-nodata-arrow {
-  width: 128px;
-  height: 100px;
-  margin-top: 4px;
-  margin-right: 26px;
+  width: 150px;
+  height: 92px;
+  margin-top: 6px;
+  margin-right: 30px;
   color: var(--danger);
 }
-@media (max-width: 820px) {
-  .rc-nodata { position: static; width: auto; align-items: center; margin: 14px auto 0; }
+/* no room for a side pointer on narrower screens — drop below the board */
+@media (max-width: 1240px) {
+  .rc-nodata { position: static; width: auto; margin: 18px auto 0; }
   .rc-nodata-arrow { display: none; }
-  .rc-nodata-text { transform: none; }
+  .rc-nodata-text { transform: none; font-size: 24px; }
 }

@@ -4,7 +4,7 @@
  * (functional state colour), so the flags read red on the tired-grey plane.
  * ========================================================================== */
 .concerns {
-  padding: 40px 0 30px;
+  padding: 80px 0 30px;
   position: relative;
   z-index: 1;
 }

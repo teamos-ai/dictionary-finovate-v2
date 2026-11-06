@@ -4,12 +4,12 @@
  * sits in the Survey theme; the accent is already tired-grey on the before plane.
  * ========================================================================== */
 .reality {
-  padding: 54px 0 20px;
+  padding: 104px 0 24px;
   position: relative;
   z-index: 1;
 }
 .reality .page-head {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .reality-grid {

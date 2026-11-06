@@ -219,54 +219,42 @@ function Board() {
 }
 
 export function EmptyDashboard() {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-  const [boardH, setBoardH] = useState<number | undefined>(undefined);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.78);
 
   useLayoutEffect(() => {
-    const stage = stageRef.current;
-    const inner = innerRef.current;
-    if (!stage || !inner) return;
-    const recompute = () => {
-      const w = stage.clientWidth;
-      const s = Math.min(1, w / DESIGN_W);
-      const natH = inner.offsetHeight; // unaffected by the transform
-      setScale(s);
-      setBoardH(natH * s);
-    };
+    const board = boardRef.current;
+    if (!board) return;
+    const recompute = () => setScale(board.clientWidth / DESIGN_W);
     recompute();
     const ro = new ResizeObserver(recompute);
-    ro.observe(stage);
-    ro.observe(inner);
+    ro.observe(board);
     return () => ro.disconnect();
   }, []);
 
   return (
-    <div className="rc-board-stage" ref={stageRef}>
-      <div className="rc-chrome">
-        <div className="rc-chrome-bar">
-          <div className="rc-chrome-dots"><i /><i /><i /></div>
-          <span className="rc-chrome-url">app.innovaladvisory.com.au · Dashboard</span>
-        </div>
-        <div className="rc-board" style={{ height: boardH }}>
-          <div
-            className="rc-board-inner edash"
-            ref={innerRef}
-            style={{ width: DESIGN_W, transform: `scale(${scale})` }}
-          >
-            <Board />
+    <div className="rc-board-outer">
+      <div className="rc-board-stage">
+        <div className="rc-chrome">
+          <div className="rc-chrome-bar">
+            <div className="rc-chrome-dots"><i /><i /><i /></div>
+            <span className="rc-chrome-url">app.innovaladvisory.com.au · Dashboard</span>
+          </div>
+          <div className="rc-board" ref={boardRef}>
+            <div className="rc-board-inner edash" style={{ width: DESIGN_W, transform: `scale(${scale})` }}>
+              <Board />
+            </div>
           </div>
         </div>
       </div>
 
       <div className="rc-nodata" aria-hidden="true">
-        <span className="rc-nodata-text">no data available</span>
-        <svg className="rc-nodata-arrow" viewBox="0 0 130 104" fill="none" stroke="currentColor"
+        <span className="rc-nodata-text">No data available<br />due to ecosystem set&nbsp;up.</span>
+        <svg className="rc-nodata-arrow" viewBox="0 0 160 96" fill="none" stroke="currentColor"
           strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M120 8 C 104 30, 108 44, 78 58 C 54 69, 40 74, 20 90" />
-          <path d="M20 90 l 20 -2" />
-          <path d="M20 90 l 9 -18" />
+          <path d="M152 16 C 118 6, 66 18, 20 60" />
+          <path d="M20 60 l 24 -2" />
+          <path d="M20 60 l 6 -22" />
         </svg>
       </div>
     </div>
