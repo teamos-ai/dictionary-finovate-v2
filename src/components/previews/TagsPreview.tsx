@@ -9,19 +9,23 @@ import { PROPOSED_TAGS } from "../../data/proposedTags";
  *
  *  BEFORE  44 built tags in one jumbled cloud + the spelling-risk warning.
  *          (the real "unsubcribed"/"unsubscribed" typo pair is surfaced live)
- *  AFTER   the same universe resolves into 6 labelled, governed clusters;
- *          the 20 proposed tags glow + carry a "what it drives" blueprint hint.
+ *  AFTER   a governed taxonomy of 86 canonical tags in 11 labelled clusters —
+ *          source, forms, lifecycle, deal, the full broker-referral journey,
+ *          asset, product, nurture, automation, consent & webinar; each glows +
+ *          carries a "what it drives" blueprint hint.
  *
  *  Every tag, note and count traces to public/library.json.
  * ========================================================================== */
 
 type GroupKey =
   | "source"
+  | "form"
   | "lifecycle"
   | "deal"
   | "partner"
   | "asset"
   | "product"
+  | "nurture"
   | "flow"
   | "consent"
   | "webinar";
@@ -37,13 +41,15 @@ interface GroupSpec {
  * ecosystem, forms and automation. Tags match by their `category` (= group key). */
 const GROUPS: GroupSpec[] = [
   { key: "source", title: "Lead source", icon: "link", governs: "Where the contact came from — stamped once at intake." },
+  { key: "form", title: "Form submission", icon: "task", governs: "Which form they completed — fires the matching journey." },
   { key: "lifecycle", title: "Lifecycle", icon: "contact", governs: "What the contact is right now — one at a time." },
   { key: "deal", title: "Deal stage", icon: "pipeline", governs: "The asset-finance deal's state — drives 3 Application / 4 Settlements." },
-  { key: "partner", title: "Partner & referral", icon: "workflow", governs: "The broker / referrer journey — 1 Referrals." },
+  { key: "partner", title: "Partner & referral", icon: "building", governs: "The full broker-referral onboarding lifecycle — 1 Referrals." },
   { key: "asset", title: "Asset type", icon: "custom_object", governs: "The asset class — routes the Asset Finance deal." },
   { key: "product", title: "Product", icon: "layers", governs: "The finance product — routes the deal." },
-  { key: "flow", title: "Automation state", icon: "workflow", governs: "Comms & sequence state — drives follow-up automation." },
-  { key: "consent", title: "Consent & comms", icon: "tag", governs: "Consent gates — govern every outbound send." },
+  { key: "nurture", title: "Nurture & sequences", icon: "workflow", governs: "Sequence membership — subscribed to or completed an automation." },
+  { key: "flow", title: "Automation state", icon: "bolt", governs: "Comms & sequence state — drives follow-up automation." },
+  { key: "consent", title: "Consent & comms", icon: "lock", governs: "Consent gates — govern every outbound send." },
   { key: "webinar", title: "Webinar", icon: "play", governs: "The webinar play — under 0 Lead Gen & Qualify." },
 ];
 
