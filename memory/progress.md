@@ -1,5 +1,20 @@
 # Progress
 
+## 2026-11-06 (Proposed State — Contacts six-section redesign)
+Reworked the Proposed "Your Contact Fields" to the approved six-section contact model (Contact · Referrer · Engagement Score ·
+Reviews · General Info · Additional Info), per Tumai's instruction. Application data deliberately kept off the contact (it lives
+on the opportunity).
+- **New data** `src/data/proposedContact.ts`: the six sections, each with curated fields + plain-English definitions + illustrative
+  values (sample contact Jordan Ellison, avatar-3.jpg). Grounded in the real current fields, simplified; Tumai finalises detail.
+- **Preview panel** (right): now the clean record — parametrised `ContactRecordGHL(record=PROPOSED_CONTACT_RECORD)` → placeholder
+  photo + six collapsed section folders. Replaced the old interactive `cpv` accordion (ContactsPreview now just dispatches).
+- **Dictionary** (left): new `ContactDictionary.tsx` + `contact-dictionary.css` — exactly six expandable YELLOW section cards
+  (blue "New" pill), each opening to its fields + definitions. Replaced the flat fq card list for proposed contacts.
+- Header consistency: contacts `subAfter` "two-track model / Relationship Type spine" → "Six governed sections…"; eyebrow
+  "220 fields" → "6 sections" (two-track framing was removed from the approved architecture).
+- Verified both planes: proposed shows photo + 6 collapsed folders (right) and 6 yellow expandable sections w/ defs (left); Current
+  plane untouched (20-folder record + fq dict, "192 fields today"). tsc + build clean. Committed + pushed.
+
 ## 2026-11-06 (Proposed State — seven-pipeline spine content update)
 Applied the 6-Nov conversation handoff (`~/Documents/ChatGPT/Finovate/context/`: CLAUDE-CODE-HANDOFF, ECOSYSTEM-DECISIONS,
 PROPOSED-STATE-SPINE, PROPOSED-OPPORTUNITY-SPINE, IMPACT-SOLUTIONS-UPDATE) to the two Proposed sections:

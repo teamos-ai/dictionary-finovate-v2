@@ -8,7 +8,8 @@ import { WorkflowDictionary } from "../components/WorkflowDictionary";
 import { PROPOSED_WORKFLOWS, PROPOSED_WF_TOTALS } from "../data/proposedWorkflows";
 import { ghlFolderOf, folderRank } from "../data/contactRecord";
 import { Icon } from "../components/Icon";
-import { ContactsPreview, prettyFolder, contactFolderRank } from "../components/previews/ContactsPreview";
+import { ContactsPreview } from "../components/previews/ContactsPreview";
+import { ContactDictionary } from "../components/ContactDictionary";
 import { CustomFieldsPreview } from "../components/previews/CustomFieldsPreview";
 import { TagsPreview } from "../components/previews/TagsPreview";
 import { LinesPreview } from "../components/previews/LinesPreview";
@@ -54,20 +55,6 @@ export function AreaPage({
         ),
     [onPlane]
   );
-  // Contacts (Proposed): order the dictionary by the SAME governed folders the
-  // record panel leads with (new folders first), and prettify the category tags
-  // to match the panel — so left + right line up, as they do on the Current plane.
-  const contactDictAfter = useMemo(
-    () =>
-      onPlane
-        .map((it) => ({ ...it, category: prettyFolder(it.category) }))
-        .sort(
-          (a, b) =>
-            contactFolderRank(a.category) - contactFolderRank(b.category) ||
-            a.name.localeCompare(b.name)
-        ),
-    [onPlane]
-  );
   const newCount = all.filter(isProposed).length;
   const [boardOpen, setBoardOpen] = useState(false);
 
@@ -109,9 +96,10 @@ export function AreaPage({
        * the contact panel shows, so the dictionary matches the preview. */
       <DictionaryDrawer items={contactDict} label="Contact fields" newCount={0} />
     ) : isContact && plane === "after" ? (
-      /* Proposed contacts: dictionary ordered + labelled to match the governed
-       * record panel (new folders first), the same way the Current plane does. */
-      <DictionaryDrawer items={contactDictAfter} label="Contact fields" newCount={newCount} />
+      /* Proposed contacts: the six-section field dictionary (Contact · Referrer ·
+       * Engagement Score · Reviews · General Info · Additional Info), each section
+       * expandable to its fields + plain-English definitions. */
+      <ContactDictionary />
     ) : (
       <DictionaryDrawer
         items={onPlane}

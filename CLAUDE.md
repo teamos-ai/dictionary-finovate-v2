@@ -309,5 +309,10 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   fields and opportunity/contact detail per the approved spine. Spine/forms/opportunity NAMES are decided; stages/mappings remain open.
 - **Don't:** push/deploy without Tumai's OK; **change the CURRENT/`before` plane** (now the frozen approved baseline); edit the
   frozen verification dossier or the `~/Documents/ChatGPT/Finovate/` context files; touch `../audit-finovate/`.
-- **Last updated:** 2026-11-06 by Claude — applied the approved seven-pipeline spine + 11-row solution set to "What we see tomorrow"
-  and "Our impact solutions" (per the 6 Nov conversation handoff). tsc + build clean; verified in-browser. Commit + deploy pending Tumai's OK.
+- **▶ Proposed Contacts six-section redesign (2026-11-06):** "Your Contact Fields" reworked to the approved six-section contact model
+  (Contact · Referrer · Engagement Score · Reviews · General Info · Additional Info; application data stays on the opportunity).
+  Preview panel = clean record via parametrised `ContactRecordGHL(PROPOSED_CONTACT_RECORD)` (placeholder photo + 6 collapsed folders);
+  dictionary = new `ContactDictionary` (6 expandable yellow sections + field definitions, `src/data/proposedContact.ts`). Contacts
+  `subAfter`/`eyebrow` updated off the two-track framing. Current plane untouched.
+- **Last updated:** 2026-11-06 by Claude — Proposed Contacts six-section redesign (preview record + photo, yellow 6-section dictionary
+  with definitions). tsc + build clean; verified both planes in-browser. Committed + pushed.

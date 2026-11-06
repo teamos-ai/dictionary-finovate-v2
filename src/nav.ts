@@ -21,14 +21,14 @@ export const AREAS: Area[] = [
     label: "Contacts",
     icon: "contact",
     objectKey: "contact",
-    eyebrow: "Contacts · 220 fields",
+    eyebrow: "Contacts · 6 sections",
     eyebrowBefore: "Contacts · 192 fields today",
     title: "Your Contact",
     accentWord: "Fields",
     subBefore:
       "192 fields, mirrored one-way from Ambition Cloud.",
     subAfter:
-      "A two-track model — who a contact IS, kept separate from where they are in onboarding. ‘Relationship Type’ becomes the spine.",
+      "Six governed sections — the contact stays clean. Application data lives on the opportunity, not the contact.",
   },
   {
     key: "values",

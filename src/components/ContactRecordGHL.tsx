@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CONTACT_RECORD } from "../data/contactRecord";
+import { CONTACT_RECORD, type GhlContact } from "../data/contactRecord";
 import { Icon } from "./Icon";
 
 /* ============================================================================
@@ -14,8 +14,8 @@ import { Icon } from "./Icon";
 // All folders collapsed on load — the viewer expands each one manually.
 const OPEN_BY_DEFAULT = new Set<string>();
 
-export function ContactRecordGHL() {
-  const c = CONTACT_RECORD;
+export function ContactRecordGHL({ record = CONTACT_RECORD }: { record?: GhlContact } = {}) {
+  const c = record;
   const base = import.meta.env.BASE_URL;
   const [open, setOpen] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(c.folders.map((f) => [f.name, OPEN_BY_DEFAULT.has(f.name)]))
