@@ -1,0 +1,189 @@
+/* ============================================================================
+ * NewSpine — "Your New Spine" interactive journey stepper (Proposed plane).
+ * A horizontal rail of emoji steps + an animated progress line; clicking a step
+ * reveals a short explanation below. All colour from tokens; the after-plane
+ * accent (blue) applies automatically. spn-. No "New" sticker.
+ * ========================================================================== */
+
+/* Match the sibling area sections for rhythm (padding + scroll offset). The
+ * section-level architect grid image is added in shell.css alongside
+ * .overview/.area-section; we deliberately avoid the .area-section class so the
+ * ".area-section + .area-section" divider never singles this block out. */
+.spine-section {
+  padding-top: 84px;
+  padding-bottom: 24px;
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
+.spn {
+  position: relative;
+  padding: 26px clamp(18px, 3vw, 40px) 24px;
+}
+
+.spn-hint {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.spn-hint::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-ghost);
+}
+
+/* ------------------------------- the rail -------------------------------- */
+.spn-rail {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 4px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.spn-rail::-webkit-scrollbar { display: none; }
+
+/* connecting line, sitting behind the opaque dots at their vertical centre */
+.spn-line {
+  position: absolute;
+  top: 31px;
+  left: 30px;
+  right: 30px;
+  height: 2px;
+  background: var(--rule-strong);
+  border-radius: 2px;
+  z-index: 0;
+}
+.spn-line-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.spn-step {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  min-width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+
+.spn-dot {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--paper-2);
+  border: 1.5px solid var(--rule-strong);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.spn-emoji { font-size: 20px; line-height: 1; filter: grayscale(0.25); }
+
+.spn-num {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.spn-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+/* states — completed steps tint toward accent, active one lifts + rings */
+.spn-step.is-done .spn-dot { border-color: var(--accent-200); background: var(--accent-ghost); }
+.spn-step.is-done .spn-emoji { filter: grayscale(0.1); }
+
+.spn-step.is-on .spn-dot {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 4px var(--accent-ghost), var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.spn-step.is-on .spn-emoji { filter: none; }
+.spn-step.is-on .spn-num { color: var(--accent-text); }
+.spn-step.is-on .spn-label { color: var(--ink); }
+
+.spn-step:hover .spn-dot { border-color: var(--accent); }
+.spn-step:active .spn-dot { transform: scale(0.96); }
+.spn-step:focus-visible { outline: none; }
+.spn-step:focus-visible .spn-dot { box-shadow: 0 0 0 2px var(--paper-2), 0 0 0 4px var(--accent); }
+
+/* ------------------------------- the reveal ------------------------------ */
+.spn-panel {
+  margin-top: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px;
+  background: var(--paper-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+}
+.spn-panel-emoji {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  font-size: 22px;
+}
+.spn-panel-body { min-width: 0; }
+.spn-panel-k {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.spn-panel-n { color: var(--accent-text); }
+.spn-panel-title {
+  margin: 3px 0 5px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.spn-panel-blurb {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .spn-rail { justify-content: flex-start; }
+  .spn-step { min-width: 74px; }
+  .spn-hint { display: none; }
+}

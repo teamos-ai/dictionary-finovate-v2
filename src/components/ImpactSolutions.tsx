@@ -76,10 +76,7 @@ export function ImpactSolutions() {
         <h2 className="page-title">
           Our impact <span className="accent">solutions</span>
         </h2>
-        <p className="page-sub">
-          Every concern, answered — the system we build turns each red flag into a governed,
-          owned part of your Finance OS.
-        </p>
+        <p className="page-sub">Every concern, answered.</p>
       </header>
 
       <div className="wrap">

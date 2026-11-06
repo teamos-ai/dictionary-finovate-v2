@@ -11,6 +11,7 @@ import { RealityCheck } from "./components/RealityCheck";
 import { BiggestConcerns } from "./components/BiggestConcerns";
 import { WhatWeSeeTomorrow } from "./components/WhatWeSeeTomorrow";
 import { ImpactSolutions } from "./components/ImpactSolutions";
+import { NewSpine } from "./components/NewSpine";
 import { AreaPage } from "./pages/AreaPage";
 import { CTA } from "./components/CTA";
 import { Icon } from "./components/Icon";
@@ -27,6 +28,7 @@ const BG_MAP: [string, string][] = [
   ["#contacts", "plain"], // …and stays plain all the way through Contact Fields
   ["#values", "grid"], // the grid background begins here
   ["#tags", "grid"],
+  ["#spine", "grid"], // "Your New Spine" stepper (Proposed plane only)
   ["#lines", "grid"],
   ["#workflows", "plain"],
   [".cta", "warm"],
@@ -179,6 +181,7 @@ export default function App() {
         {AREAS.map((a, i) => (
           <Fragment key={a.key}>
             <AreaPage lib={lib} plane={plane} area={a} />
+            {plane === "after" && a.key === "tags" && <NewSpine />}
             {i < AREAS.length - 1 && <CustomerMarquee delay={-i * 18} />}
           </Fragment>
         ))}

@@ -28,7 +28,7 @@ export const AREAS: Area[] = [
     subBefore:
       "192 fields, mirrored one-way from Ambition Cloud.",
     subAfter:
-      "Six governed sections — the contact stays clean. Application data lives on the opportunity, not the contact.",
+      "Six sections. One clean contact.",
   },
   {
     key: "values",
@@ -42,7 +42,7 @@ export const AREAS: Area[] = [
     subBefore:
       "199 fields across five custom objects — 27 of them duplicates.",
     subAfter:
-      "One governed home per data point — Contact, the five-section Opportunity deal spine, Referrer and Seller. Nothing modelled twice.",
+      "One home for every field.",
   },
   {
     key: "tags",
@@ -56,7 +56,7 @@ export const AREAS: Area[] = [
     subBefore:
       "44 ad-hoc tags, with no governing system.",
     subAfter:
-      "A governed taxonomy — one canonical tag per meaning, grouped by source, lifecycle, deal, partner, asset, product, automation, consent and webinar.",
+      "One tag per meaning.",
   },
   {
     key: "lines",
@@ -70,7 +70,7 @@ export const AREAS: Area[] = [
     subBefore:
       "6 pipelines, 34 stages — but 97% of deals sit in just two.",
     subAfter:
-      "Seven purpose-built pipelines — one spine for the whole journey: Lead Gen & Qualify, Referrals, Sales, Application, Settlements, Client Care, Reactivation.",
+      "Seven pipelines. One spine.",
   },
   {
     key: "workflows",
@@ -84,7 +84,7 @@ export const AREAS: Area[] = [
     subBefore:
       "62 workflows across 15 folders, with no shared structure.",
     subAfter:
-      "Seven new workflows (WF-01 → 07) rebuilt on the governed model. They fire on structure, not spelling.",
+      "Automation on one spine.",
   },
 ];
 

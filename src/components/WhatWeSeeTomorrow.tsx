@@ -19,10 +19,7 @@ export function WhatWeSeeTomorrow() {
         <h2 className="page-title">
           What we see <span className="accent">tomorrow</span>
         </h2>
-        <p className="page-sub">
-          The same cockpit — rebuilt on a model you own. Live signal to run on, a governed data
-          model, automation on one spine, and deal flow you can track end-to-end.
-        </p>
+        <p className="page-sub">Rebuilt on a model you own.</p>
       </header>
 
       {/* The same dashboard, alive — the visual promise of the solved system. */}

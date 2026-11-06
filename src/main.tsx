@@ -15,6 +15,7 @@ import "./styles/container.css";
 import "./styles/drawer.css";
 import "./styles/rhythm.css";
 import "./styles/reality-check.css";
+import "./styles/new-spine.css";
 import "./styles/empty-dashboard.css";
 import "./styles/future-dashboard.css";
 import "./styles/proposed-dashboard.css";

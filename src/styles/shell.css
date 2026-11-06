@@ -257,7 +257,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* the "architect" grid — subtle, behind the overview + each area section */
-.overview, .area-section {
+.overview, .area-section, .spine-section {
   background-image:
     linear-gradient(rgba(20, 22, 27, 0.038) 1px, transparent 1px),
     linear-gradient(90deg, rgba(20, 22, 27, 0.038) 1px, transparent 1px);
