@@ -222,8 +222,8 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   leak), 7 nodes each.
 - **Booking button (2026-11-05, `d7dfc92`):** the CTA now points to **https://start.onestaaack.ai/widget/booking/1bXsWmjEyOigmMazr7HG**
   (was `.../widget/bookings/lets-chat-os`). It is the only button in the CTA.
-- **▶ Focus now:** Current-state COMPLETE & live — "What we see today" now opens with their empty GoHighLevel dashboard (all
-  zeros) + a "no data available" arrow, above the four reality panels. **Proposed State is next** (still frozen until Tumai's go).
+- **▶ Focus now:** Current-state COMPLETE & live — "What we see today" opens with their empty GoHighLevel dashboard as a 16:9
+  board (navy sidebar, all zeros) + a side "No data available…" pointer, above the four panels. **Proposed State is next** (frozen until his go).
 - **▶ CRM verification (2026-11-05):** read-only live-GHL pass done. Frozen read-only dossier at
   `~/Documents/ChatGPT/Finovate/verification-2026-11-05/` (CURRENT-STATE-VERIFICATION / -DEEP-CAPTURE / -FLOW-BUILDS,
   OWNER-MANUAL-REVIEW-NOTES, CLI-FIREBASE-CONNECTION-BRIEFING, 22 owner screenshots, config snapshots). Source-of-truth,
@@ -278,10 +278,15 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   (chrome `app.innovaladvisory.com.au · Dashboard`) reading all zeros; responsive scale via ResizeObserver (design width 1180);
   hand-drawn red "no data available" arrow (Caveat font). Current plane only (RealityCheck gated to before). tsc + build clean.
   NOTE: sizeable add (~1k lines scoped CSS) → could lazy-load later.
+- **▶ Empty-board REFINED (2026-11-06, `13cc631`, PUSHED + DEPLOYED):** board is now a **16:9** rectangle (`.rc-board`
+  aspect-ratio viewport, top-anchored, scaled to width) floating in its own space; sidebar recoloured to one clean **navy** (was
+  reading brown); the red pointer moved **outside the board** to the right side ("No data available due to ecosystem set up.",
+  drops below on narrow screens); more spacing — folders→"What we see today" header (`.reality` top 54→104), below the board
+  (`.rc-board-outer` margin), and section rhythm (`.area-section` 60→84, `.concerns` 40→80, both planes).
 - **▶ Next step (await Tumai):** **Current state is COMPLETE** — next is the **Proposed-state** build (still frozen; do not touch
   `after` without his go). Optional backlog: tighten Contacts secondary-folder fields to exact GHL lists; code-split ReactFlow +
   the empty-dashboard board for a leaner initial load.
 - **Don't:** push/deploy without Tumai's OK; touch any Proposed/`after` content (`recommended` items, `subAfter`, after-plane
   design); edit the frozen verification dossier; touch `../audit-finovate/`.
-- **Last updated:** 2026-11-06 by Claude — empty GoHighLevel dashboard added to "What we see today" (scoped Figma port + "no data
-  available" arrow), committed `f3c987e`, PUSHED + DEPLOYED. Current state complete; Proposed next (frozen).
+- **Last updated:** 2026-11-06 by Claude — empty dashboard refined to a 16:9 board + side "no data" pointer + navy sidebar + more
+  section spacing, committed `13cc631`, PUSHED + DEPLOYED. Current state complete; Proposed next (frozen).
