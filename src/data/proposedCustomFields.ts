@@ -1,22 +1,24 @@
+// OWNER DIRECTION 2026-11-07: See /Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md
+// This remains a draft: reconcile Contact/Opportunity mapping, owner-led transitions and form-led headers before provisioning.
 /* ============================================================================
  * proposedCustomFields.ts — the PROPOSED governed custom-field ecosystem (after
- * plane). One clean home for every data point, organised by object → section:
+ * plane), as shown in the audit dictionary. TWO objects receive NEW fields here:
  *   • Contact      — the six-section contact model (the person).
- *   • Opportunity  — the deal spine: the five approved sections (Purpose · Asset
- *                    Purchase · Employment & Income · Expenses · Assets ·
- *                    Liabilities) + Applicants + Deal & Status; where the two
- *                    forms (Finance Enquiry, Finance Application) land.
- *   • Referrer     — the broker/referrer partner record, built out to the full
- *                    broker-onboarding blueprint (identity · onboarding ·
- *                    the 8-item checklist · engagement · commission).
- *   • Seller       — the dealer/supplier record.
+ *   • Opportunity  — the deal spine: Purpose · Asset Purchase · Applicants ·
+ *                    Employment & Income · Expenses · Assets · Liabilities ·
+ *                    Deal & Status; where the two forms (Finance Enquiry,
+ *                    Finance Application) surface their summary.
  *
- * Built out from 98 → a robust, asset-finance-complete spine grounded in the
- * Finance Enquiry + Application field inventory and the broker onboarding
- * blueprint (v1.0, 9 Oct 2026). It consolidates the real 63 Applicant + 98
- * Application fields (modelled twice) into one deal spine — nothing modelled
- * twice. Types are GHL field types; a proposed design — Tumai finalises the
- * exact fields, mappings and routing.
+ * NOTE (ecosystem audit, 7 Nov 2026): this is the client-facing dictionary, not
+ * the full build manifest. The live Applicant (~63 fields) and Application (~98
+ * fields) custom objects are RETAINED as the granular system of record and are
+ * not re-listed here; the Opportunity folders above are the consolidated summary
+ * of that data. A partner/Referrer record (broker identity · onboarding · the
+ * 8-item checklist · engagement · commission) is still to be modelled — see the
+ * audit. The approved Opportunity spine is five headers (Purpose · Asset Purchase
+ * · Employment & Income · Assets & Liabilities · Expenses); the split + extra
+ * folders here exceed it and await Tumai's dated sign-off. Types are GHL field
+ * types; a proposed design — Tumai finalises the exact fields, mappings, routing.
  * ========================================================================== */
 import type { Item } from "../types";
 

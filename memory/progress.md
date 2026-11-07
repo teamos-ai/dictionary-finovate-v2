@@ -1,4 +1,27 @@
+<!-- OWNER-UPDATE-2026-11-07 -->
+> **Latest owner direction — 7 November 2026:** Read [OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md) and [asset-finance research](/Users/tumai-os/Documents/ChatGPT/Finovate/context/ASSET-FINANCE-APPLICATION-RESEARCH-2026-11-07.md) before acting on older instructions below. Jamie primarily moves stages; each person/partner has their own Contact and application details belong to the Opportunity. Existing custom objects are preserved pending mapping, not an approved mandatory target. The five-versus-eight Opportunity layout is reopened for form-led research. Joint-applicant PDF handling and launch timing remain open. Reconciliation, duplicate-trigger cleanup, temporary-tag exit rules, once-only checks and common referral intake are authorised. Use asset-finance terminology. This update takes precedence over conflicting older planning text; historical evidence remains unchanged.
+<!-- END OWNER-UPDATE-2026-11-07 -->
+
 # Progress
+
+## 2026-11-07 (Owner decisions reconciled — audit completion pass)
+Executed the 7 Nov owner decisions (OWNER-DECISIONS-AND-RECONCILIATION + ASSET-FINANCE-APPLICATION-RESEARCH).
+- **Deliverable:** wrote `~/Documents/ChatGPT/Finovate/context/RECONCILIATION-REGISTER-2026-11-07.md` — the
+  field→branch→destination matrix (all 6 intake routes, owner-facing Contact/Opportunity reframe), the
+  conditional-logic/clearing table, the transition register (actor·event·stage·lookup·action), the
+  temporary-tag add/read/remove lifecycle, the once-only register, the consent/permission split, the common
+  referral intake, the audit **resolution register** (each U/B/C/D finding → status), the remaining owner
+  decisions, and the 11 untested sandbox scenarios. Updates the 7 Nov audit; does not erase it.
+- **Applied edits (proposed/`after` plane only):** asset-finance terminology (pipelines "Loan Docs
+  Issued"→"Finance Docs Issued", "Loan Nearing End"→"Finance Nearing End"; workflow step + note); explicit
+  **once-guard** on the dual-triggered Credit Guide (NCCP); **referral joiner** routed through the common
+  New-enquiry-capture intake (dedupe + Deal reference + partner attribution, no inferred marketing consent);
+  `docs/proposed-state-automations.md` drift fixed (DOB-reformat field trigger, Client Care "General /
+  Active Clients") + rev-3 changelog + terminology line.
+- **Preserved** all Codex/owner uncommitted edits in both repos (dict `9229435`, forms `0d46f7b`). No live
+  CRM change. tsc + build verified. **Not committed/pushed** (awaiting Tumai's OK).
+- **Flagged, not changed** (owner decisions): object model, 5-vs-8 Opportunity layout, create-vs-move
+  topology, joint-applicant/PDF, single partner-record home, expenses/HEM home, launch timing — register §10.
 
 ## 2026-11-06 (Proposed custom-field + tag ecosystems; scribble deleted)
 - **Pipelines scribble**: deleted (JSX + `.pl-*` css removed) per Tumai.

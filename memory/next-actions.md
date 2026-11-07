@@ -1,7 +1,20 @@
+<!-- OWNER-UPDATE-2026-11-07 -->
+> **Latest owner direction — 7 November 2026:** Read [OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md) and [asset-finance research](/Users/tumai-os/Documents/ChatGPT/Finovate/context/ASSET-FINANCE-APPLICATION-RESEARCH-2026-11-07.md) before acting on older instructions below. Jamie primarily moves stages; each person/partner has their own Contact and application details belong to the Opportunity. Existing custom objects are preserved pending mapping, not an approved mandatory target. The five-versus-eight Opportunity layout is reopened for form-led research. Joint-applicant PDF handling and launch timing remain open. Reconciliation, duplicate-trigger cleanup, temporary-tag exit rules, once-only checks and common referral intake are authorised. Use asset-finance terminology. This update takes precedence over conflicting older planning text; historical evidence remains unchanged.
+<!-- END OWNER-UPDATE-2026-11-07 -->
+
 # Next Actions (read first to resume)
 
 **State:** Round 8 polish + #3 resolution + booking link are BUILT + tsc-clean + **fresh-tab verified both planes (clean
 console)** + **PUSHED + DEPLOYED** — latest **`d7dfc92`**, live at **https://dictionary-finovate-v2.vercel.app**. `npm run dev` → :5297.
+
+**▶ 7 NOV — OWNER DECISIONS RECONCILED (proposed-state audit completion pass, this session):** executed the 7 Nov owner
+decisions. Wrote `~/Documents/ChatGPT/Finovate/context/RECONCILIATION-REGISTER-2026-11-07.md` (field→destination matrix for all
+6 forms, transition register, tag lifecycle, once-only + consent + referral reconciliation, audit resolution register, open
+decisions, 11 sandbox scenarios). Applied authorised edits to the `after` plane only: asset-finance terminology, Credit-Guide
+once-guard, referral joiner → common intake, and `docs/proposed-state-automations.md` drift fixes + rev-3 changelog. Codex's
+uncommitted edits preserved; tsc + build clean; **not committed/pushed** (awaiting Tumai's OK). **Still open (owner):** object
+model, 5-vs-8 Opportunity layout, create-vs-move topology, joint-applicant/PDF, partner-record home, expenses/HEM home, launch
+timing — register §10.
 
 **▶ NEXT FOCUS — validate the CURRENT-STATE data before it's finalised in the audit (Tumai, 2026-11-05):** the UI/design is
 shipped + stable; the open work is now DATA accuracy, not layout. Two inputs are coming first: (1) **Tumai is being interviewed

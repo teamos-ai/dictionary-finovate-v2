@@ -71,7 +71,7 @@ export const PROPOSED_PIPELINES: ProposedPipeline[] = [
     stages: [
       { name: "New Opportunity 🆕", color: B1 },
       { name: "Consult Booked 📅", color: B2 },
-      { name: "Needs & Fact Find 🔎", color: B5 },
+      { name: "Finance Requirements 🔎", color: B5 },
       { name: "Indicative Options 📊", color: B3 },
       { name: "Quote / Proposal Sent 📄", color: B4 },
       { name: "Negotiation / Follow-up 💬", color: AM },
@@ -84,7 +84,7 @@ export const PROPOSED_PIPELINES: ProposedPipeline[] = [
     name: "3 Application 📝",
     stages: [
       { name: "Application Received 📥", color: B1 },
-      { name: "Fact Find & Documents 📎", color: B2 },
+      { name: "Application Details & Documents 📎", color: B2 },
       { name: "Documents Outstanding ⏳", color: AM },
       { name: "Packaging & Pre-Qual 🧮", color: B5 },
       { name: "Submitted to Lender 🏦", color: B3 },
@@ -99,7 +99,7 @@ export const PROPOSED_PIPELINES: ProposedPipeline[] = [
     name: "4 Settlements 💰",
     stages: [
       { name: "Approved — To Settle ✅", color: B1 },
-      { name: "Loan Docs Issued 📄", color: B2 },
+      { name: "Finance Docs Issued 📄", color: B2 },
       { name: "Docs Signed & Returned ✍️", color: B5 },
       { name: "Settlement Booked 📅", color: B4 },
       { name: "Pre-Settlement Checks 🔎", color: B3 },
@@ -118,7 +118,7 @@ export const PROPOSED_PIPELINES: ProposedPipeline[] = [
       { name: "Annual Review / Check-In 😊", color: B1 },
       { name: "Upgrade Opportunity 📈", color: B4 },
       { name: "Retention & Repeat Business 🔁", color: OK2 },
-      { name: "Loan Nearing End ⏰", color: AM },
+      { name: "Finance Nearing End ⏰", color: AM },
       { name: "5-Year+ Milestone 🎉", color: OK },
       { name: "Life Event 🎈", color: PK },
       { name: "Advocate & Referral Loop 🤝", color: "#E0A43B" },

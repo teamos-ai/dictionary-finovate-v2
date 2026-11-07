@@ -1,3 +1,7 @@
+<!-- OWNER-UPDATE-2026-11-07 -->
+> **Latest owner direction — 7 November 2026:** Read [OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md) and [asset-finance research](/Users/tumai-os/Documents/ChatGPT/Finovate/context/ASSET-FINANCE-APPLICATION-RESEARCH-2026-11-07.md) before acting on older instructions below. Jamie primarily moves stages; each person/partner has their own Contact and application details belong to the Opportunity. Existing custom objects are preserved pending mapping, not an approved mandatory target. The five-versus-eight Opportunity layout is reopened for form-led research. Joint-applicant PDF handling and launch timing remain open. Reconciliation, duplicate-trigger cleanup, temporary-tag exit rules, once-only checks and common referral intake are authorised. Use asset-finance terminology. This update takes precedence over conflicting older planning text; historical evidence remains unchanged.
+<!-- END OWNER-UPDATE-2026-11-07 -->
+
 # Finovate — Proposed-State Automation Database
 
 **The automation layer of the Finance OS proposed state.** The clear, defined source of truth for
@@ -20,6 +24,15 @@ Status: proposed — Tumai finalises. Last updated 2026-11-06 (rev 2).
 > moved under Our impact solutions; the Referrer & Seller custom-field objects are removed; a Your Forms
 > catalogue section is added.) The built data in `src/data/proposedWorkflows.ts` is authoritative; the
 > per-folder entries below predate the joiners.
+
+> **Rev 3 (7 Nov) — owner decisions reconciled.** Applied the 7 Nov owner decisions (see
+> `OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md` and `RECONCILIATION-REGISTER-2026-11-07.md`, both in
+> the shared `~/Documents/ChatGPT/Finovate/context/` folder): asset-finance terminology in proposed
+> stage/step labels; an explicit **once-only guard** on the dual-triggered Credit Guide; the
+> **referred-customer joiner** routed through the common consumer intake (dedupe + Deal reference +
+> partner attribution); a temporary-tag add/read/remove lifecycle defined; and doc-vs-data drift fixed
+> (DOB reformat, Client Care handover stage). Object model, 5-vs-8 Opportunity layout, create-vs-move
+> topology, joint-applicant/PDF and launch timing remain **open owner decisions** — register §10.
 
 ---
 
@@ -102,7 +115,7 @@ light re-engage. (Partner reactivation stays here — distinct from folder 6 con
 rebook · no-show → short rebook. *(The −10-minute SMS was cut — 3 touches, not 4.)*
 
 **Sales stage progression — `live`  (the core stage engine).** **New Opportunity → assign the deal-writer
-+ send the first consult invite** (absorbs the old "New sales opportunity intake"). Then: Fact Find →
++ send the first consult invite** (absorbs the old "New sales opportunity intake"). Then: Finance Requirements →
 info note · Quote/Proposal Sent → proposal + follow-up task · Proceeding → 3 Application + notify · Lost →
 tag + 6 Reactivation.
 
@@ -113,7 +126,7 @@ follow-up task covers it.
 
 **Application received & Credit Guide — `live`.** **Fires on the Finance Application form submission OR
 the Sales → Application move** → writes the application detail → confirms receipt (email + SMS) → sends
-the **assigned broker's Credit Guide** (NCCP) → fact-find task. *(No back-office/Ambition link is sent to
+the **assigned broker's Credit Guide** (NCCP) → application-details review task. *(No back-office/Ambition link is sent to
 the customer.)*
 
 **Document collection — `live`.** Secure document request → "chase documents" owner task → one light
@@ -132,7 +145,7 @@ Settlements · Declined/hold → care email + 6 Reactivation.
 Settlement booked → "scheduled" + −2-day check.
 
 **Settled & funded → handover — `live`.** Congratulations → mark Won with value → stamp **settlement date
-+ Finance end date** → **create the client's card in 5 Client Care (Active Client)** (closes the 4→5
++ Finance end date** → **create the client's card in 5 Client Care (General / Active Clients)** (closes the 4→5
 handoff) → commission/outcome task.
 
 **Settlement stalled watch — `draft` (phase-2).** Flags cards held beyond the window → owner task + a light
@@ -171,8 +184,8 @@ all workflows → alert owner. **The only automation that owns DND**; opt-out is
 
 **Inbound reply → notify owner — `live`.** Any inbound reply → notify the assigned owner → surface it.
 
-**DOB reformat (AU) — `live`.** `dob-reformat` tag → reformat to DD-MM-YYYY → write the **DOB (lender
-format)** field → remove the tag. (Never overwrites the standard DOB.)
+**DOB reformat (AU) — `live`.** Triggers when a Date of birth is captured or changed → reformat to
+DD-MM-YYYY → write the **DOB (lender format)** field. (Never overwrites the standard DOB; no tag dependency.)
 
 **Missed-call text-back — `draft` (phase-2).** Missed call → instant text-back + callback task.
 
@@ -191,7 +204,8 @@ round-trips (GHL is the record).
 ## Home-loan language removed (asset finance, not mortgage broking)
 `refinance` → governed asset tag · pipeline `Refinanced Away` → `Lost to Competitor / Win-Back` ·
 Client Care `Rate Watch / Repricing / Fixed Rate Expiry` → the **end-of-term upgrade** cycle ·
-field `Mortgage balance` → `Property loan balance`. Kept (correct): `product-chattel-mortgage`,
+field `Mortgage balance` → `Property loan balance` · stage `Loan Docs Issued` → `Finance Docs Issued` ·
+stage `Loan Nearing End` → `Finance Nearing End` (7 Nov). Kept (correct): `product-chattel-mortgage`,
 "Settlements" (= funding), "Credit Guide", "commission".
 
 ## Compliance (built into the design)
@@ -249,6 +263,8 @@ proposed design the client sees:
 - **BC-9 · Opt-out** may not pull contacts out of in-flight wait steps — test mid-wait.
 
 ## Open decisions for Tumai
+> **7 Nov:** the owner decisions and the full open-decisions list now live in
+> `RECONCILIATION-REGISTER-2026-11-07.md` §10 (shared context). The build-level items below are unchanged.
 1. Confirm the referral **portal / marketing-pack / training** links (Email 3 merge fields).
 2. Confirm the Ambition Cloud **lodgement contract** + whether a secure **document-upload portal** is
    needed for `3 Application`.

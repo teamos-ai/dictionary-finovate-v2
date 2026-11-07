@@ -1,3 +1,5 @@
+// OWNER DIRECTION 2026-11-07: See /Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md
+// This remains a draft: reconcile Contact/Opportunity mapping, owner-led transitions and form-led headers before provisioning.
 /* ============================================================================
  * proposedWorkflows.ts — the PROPOSED automation ecosystem (after plane),
  * authored directly on the 8-folder spine. Drives all three render surfaces on
@@ -184,13 +186,13 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
         name: "Referred customer → Lead Gen handoff (joiner)",
         status: "live",
         steps: [
-          "Partner submits a referral",
-          "Create the referred customer as a new Contact",
-          "Open a 0 Lead Gen opportunity · tag source-partner-referral",
-          "Link it back to the referring partner",
+          "Partner submits a referral (auto-stamped to the partner from their unique link)",
+          "Route into the common New-enquiry-capture intake — match or create the client's Contact (never duplicate)",
+          "Mint the Deal reference + open the 0 Lead Gen opportunity · stamp source-partner-referral",
+          "Link the deal to the referring partner (attribution kept separate from the client's own source)",
         ],
         nSteps: 4,
-        note: "The joining automation that turns a partner's referral into a live consumer lead in 0 Lead Gen — attributed to the partner for their engagement counters.",
+        note: "The joining automation that puts a partner's referral through the SAME consumer intake as every other lead (one process, deduped, Deal reference minted) — attributed to the partner for their engagement counters, without inferring the client's marketing consent from the partner.",
       },
     ],
   },
@@ -217,7 +219,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
         status: "live",
         steps: [
           "New Opportunity → send the first consult invite",
-          "Needs & Fact Find → information-gathering note",
+          "Finance Requirements → information-gathering note",
           "Quote / Proposal Sent → proposal + follow-up task",
           "Proceeding → notify + hand to the Application joiner",
           "Lost → tag + send to 6 Reactivation",
@@ -263,11 +265,11 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
           "Fires on the Finance Application form OR the Sales → Application move",
           "Write the application details to the record",
           "Confirm receipt (email + SMS)",
-          "Send the assigned broker's Credit Guide (NCCP)",
-          "Raise a fact-find task",
+          "Send the assigned broker's Credit Guide (NCCP) — once per application (guarded; no double-send on the dual trigger)",
+          "Raise an application-details review task",
         ],
         nSteps: 5,
-        note: "Ingests a completed Finance Application (or a broker-led move), writes the application data, confirms receipt and sends the compliant Credit Guide — no back-office links sent to the customer.",
+        note: "Ingests a completed Finance Application (or a broker-led move), writes the application data, confirms receipt and sends the compliant Credit Guide once per application (a sent-flag guards against the dual trigger) — no back-office links sent to the customer.",
       },
       {
         name: "Document collection",
@@ -326,7 +328,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
         name: "Settlement progression",
         status: "live",
         steps: [
-          "Loan docs issued → 'your documents are ready'",
+          "Finance docs issued → 'your documents are ready'",
           "Docs signed & returned → confirm + readiness task",
           "Settlement booked → 'settlement scheduled' + −2-day check",
         ],
@@ -352,7 +354,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
           "Congratulations (SMS + email)",
           "Mark the opportunity Won with its value",
           "Stamp the settlement date + Finance end date",
-          "Create the client's card in 5 Client Care (Active Client)",
+          "Create the client's card in 5 Client Care (General / Active Clients)",
           "Raise the commission / outcome task",
         ],
         nSteps: 5,
@@ -407,7 +409,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
           "Interested → hand to the Upgrade joiner",
         ],
         nSteps: 3,
-        note: "The asset-finance repeat-business driver — fires off the Finance end date as a loan nears its end and prompts an upgrade.",
+        note: "The asset-finance repeat-business driver — fires off the Finance end date as the finance term nears its end and prompts an upgrade.",
       },
       {
         name: "Upgrade interested → Sales handoff (joiner)",
@@ -533,12 +535,11 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
         name: "DOB reformat (AU)",
         status: "live",
         steps: [
-          "Trigger on the dob-reformat tag",
+          "Trigger when a Date of birth is captured or changed",
           "Reformat the date to DD-MM-YYYY",
           "Write it to the DOB (lender format) field",
-          "Remove the tag",
         ],
-        nSteps: 4,
+        nSteps: 3,
         note: "A tiny AU data-hygiene utility that writes a lender-ready date into a dedicated field (never the standard DOB).",
       },
       {
