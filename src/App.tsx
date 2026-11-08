@@ -17,6 +17,7 @@ import { AreaPage } from "./pages/AreaPage";
 import { CTA } from "./components/CTA";
 import { Icon } from "./components/Icon";
 import { CustomerMarquee } from "./components/CustomerMarquee";
+import { scrollToSection } from "./scrollTo";
 
 const NAV_H = 60;
 
@@ -147,7 +148,7 @@ export default function App() {
       <div className="bg-grid" aria-hidden="true" />
       <header className="nav">
         <div className="nav-in">
-          <a className="nav-context" href="#top">
+          <a className="nav-context" href="#top" onClick={(e) => scrollToSection(e, "top")}>
             <span className="nav-context-k mono">FINOVATE</span>
             <span className="nav-context-v mono">
               GoHighLevel audit · <span className="tnum">{tot.before}</span>→<span className="tnum">{tot.after}</span>
@@ -156,7 +157,7 @@ export default function App() {
 
           <nav className="nav-links" aria-label="Audit sections">
             {navAreas.map((a) => (
-              <a key={a.key} href={`#${a.key}`} className={"nav-link" + (activeId === a.key ? " active" : "")}>
+              <a key={a.key} href={`#${a.key}`} onClick={(e) => scrollToSection(e, a.key)} className={"nav-link" + (activeId === a.key ? " active" : "")}>
                 <Icon name={a.icon} size={16} />
                 <span>{a.label}</span>
               </a>
@@ -165,7 +166,7 @@ export default function App() {
 
           <div className="nav-right">
             <PlaneToggle plane={plane} setPlane={setPlaneTo} />
-            <a className="nav-logo" href="#top" aria-label="Finance OS — back to top">
+            <a className="nav-logo" href="#top" onClick={(e) => scrollToSection(e, "top")} aria-label="Finance OS — back to top">
               <img src={`${import.meta.env.BASE_URL}os-logo-square.png`} alt="Finance OS" />
             </a>
           </div>
@@ -193,7 +194,7 @@ export default function App() {
 
       <footer className="foot">
         <div className="wrap foot-in">
-          <a className="foot-logo" href="#top" aria-label="Finance OS">
+          <a className="foot-logo" href="#top" onClick={(e) => scrollToSection(e, "top")} aria-label="Finance OS">
             <img src={`${import.meta.env.BASE_URL}os-logo-square.png`} alt="Finance OS" />
           </a>
           <span className="mono">

@@ -3,6 +3,7 @@ import { createContourMap, type ContourMap } from "../map/contourMap";
 import type { Plane } from "../ecosystem";
 import { PlaneToggle } from "./PlaneToggle";
 import { Icon } from "./Icon";
+import { scrollToSection } from "../scrollTo";
 
 const CONTOUR: Record<Plane, string> = { before: "#9a9ca2", after: "#33488f" };
 // the proposed plane turns the survey paper white (blueprint), matching the page
@@ -59,7 +60,7 @@ export function Hero({ plane, setPlane }: { plane: Plane; setPlane: (p: Plane) =
         <div className="hero-actions">
           <PlaneToggle plane={plane} setPlane={setPlane} size="lg" />
         </div>
-        <a className="hero-scroll" href="#contacts" aria-label="Start the audit">
+        <a className="hero-scroll" href="#contacts" onClick={(e) => scrollToSection(e, "contacts")} aria-label="Start the audit">
           <Icon name="chevdown" size={18} />
         </a>
       </div>

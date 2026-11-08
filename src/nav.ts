@@ -1,5 +1,6 @@
 import type { ObjectKey } from "./types";
 import type { ObjKey } from "./ecosystem";
+import { PROPOSED_WF_TOTALS } from "./data/proposedWorkflows";
 
 /** The five sticky-nav areas. Each is its own page: dictionary + a GHL preview. */
 export interface Area {
@@ -77,7 +78,7 @@ export const AREAS: Area[] = [
     label: "Workflows",
     icon: "workflow",
     objectKey: "workflow",
-    eyebrow: "Workflows · 41 · 8 folders",
+    eyebrow: `Workflows · ${PROPOSED_WF_TOTALS.workflows} · ${PROPOSED_WF_TOTALS.folders} folders`,
     eyebrowBefore: "Workflows · 62 · 43 live / 19 draft",
     title: "Your",
     accentWord: "Workflows",

@@ -1118,6 +1118,9 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  /* light halo so the near-black label stays legible over dark marble art
+     (invisible on light art, a readable glow on dark patches) */
+  text-shadow: 0 1px 1px rgba(255, 255, 255, .5), 0 0 12px rgba(255, 255, 255, .62);
 }
 .gf-meta {
   font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
@@ -1125,8 +1128,12 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
   letter-spacing: .03em;
   color: var(--gf-ink-soft);
   white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, .55);
   animation: gf-roll .5s var(--gf-ease) both;
 }
+/* dark-tone folders carry light ink — flip the halo so it still separates */
+.gf-root[data-tone="dark"] .gf-title { text-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 0 12px rgba(0, 0, 0, .55); }
+.gf-root[data-tone="dark"] .gf-meta { text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
 @keyframes gf-roll {
   from { opacity: 0; translate: 0 7px; filter: blur(3px); }
   to { opacity: 1; translate: 0 0; filter: blur(0); }
