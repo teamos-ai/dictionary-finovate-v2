@@ -2,15 +2,16 @@ import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 
 /**
- * The bottom "Next step" band.
+ * The bottom "Next step" band. Renders on BOTH planes, so the walkthrough video
+ * sits at the bottom of the Current and Proposed states alike.
  *
- * Video: drop a file into public/walkthrough.mp4 and it plays here automatically.
- * On mount we HEAD-probe that URL; a real <video controls> renders only when the
- * file is actually served as video/* (so a missing file in dev — where Vite falls
- * back to index.html — doesn't show a broken player). Until the file exists the
- * client sees a tasteful, on-brand placeholder, never a developer instruction.
+ * Video: a hosted MP4 on the client's own GoHighLevel media CDN (CORS is open on
+ * that host). On mount we HEAD-probe it; a real <video controls> renders only
+ * when the URL actually serves video/*, so if the file is ever moved or removed
+ * the client sees a tasteful, on-brand placeholder rather than a broken player.
  */
-const VIDEO_SRC = `${import.meta.env.BASE_URL}walkthrough.mp4`;
+const VIDEO_SRC =
+  "https://assets.cdn.filesafe.space/57W9ltFCBIBlNN0sUCZO/media/6af0f94caf2d4b8b2ffef77e.mp4";
 
 export function CTA() {
   const [hasVideo, setHasVideo] = useState(false);
@@ -75,7 +76,7 @@ export function CTA() {
             </div>
           )}
           <figcaption className="video-cap mono">
-            Your 2-minute Finance OS build walkthrough.
+            Your Finance OS build walkthrough.
           </figcaption>
         </figure>
       </div>
