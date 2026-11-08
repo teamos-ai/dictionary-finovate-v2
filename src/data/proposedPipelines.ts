@@ -52,17 +52,22 @@ export const PROPOSED_PIPELINES: ProposedPipeline[] = [
     ],
   },
   {
+    /* 1 Referrals — Leah's EIGHT approved partner-onboarding stages (owner, 8 Nov
+     * 2026: PARTNER-DECISIONS-2026-11-08.md). "05 Under Review" is the explicit
+     * human-check gate (Leah OR Jamie — not dual) before activation; welcome
+     * follows approval, never precedes it. Post-activation engagement lives in the
+     * Engagement Status field + partner tags, not in extra stages. */
     id: "pp-1-referrals",
     name: "1 Referrals 🤝",
     stages: [
-      { name: "Broker Registered 📝", color: B1 },
-      { name: "Welcome & Onboarding 👋", color: B2 },
-      { name: "Agreement & Documents ✍️", color: B5 },
-      { name: "Activated 🟢", color: OK },
-      { name: "Awaiting First Referral ⏳", color: AM },
-      { name: "Referral Submitted 📨", color: B4 },
-      { name: "Engaged Partner 🔁", color: OK2 },
-      { name: "Dormant Partner 💤", color: GR },
+      { name: "01 New Enquiry 🙋", color: B1 },
+      { name: "02 Contacted / Interested 💬", color: B2 },
+      { name: "03 Application Received 📝", color: B5 },
+      { name: "04 Documents Outstanding ⏳", color: AM },
+      { name: "05 Under Review 🔍", color: B4 },
+      { name: "06 Approved / Activation 🟢", color: OK },
+      { name: "07 Active Referrer 🤝", color: OK2 },
+      { name: "08 On Hold / Declined ⛔", color: RD },
     ],
   },
   {

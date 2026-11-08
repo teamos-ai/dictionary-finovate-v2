@@ -3,12 +3,15 @@
 // still a proposal pending the application-ingestion mini-audit + Tumai's field-level sign-off.
 /* ============================================================================
  * proposedCustomFields.ts — the PROPOSED governed custom-field ecosystem (after
- * plane), as shown in the audit dictionary. TWO objects receive NEW fields here:
+ * plane), as shown in the audit dictionary. THREE objects receive NEW fields here:
  *   • Contact      — the six-section contact model (the person).
  *   • Opportunity  — the deal spine: Purpose · Asset Purchase · Applicants ·
  *                    Employment & Income · Expenses · Assets · Liabilities ·
  *                    Deal & Status; where the two forms (Finance Enquiry,
  *                    Finance Application) surface their summary.
+ *   • Referrer     — the broker partner: identity, the status-tracked 8-item
+ *                    onboarding checklist, the §4 architecture fields and
+ *                    attribution/commission status (Leah's blueprint).
  *
  * NOTE (owner decisions, 8 Nov 2026): the EIGHT Opportunity headers above are the
  * APPROVED spine (supersedes the earlier five-header draft and the 5-vs-8 open
@@ -18,9 +21,10 @@
  * authoritative financial store. This is the client-facing dictionary, not the
  * full build manifest. The exact FIELDS within each header are still a proposal
  * pending the application-ingestion mini-audit — do not treat this ~82-field draft
- * as complete. A partner/Referrer record (broker identity · onboarding · the
- * 8-item checklist · engagement · commission) is still to be modelled — see the
- * audit. Types are GHL field types; Tumai finalises the exact fields, mappings, routing.
+ * as complete. The partner/Referrer record (broker identity · onboarding · the
+ * status-tracked 8-item checklist · engagement · commission attribution) is now
+ * modelled below as the THIRD object (owner decisions, PARTNER-DECISIONS-2026-11-08).
+ * Types are GHL field types; Tumai finalises the exact fields, mappings, routing.
  * ========================================================================== */
 import type { Item } from "../types";
 
@@ -247,6 +251,74 @@ export const PROPOSED_CUSTOM_FIELD_OBJECTS: PObject[] = [
           { name: "Commission", type: "Currency" },
           { name: "Financials verified", type: "Checkbox" },
           { name: "Verified by", type: "Text" },
+        ],
+      },
+    ],
+  },
+  {
+    /* Referrer (broker partner) — the authoritative partner record modelled per
+     * Leah's blueprint + PARTNER-DECISIONS-2026-11-08.md. Closes the audit gap:
+     * the 8-item onboarding checklist is STATUS-tracked (Missing/Received/
+     * Verified/Rejected per item) and the §4 architecture fields are dedicated to
+     * the partner (never the consumer loan fields). Commission terms stay owner-
+     * owned (Jamie/Leah); only attribution + a traceable status are modelled. */
+    id: "referrer",
+    label: "Referrer",
+    icon: "contact",
+    folders: [
+      {
+        folder: "Partner Identity",
+        fields: [
+          { name: "Legal full name", type: "Text" },
+          { name: "Business / trading name", type: "Text" },
+          { name: "ABN", type: "Text" },
+          { name: "Business address", type: "Text" },
+          { name: "Aggregator", type: "Dropdown" },
+          { name: "ACL / credit-rep type", type: "Dropdown" },
+          { name: "ACL / credit-rep number", type: "Text" },
+          { name: "Business logo", type: "File upload" },
+        ],
+      },
+      {
+        folder: "Onboarding Status",
+        fields: [
+          { name: "Relationship type", type: "Dropdown" },
+          { name: "Broker journey type", type: "Dropdown" },
+          { name: "Onboarding status", type: "Dropdown" },
+          { name: "Approval status", type: "Dropdown" },
+          { name: "Engagement status", type: "Dropdown" },
+          { name: "Assigned relationship manager", type: "Dropdown" },
+          { name: "Registration source", type: "Dropdown" },
+          { name: "Approved by", type: "Text" },
+          { name: "Approval date", type: "Date" },
+        ],
+      },
+      {
+        folder: "Onboarding Checklist",
+        fields: [
+          { name: "Broker application — status", type: "Dropdown" },
+          { name: "Legal & business name — status", type: "Dropdown" },
+          { name: "ABN — status", type: "Dropdown" },
+          { name: "Business address — status", type: "Dropdown" },
+          { name: "Aggregator details — status", type: "Dropdown" },
+          { name: "Bank statement (header only) — status", type: "Dropdown" },
+          { name: "ACL / credit-rep — status", type: "Dropdown" },
+          { name: "Business logo — status", type: "Dropdown" },
+          { name: "Checklist reviewer", type: "Text" },
+          { name: "Last review date", type: "Date" },
+          { name: "Rejection reason", type: "Multi-line" },
+          { name: "Secure upload reference", type: "Text" },
+        ],
+      },
+      {
+        folder: "Engagement & Commission",
+        fields: [
+          { name: "First referral date", type: "Date" },
+          { name: "Last referral date", type: "Date" },
+          { name: "Referrals submitted", type: "Number" },
+          { name: "First-referral nurture stage", type: "Dropdown" },
+          { name: "Commission attribution (deal ref)", type: "Text" },
+          { name: "Commission status", type: "Dropdown" },
         ],
       },
     ],

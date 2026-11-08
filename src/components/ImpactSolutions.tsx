@@ -42,6 +42,13 @@ const SOLUTIONS: Solution[] = [
     post: " are built in GoHighLevel and add to the same opportunity.",
   },
   {
+    pre: "Manage your",
+    chip: "referral partner journey end to end",
+    post: ", from enquiry and approval to referrals and ongoing support.",
+    detail:
+      "Leah's eight onboarding stages — New Enquiry → Contacted → Application Received → Documents Outstanding → Under Review → Approved/Activation → Active Referrer → On Hold/Declined — run on WF-01→07: enquiry capture, application + 8-item checklist, document chase, human review (Leah or Jamie), welcome, activation and first-referral nurture.",
+  },
+  {
     pre: "See the",
     chip: "application at a glance",
     post: " in each opportunity.",
