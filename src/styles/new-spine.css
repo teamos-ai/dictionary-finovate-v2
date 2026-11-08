@@ -44,8 +44,8 @@
 /* the ledger — a calm reading column inside the card */
 .spn {
   --spn-node: 44px;
-  --spn-gap: clamp(18px, 2.4vw, 28px);
-  --spn-gap-aside: clamp(30px, 4vw, 46px);
+  --spn-gap: clamp(26px, 3vw, 38px);
+  --spn-gap-aside: clamp(40px, 5vw, 56px);
   --spn-rail: color-mix(in oklab, var(--accent) 40%, var(--paper));
 
   position: relative;
@@ -113,7 +113,9 @@
 /* the copy — always visible; title (display) + description (mono, muted) */
 .spn-copy {
   min-width: 0;
-  padding: 1px 12px 6px;
+  /* generous padding so the hover tint reads as a roomy, deliberate panel
+     rather than a box clipped to the text */
+  padding: 10px 16px 12px;
   border-radius: var(--r-md);
   transition: background var(--dur-fast) var(--ease-out);
 }
@@ -134,6 +136,9 @@
 }
 .spn-blurb {
   margin: 0;
+  /* reserve two lines so every row is the same height — the dots then sit at
+     an even vertical rhythm regardless of how long each blurb wraps */
+  min-height: 3.1em;
   max-width: 54ch;
   font-family: var(--font-mono);
   font-size: 14px;
