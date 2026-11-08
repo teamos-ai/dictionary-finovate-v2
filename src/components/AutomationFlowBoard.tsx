@@ -171,7 +171,11 @@ function buildGraph(
     });
     edges.push(edge("hub", fid));
     if (!fopen) continue;
-    f.workflows.forEach((w, wi) => {
+    // Add workflows in reverse index order too (same reason as the folders
+    // above), so the LR layout reads top→bottom in array order: WF-01 at the
+    // top down to the last workflow / joiner at the bottom.
+    for (let wi = f.workflows.length - 1; wi >= 0; wi--) {
+      const w = f.workflows[wi];
       const key = `${fi}-${wi}`;
       const aid = `a-${key}`;
       const hasSteps = w.nSteps > 0;
@@ -181,7 +185,7 @@ function buildGraph(
         data: { name: w.name, status: w.status, nSteps: w.nSteps, note: w.note, key, open: aopen, hasSteps, proposed, w: AUTO_W, h: aopen ? DIMS.autoOpen : DIMS.autoClosed } as AutoData,
       });
       edges.push(edge(fid, aid));
-      if (!aopen) return;
+      if (!aopen) continue;
       let prev = aid;
       w.steps.forEach((s, si) => {
         const sid = `s-${key}-${si}`;
@@ -195,7 +199,7 @@ function buildGraph(
         nodes.push({ id: sid, type: "step", position: { x: 0, y: 0 }, data: { index: 0, label: `${more} more steps`, more: true, ...DIMS.step } as StepData });
         edges.push(edge(prev, sid));
       }
-    });
+    }
   }
   return laidOut(nodes, edges);
 }
