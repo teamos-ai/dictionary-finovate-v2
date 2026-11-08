@@ -45,7 +45,7 @@ const SOLUTIONS: Solution[] = [
     pre: "See the",
     chip: "application at a glance",
     post: " in each opportunity.",
-    detail: "Purpose · Asset Purchase · Employment & Income · Assets & Liabilities · Expenses.",
+    detail: "Purpose · Asset Purchase · Applicants · Employment & Income · Expenses · Assets · Liabilities · Deal & Status.",
   },
   {
     pre: "A governed",

@@ -1,8 +1,25 @@
+> **Latest owner decisions — 8 November 2026:** Read [OWNER-DECISIONS-AND-FORM-AUDIT-2026-11-08.md](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-FORM-AUDIT-2026-11-08.md). Eight Opportunity headers are now approved. Financial snapshots belong on the Opportunity. Build the entire agreed ecosystem, then activate automation progressively. Second-applicant invitations go directly to their own email/mobile supplied by applicant 1. Co-applicants are not referrals and earn no referral reward; payments are restricted to officially enrolled partners. Form/PDF feasibility remains to be verified. Earlier five-header and deferred-build instructions are superseded.
+
 <!-- OWNER-UPDATE-2026-11-07 -->
 > **Latest owner direction — 7 November 2026:** Read [OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md) and [asset-finance research](/Users/tumai-os/Documents/ChatGPT/Finovate/context/ASSET-FINANCE-APPLICATION-RESEARCH-2026-11-07.md) before acting on older instructions below. Jamie primarily moves stages; each person/partner has their own Contact and application details belong to the Opportunity. Existing custom objects are preserved pending mapping, not an approved mandatory target. The five-versus-eight Opportunity layout is reopened for form-led research. Joint-applicant PDF handling and launch timing remain open. Reconciliation, duplicate-trigger cleanup, temporary-tag exit rules, once-only checks and common referral intake are authorised. Use asset-finance terminology. This update takes precedence over conflicting older planning text; historical evidence remains unchanged.
 <!-- END OWNER-UPDATE-2026-11-07 -->
 
 # Progress
+
+## 2026-11-08 (8 Nov owner decisions actioned + application-ingestion mini-audit)
+Executed the 8 Nov owner decisions (`OWNER-DECISIONS-AND-FORM-AUDIT-2026-11-08.md`).
+- **8 Opportunity headers blessed.** `proposedCustomFields.ts` already carried the exact 8 approved headers (82 fields), built
+  ahead of sign-off; reconciled its stale "approved spine is 5 headers / awaits sign-off" comment to the 8-Nov approval + re-
+  described Applicant/Application as retained-pending-mapping (NOT the authoritative financial store, owner §2).
+- **`ImpactSolutions.tsx` row 4** chevron 5→8 headers. **Verified live** (Proposed plane: Opportunity tab = 8 folders / 82
+  fields; chevron shows 8). `tsc` + console clean; Current/`before` plane untouched. NO opportunity fields added/removed.
+- **Deliverable:** ran a 6-agent application-ingestion mini-audit (4 parallel reviews → reconcile → adversarial challenge; 0
+  errors) → `~/Documents/ChatGPT/Finovate/context/MINI-AUDIT-APPLICATION-INGESTION.md` (field→8-header register, 2nd-applicant
+  GHL feasibility, 41-automation readiness ladder, sandbox checks, open owner questions). Challenge corrected 7 claims (PDF
+  *send* is sandbox-required not verified; Applicant object is NOT the authoritative store; Additional-Contacts needs live-GHL
+  confirm). PDF *generate+save* confirmed via a live fetch of GHL article 155000008303.
+- Codex's 8-Nov owner-direction banner (CLAUDE.md + 3 memory files + docs/proposed-state-automations.md) preserved; to be
+  committed with this pass. **Nothing committed/pushed yet — await Tumai's OK** (push auto-deploys).
 
 ## 2026-11-07 (Owner decisions reconciled — audit completion pass)
 Executed the 7 Nov owner decisions (OWNER-DECISIONS-AND-RECONCILIATION + ASSET-FINANCE-APPLICATION-RESEARCH).

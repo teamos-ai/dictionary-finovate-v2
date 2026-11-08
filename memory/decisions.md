@@ -1,9 +1,21 @@
+> **Pipeline discussion note — 8 November 2026:** Sales and Application may be combined and shortened after Jamie reviews his actual customer journey. Existing stages are the expanded reference option, not final operating requirements. No merge or renumbering is approved yet. Application timing, cross-pipeline card movement and joint-applicant lodgement readiness await the client conversation. See [latest owner handoff](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-FORM-AUDIT-2026-11-08.md).
+
+> **Latest owner decisions — 8 November 2026:** Read [OWNER-DECISIONS-AND-FORM-AUDIT-2026-11-08.md](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-FORM-AUDIT-2026-11-08.md). Eight Opportunity headers are now approved. Financial snapshots belong on the Opportunity. Build the entire agreed ecosystem, then activate automation progressively. Second-applicant invitations go directly to their own email/mobile supplied by applicant 1. Co-applicants are not referrals and earn no referral reward; payments are restricted to officially enrolled partners. Form/PDF feasibility remains to be verified. Earlier five-header and deferred-build instructions are superseded.
+
 <!-- OWNER-UPDATE-2026-11-07 -->
 > **Latest owner direction — 7 November 2026:** Read [OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md) and [asset-finance research](/Users/tumai-os/Documents/ChatGPT/Finovate/context/ASSET-FINANCE-APPLICATION-RESEARCH-2026-11-07.md) before acting on older instructions below. Jamie primarily moves stages; each person/partner has their own Contact and application details belong to the Opportunity. Existing custom objects are preserved pending mapping, not an approved mandatory target. The five-versus-eight Opportunity layout is reopened for form-led research. Joint-applicant PDF handling and launch timing remain open. Reconciliation, duplicate-trigger cleanup, temporary-tag exit rules, once-only checks and common referral intake are authorised. Use asset-finance terminology. This update takes precedence over conflicting older planning text; historical evidence remains unchanged.
 <!-- END OWNER-UPDATE-2026-11-07 -->
 
 # Decisions (don't re-litigate)
 
+- **[8 Nov 2026] Eight Opportunity headers APPROVED** (Purpose · Asset Purchase · Applicants · Employment & Income · Expenses ·
+  Assets · Liabilities · Deal & Status = 82 fields) — supersedes the 5-header draft + the 5-vs-8 question. Financial data is an
+  **Opportunity-level snapshot** (Applicant/Application objects retained *pending mapping*, NOT the authoritative store — owner §2).
+  **Build the whole ecosystem, then activate automations progressively** (built → tested → approved-for-activation → active).
+  **Second applicant = co-applicant** (direct invite to their own email/mobile), not a referral — no attribution/commission.
+  **Pipelines NOT final** — Sales/Application may merge (awaiting Jamie); no merge/rename/renumber yet. *Why:* owner's
+  `OWNER-DECISIONS-AND-FORM-AUDIT-2026-11-08.md`. Fields WITHIN the 8 headers are proposals pending the mini-audit, not approved —
+  see `~/Documents/ChatGPT/Finovate/context/MINI-AUDIT-APPLICATION-INGESTION.md`.
 - **North Star = decision artefact** (not reference tool). *Why:* the new brief ("clients make
   decisions during the audit") resolves the old repo's unresolved "reference vs sales" tension;
   that ambiguity is what caused the churn. Locked with Tumai 2026-11-04.

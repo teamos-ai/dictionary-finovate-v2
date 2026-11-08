@@ -1,8 +1,24 @@
+> **Partner blueprint plan — 8 November 2026:** [Claude execution plan](/Users/tumai-os/Documents/ChatGPT/Finovate/context/CLAUDE-PARTNER-BLUEPRINT-IMPLEMENTATION-PLAN-2026-11-08.md) covers Leah’s complete blueprint plus the owner’s partner intake, human approval, Contact fields, tags, dynamic Smart Lists, deal attribution/commission tracking and current missing-item reminders. Plan prepared for owner review and subsequent Claude kickoff; no implementation or activation is claimed.
+
+> **Pipeline discussion note — 8 November 2026:** Sales and Application may be combined and shortened after Jamie reviews his actual customer journey. Existing stages are the expanded reference option, not final operating requirements. No merge or renumbering is approved yet. Application timing, cross-pipeline card movement and joint-applicant lodgement readiness await the client conversation. See [latest owner handoff](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-FORM-AUDIT-2026-11-08.md).
+
+> **Latest owner decisions — 8 November 2026:** Read [OWNER-DECISIONS-AND-FORM-AUDIT-2026-11-08.md](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-FORM-AUDIT-2026-11-08.md). Eight Opportunity headers are now approved. Financial snapshots belong on the Opportunity. Build the entire agreed ecosystem, then activate automation progressively. Second-applicant invitations go directly to their own email/mobile supplied by applicant 1. Co-applicants are not referrals and earn no referral reward; payments are restricted to officially enrolled partners. Form/PDF feasibility remains to be verified. Earlier five-header and deferred-build instructions are superseded.
+
 <!-- OWNER-UPDATE-2026-11-07 -->
 > **Latest owner direction — 7 November 2026:** Read [OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md) and [asset-finance research](/Users/tumai-os/Documents/ChatGPT/Finovate/context/ASSET-FINANCE-APPLICATION-RESEARCH-2026-11-07.md) before acting on older instructions below. Jamie primarily moves stages; each person/partner has their own Contact and application details belong to the Opportunity. Existing custom objects are preserved pending mapping, not an approved mandatory target. The five-versus-eight Opportunity layout is reopened for form-led research. Joint-applicant PDF handling and launch timing remain open. Reconciliation, duplicate-trigger cleanup, temporary-tag exit rules, once-only checks and common referral intake are authorised. Use asset-finance terminology. This update takes precedence over conflicting older planning text; historical evidence remains unchanged.
 <!-- END OWNER-UPDATE-2026-11-07 -->
 
 # Next Actions (read first to resume)
+
+**▶ 8 NOV — OWNER DECISIONS ACTIONED + MINI-AUDIT DELIVERED (this session):** 8 Opportunity headers approved → blessed in
+`proposedCustomFields.ts` (already had them, 82 fields) + `ImpactSolutions.tsx` row 4 chevron 5→8; verified live, tsc/console
+clean, Current plane untouched. Delivered `~/Documents/ChatGPT/Finovate/context/MINI-AUDIT-APPLICATION-INGESTION.md` (field→8-
+header register, 2nd-applicant feasibility, 41-automation readiness, sandbox checks, §8 open owner questions). **Next:** (a)
+commit+push this pass + the 8-Nov banner on Tumai's OK (push auto-deploys); (b) Tumai resolves the §8 open owner questions
+(per-applicant financials on Opportunity vs linked object; household-vs-per-applicant expenses + HEM home; 3rd-applicant /
+guarantor / director model; PDF save+send recipient; the Sales/Application pipeline-merge that gates transition automations +
+folder numbering); (c) field-level recommendations in the mini-audit are proposals — apply only on his sign-off. Do NOT
+merge/renumber pipelines; do NOT change the Current/`before` plane.
 
 **State:** Round 8 polish + #3 resolution + booking link are BUILT + tsc-clean + **fresh-tab verified both planes (clean
 console)** + **PUSHED + DEPLOYED** — latest **`d7dfc92`**, live at **https://dictionary-finovate-v2.vercel.app**. `npm run dev` → :5297.

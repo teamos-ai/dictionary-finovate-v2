@@ -1,3 +1,5 @@
+> **Latest owner decisions — 8 November 2026:** Read [OWNER-DECISIONS-AND-FORM-AUDIT-2026-11-08.md](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-FORM-AUDIT-2026-11-08.md). Eight Opportunity headers are now approved. Financial snapshots belong on the Opportunity. Build the entire agreed ecosystem, then activate automation progressively. Second-applicant invitations go directly to their own email/mobile supplied by applicant 1. Co-applicants are not referrals and earn no referral reward; payments are restricted to officially enrolled partners. Form/PDF feasibility remains to be verified. Earlier five-header and deferred-build instructions are superseded.
+
 <!-- OWNER-UPDATE-2026-11-07 -->
 > **Latest owner direction — 7 November 2026:** Read [OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md](/Users/tumai-os/Documents/ChatGPT/Finovate/context/OWNER-DECISIONS-AND-RECONCILIATION-2026-11-07.md) and [asset-finance research](/Users/tumai-os/Documents/ChatGPT/Finovate/context/ASSET-FINANCE-APPLICATION-RESEARCH-2026-11-07.md) before acting on older instructions below. Jamie primarily moves stages; each person/partner has their own Contact and application details belong to the Opportunity. Existing custom objects are preserved pending mapping, not an approved mandatory target. The five-versus-eight Opportunity layout is reopened for form-led research. Joint-applicant PDF handling and launch timing remain open. Reconciliation, duplicate-trigger cleanup, temporary-tag exit rules, once-only checks and common referral intake are authorised. Use asset-finance terminology. This update takes precedence over conflicting older planning text; historical evidence remains unchanged.
 <!-- END OWNER-UPDATE-2026-11-07 -->
@@ -309,6 +311,8 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   5 Client Care & Advocacy · 6 Reactivation (+99 Other for automations). Two forms (Finance Enquiry / Finance Application) feed one
   opportunity. Opportunity: Purpose · Asset Purchase · Employment & Income · Assets & Liabilities · Expenses. Contact: Contact ·
   Referrer · Engagement Score · Reviews · General Info · Additional Info. GHL = source of truth; apps lodged via Ambition.
+  **(8 Nov update — Opportunity spine is now the 8 APPROVED headers: Purpose · Asset Purchase · Applicants · Employment &
+  Income · Expenses · Assets · Liabilities · Deal & Status = 82 fields; financial data is an Opportunity-level snapshot.)**
 - **▶ Next step (await Tumai):** bring in the real proposed DATA — iterate the ProposedBoard dashboard; detailed pipeline stages,
   fields and opportunity/contact detail per the approved spine. Spine/forms/opportunity NAMES are decided; stages/mappings remain open.
 - **Don't:** push/deploy without Tumai's OK; **change the CURRENT/`before` plane** (now the frozen approved baseline); edit the
@@ -335,5 +339,15 @@ One app, three variations, switched by a segmented control + hash route (`#/spli
   untouched** (YourForms is gated `plane==="after"`). vercel.json `rewrites` serve the static `/forms/*` files before the SPA fallback.
   **To refresh the forms:** in `../finovate-forms` run `npx vite build --base=/forms/`, then copy its `dist/` into `public/forms/`.
   tsc + prod build clean; verified in-browser both planes — the embedded form is genuinely interactive (steps + CL-01 conditional live).
-- **Last updated:** 2026-11-06 by Claude — Your Forms cards now embed the live interactive forms (iframe → vendored `public/forms/`
-  build of finovate-forms; keyed by card). tsc + build clean; verified both planes. Committed locally; push/deploy pending Tumai's OK.
+- **▶ 8 NOV — owner decisions actioned (this session):** the 8 approved Opportunity headers (Purpose · Asset Purchase · Applicants
+  · Employment & Income · Expenses · Assets · Liabilities · Deal & Status = 82 fields) were already in `proposedCustomFields.ts` —
+  blessed the stale comment + reconciled `ImpactSolutions.tsx` row 4 (5→8 headers); verified live (Opportunity tab = 8 folders /
+  82 fields), tsc/console clean, Current plane untouched. Ran a 6-agent application-ingestion **mini-audit** →
+  `~/Documents/ChatGPT/Finovate/context/MINI-AUDIT-APPLICATION-INGESTION.md` (field→8-header register, 2nd-applicant GHL
+  feasibility, 41-automation readiness, sandbox checks, §8 open owner questions). Financial snapshot lives on the Opportunity
+  (objects retained *pending mapping*, not authoritative). **Build everything, activate progressively. Co-applicant ≠ referral.
+  Pipelines NOT final** — no merge/renumber yet (Sales/Application merge awaits Jamie). NO opportunity fields added/removed
+  (field changes are proposals). 8-Nov banner preserved. **Nothing pushed — await Tumai's OK.**
+- **Last updated:** 2026-11-08 by Claude — 8-Nov owner decisions actioned: 8 Opportunity headers blessed in code +
+  ImpactSolutions row 4 (5→8), verified live; application-ingestion mini-audit delivered to the context folder. tsc/console
+  clean, Current plane untouched. **commit/push/deploy pending Tumai's OK.**
