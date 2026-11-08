@@ -17,14 +17,14 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 type SpineStep = { n: string; title: string; short: string; emoji: string; blurb: string };
 
 const SPINE: SpineStep[] = [
-  { n: "0",  title: "Lead Gen & Qualify",      short: "Lead Gen",     emoji: "🧲", blurb: "Capture every enquiry and qualify it before it reaches sales." },
-  { n: "1",  title: "Referrals",               short: "Referrals",    emoji: "🤝", blurb: "Onboard referral partners and keep their deals flowing." },
-  { n: "2",  title: "Sales",                   short: "Sales",        emoji: "💬", blurb: "Turn qualified leads into deals ready to apply." },
-  { n: "3",  title: "Application",             short: "Application",  emoji: "📝", blurb: "Collect the documents, package the deal and lodge it." },
-  { n: "4",  title: "Settlements",            short: "Settlements",  emoji: "💰", blurb: "Move approved deals through to funded and settled." },
-  { n: "5",  title: "Client Care & Advocacy",  short: "Client Care",  emoji: "🌟", blurb: "Look after settled clients and turn them into advocates." },
-  { n: "6",  title: "Reactivation",           short: "Reactivation", emoji: "🔄", blurb: "Re-engage past clients and dormant enquiries." },
-  { n: "99", title: "Other",                  short: "Other",        emoji: "⚙️", blurb: "Shared automations: data sync, unsubscribes and housekeeping." },
+  { n: "0",  title: "Lead Gen & Qualify",      short: "Lead Gen",     emoji: "", blurb: "Capture every enquiry and qualify it before it reaches sales." },
+  { n: "1",  title: "Referrals",               short: "Referrals",    emoji: "", blurb: "Onboard referral partners and keep their deals flowing." },
+  { n: "2",  title: "Sales",                   short: "Sales",        emoji: "", blurb: "Turn qualified leads into deals ready to apply." },
+  { n: "3",  title: "Application",             short: "Application",  emoji: "", blurb: "Collect the documents, package the deal and lodge it." },
+  { n: "4",  title: "Settlements",            short: "Settlements",  emoji: "", blurb: "Move approved deals through to funded and settled." },
+  { n: "5",  title: "Client Care & Advocacy",  short: "Client Care",  emoji: "", blurb: "Look after settled clients and turn them into advocates." },
+  { n: "6",  title: "Reactivation",           short: "Reactivation", emoji: "", blurb: "Re-engage past clients and dormant enquiries." },
+  { n: "99", title: "Other",                  short: "Other",        emoji: "", blurb: "Shared automations: data sync, unsubscribes and housekeeping." },
 ];
 
 /* the single authored moment: the spine assembles top-to-bottom, once, on scroll-in.
@@ -96,10 +96,7 @@ export function NewSpine() {
                     {isAside && (
                       <p className="spn-aside-k mono">Shared · runs across every stage</p>
                     )}
-                    <h3 className="spn-title">
-                      <span className="spn-emoji" aria-hidden="true">{s.emoji}</span>
-                      {s.title}
-                    </h3>
+                    <h3 className="spn-title">{s.title}</h3>
                     <p className="spn-blurb">{s.blurb}</p>
                   </div>
                 </motion.li>

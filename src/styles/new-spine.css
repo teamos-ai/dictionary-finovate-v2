@@ -129,11 +129,7 @@
   color: var(--ink);
   text-wrap: balance;
 }
-.spn-emoji {
-  margin-right: 9px;
-  font-size: 0.9em;
-  line-height: 1;
-}
+/* (the per-step emoji was removed — the numbered circle + title carry the row) */
 .spn-blurb {
   margin: 0;
   /* reserve two lines so every row is the same height — the dots then sit at

@@ -18,7 +18,7 @@ import type { CurrentWfFolder } from "./currentWorkflows";
 
 export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
   {
-    folder: "0 Lead Gen & Qualify 🧲",
+    folder: "0 Lead Gen & Qualify",
     live: 5,
     draft: 0,
     workflows: [
@@ -89,7 +89,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
     ],
   },
   {
-    folder: "1 Referrals 🤝",
+    folder: "1 Referrals",
     live: 9,
     draft: 0,
     workflows: [
@@ -210,7 +210,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
     ],
   },
   {
-    folder: "2 Sales 💬",
+    folder: "2 Sales",
     live: 4,
     draft: 0,
     workflows: [
@@ -267,7 +267,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
     ],
   },
   {
-    folder: "3 Application 📝",
+    folder: "3 Application",
     live: 5,
     draft: 0,
     workflows: [
@@ -333,7 +333,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
     ],
   },
   {
-    folder: "4 Settlements 💰",
+    folder: "4 Settlements",
     live: 4,
     draft: 0,
     workflows: [
@@ -387,7 +387,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
     ],
   },
   {
-    folder: "5 Client Care & Advocacy 🌟",
+    folder: "5 Client Care & Advocacy",
     live: 6,
     draft: 0,
     workflows: [
@@ -463,7 +463,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
     ],
   },
   {
-    folder: "6 Reactivation 🔄",
+    folder: "6 Reactivation",
     live: 3,
     draft: 0,
     workflows: [
@@ -505,7 +505,7 @@ export const PROPOSED_WORKFLOWS: CurrentWfFolder[] = [
     ],
   },
   {
-    folder: "99 Other ⚙️",
+    folder: "99 Other",
     live: 6,
     draft: 0,
     workflows: [
