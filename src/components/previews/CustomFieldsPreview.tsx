@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { Library, Item } from "../../types";
 import { type Plane, itemsOnPlane, byObject } from "../../ecosystem";
 import { Icon } from "../Icon";
-import { PROPOSED_CUSTOM_FIELD_OBJECTS } from "../../data/proposedCustomFields";
+import { PROPOSED_CUSTOM_FIELD_OBJECTS, isCustomField } from "../../data/proposedCustomFields";
 
 /* ============================================================================
  * CustomFieldsPreview — the GoHighLevel "Custom fields" settings screen.
@@ -49,16 +49,17 @@ function ProposedCustomFields() {
   const [tab, setTab] = useState("contact");
   const [openFolders, setOpenFolders] = useState<Record<string, boolean>>({});
 
+  const customCount = (fields: { type: string }[]) => fields.filter(isCustomField).length;
   const folderCount = (id: string) =>
     id === "all"
-      ? objects.reduce((n, o) => n + o.folders.reduce((m, f) => m + f.fields.length, 0), 0)
-      : (objects.find((o) => o.id === id)?.folders.reduce((m, f) => m + f.fields.length, 0) ?? 0);
+      ? objects.reduce((n, o) => n + o.folders.reduce((m, f) => m + customCount(f.fields), 0), 0)
+      : (objects.find((o) => o.id === id)?.folders.reduce((m, f) => m + customCount(f.fields), 0) ?? 0);
 
   const shownFolders = useMemo(() => {
     if (tab === "all") return objects.flatMap((o) => o.folders);
     return objects.find((o) => o.id === tab)?.folders ?? [];
   }, [tab, objects]);
-  const total = shownFolders.reduce((n, f) => n + f.fields.length, 0);
+  const total = shownFolders.reduce((n, f) => n + customCount(f.fields), 0);
 
   return (
     <div className="cfp">
@@ -97,13 +98,16 @@ function ProposedCustomFields() {
                 onClick={() => setOpenFolders((o) => ({ ...o, [g.folder]: !fOpen }))}
               >
                 <Icon name="book" size={13} />
-                <span className="cfp-folder-name">{g.folder}</span>
-                <span className="cfp-folder-n tnum">{g.fields.length}</span>
+                <span className={"cfp-folder-name" + (g.shownAs ? " has-shown" : "")}>
+                  <span>{g.folder}</span>
+                  {g.shownAs ? <span className="cfp-folder-shown">{g.shownAs}</span> : null}
+                </span>
+                <span className="cfp-folder-n tnum">{customCount(g.fields)}</span>
                 <Icon name="chevdown" size={14} className={"cfp-folder-caret" + (fOpen ? " open" : "")} />
               </button>
               {fOpen && (
                 <div className="cfp-fields">
-                  {g.fields.map((fl) => (
+                  {g.fields.filter(isCustomField).map((fl) => (
                     <div key={fl.name} className="cfp-field">
                       <span className="cfp-field-name">{fl.name}</span>
                       <span className="cfp-field-type">{fl.type}</span>

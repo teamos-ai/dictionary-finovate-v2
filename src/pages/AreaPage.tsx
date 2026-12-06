@@ -99,7 +99,7 @@ export function AreaPage({
       <DictionaryDrawer items={contactDict} label="Contact fields" newCount={0} />
     ) : isContact && plane === "after" ? (
       /* Proposed contacts: the SAME fq card-index drawer as every other area (so it
-       * matches the page theme + the preview height) — the six-section fields, each
+       * matches the page theme + the preview height) — the eight-section fields, each
        * card tagged by its section with its plain-English definition as the note. */
       <DictionaryDrawer items={PROPOSED_CONTACT_DICT_ITEMS} label="Contact fields" newCount={0} />
     ) : isTag && plane === "after" ? (

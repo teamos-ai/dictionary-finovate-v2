@@ -14,6 +14,12 @@ import { Icon } from "./Icon";
 // All folders collapsed on load — the viewer expands each one manually.
 const OPEN_BY_DEFAULT = new Set<string>();
 
+/** Proposed Financial Overview carries a heading the Current record never sets. */
+function folderCaption(folder: { name: string }): string | undefined {
+  const caption = (folder as { caption?: unknown }).caption;
+  return typeof caption === "string" && caption.trim() !== "" ? caption : undefined;
+}
+
 export function ContactRecordGHL({ record = CONTACT_RECORD }: { record?: GhlContact } = {}) {
   const c = record;
   const base = import.meta.env.BASE_URL;
@@ -67,6 +73,7 @@ export function ContactRecordGHL({ record = CONTACT_RECORD }: { record?: GhlCont
         {c.folders.map((f) => {
           const isOpen = open[f.name] ?? false;
           const filled = f.fields.filter((x) => x.value && x.value.trim() !== "").length;
+          const caption = folderCaption(f);
           return (
             <section key={f.name} className={"crx-fold" + (isOpen ? " is-open" : "")}>
               <button
@@ -75,7 +82,10 @@ export function ContactRecordGHL({ record = CONTACT_RECORD }: { record?: GhlCont
                 aria-expanded={isOpen}
                 onClick={() => toggle(f.name)}
               >
-                <span className="crx-fold-name">{f.name}</span>
+                <span className="crx-fold-name">
+                  <span>{f.name}</span>
+                  {caption ? <span className="crx-fold-caption">{caption}</span> : null}
+                </span>
                 <span className="crx-fold-count tnum">
                   {filled}/{f.fields.length}
                 </span>
