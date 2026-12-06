@@ -65,7 +65,11 @@ export function WhatWeSeeTomorrow() {
               GoHighLevel is your <b>source of truth</b> <span className="rc-dim">— applications lodged through Ambition</span>
             </li>
             <li>
-              One governed <b>contact model</b> <span className="rc-dim">— Contact, Referrer, Engagement, Reviews, Info</span>
+              One governed <b>contact model</b>{" "}
+              <span className="rc-dim">
+                — Contact, Relationships, Customer Profile, Financial Overview, Engagement, Reviews &amp; Feedback,
+                Preferences &amp; Consent, Source &amp; System
+              </span>
             </li>
             <li>
               Client history in <b>structured fields</b> <span className="rc-dim">— not typed into Notes</span>

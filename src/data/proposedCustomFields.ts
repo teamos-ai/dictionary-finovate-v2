@@ -4,7 +4,11 @@
 /* ============================================================================
  * proposedCustomFields.ts — the PROPOSED governed custom-field ecosystem (after
  * plane), as shown in the audit dictionary. THREE objects receive NEW fields here:
- *   • Contact      — the six-section contact model (the person).
+ *   • Contact      — the eight-section contact approved 6 Dec 2026 (the person).
+ *                    Replaces the 6 Nov six-section model. Folders are taken
+ *                    from PROPOSED_CONTACT_SECTIONS so names, order and fields
+ *                    match the record. Native controls are typed Native and
+ *                    are not counted as custom fields.
  *   • Opportunity  — the deal spine: Purpose · Asset Purchase · Applicants ·
  *                    Employment & Income · Expenses · Assets · Liabilities ·
  *                    Deal & Status; where the two forms (Finance Enquiry,
@@ -27,6 +31,7 @@
  * Types are GHL field types; Tumai finalises the exact fields, mappings, routing.
  * ========================================================================== */
 import type { Item } from "../types";
+import { PROPOSED_CONTACT_SECTIONS } from "./proposedContact";
 
 export interface PField {
   name: string;
@@ -34,8 +39,13 @@ export interface PField {
 }
 export interface PFolder {
   folder: string;
+  /** How the folder is read when that differs from its name. */
+  shownAs?: string;
   fields: PField[];
 }
+
+/** Native GHL controls are on the contact record. They are not custom fields. */
+export const isCustomField = (field: { type: string }) => field.type !== "Native";
 export interface PObject {
   id: string;
   label: string;
@@ -48,83 +58,14 @@ export const PROPOSED_CUSTOM_FIELD_OBJECTS: PObject[] = [
     id: "contact",
     label: "Contact",
     icon: "contact",
-    folders: [
-      {
-        folder: "Contact",
-        fields: [
-          { name: "First name", type: "Text" },
-          { name: "Last name", type: "Text" },
-          { name: "Email", type: "Email" },
-          { name: "Phone", type: "Phone" },
-          { name: "Mobile", type: "Phone" },
-          { name: "Date of birth", type: "Date" },
-          { name: "DOB (lender format)", type: "Text" },
-          { name: "Relationship type", type: "Dropdown" },
-          { name: "Contact source", type: "Dropdown" },
-          { name: "Preferred contact method", type: "Dropdown" },
-          { name: "Marketing consent", type: "Checkbox" },
-        ],
-      },
-      {
-        folder: "Referrer",
-        fields: [
-          { name: "Referred by", type: "Text" },
-          { name: "Referrer partner", type: "Text" },
-          { name: "Referral source", type: "Dropdown" },
-          { name: "Referral date", type: "Date" },
-          { name: "Referral reward status", type: "Dropdown" },
-        ],
-      },
-      {
-        folder: "Engagement Score",
-        fields: [
-          { name: "Engagement score", type: "Number" },
-          { name: "Engagement status", type: "Dropdown" },
-          { name: "Lifecycle stage", type: "Dropdown" },
-          { name: "Enquiry date", type: "Date" },
-          { name: "Last activity", type: "Date" },
-          { name: "Lead score band", type: "Dropdown" },
-        ],
-      },
-      {
-        folder: "Reviews",
-        fields: [
-          { name: "Review rating", type: "Dropdown" },
-          { name: "Review comment", type: "Multi-line" },
-          { name: "Review status", type: "Dropdown" },
-          { name: "Review platform", type: "Dropdown" },
-          { name: "Review date", type: "Date" },
-        ],
-      },
-      {
-        folder: "General Info",
-        fields: [
-          { name: "Business name", type: "Text" },
-          { name: "Trading name", type: "Text" },
-          { name: "ABN", type: "Text" },
-          { name: "Business tenure", type: "Dropdown" },
-          { name: "Street address", type: "Text" },
-          { name: "Suburb", type: "Text" },
-          { name: "State", type: "Dropdown" },
-          { name: "Postcode", type: "Text" },
-          { name: "Website", type: "Text" },
-          { name: "Time zone", type: "Dropdown" },
-        ],
-      },
-      {
-        folder: "Additional Info",
-        fields: [
-          { name: "Lead source detail", type: "Text" },
-          { name: "Device", type: "Text" },
-          { name: "UTM source", type: "Text" },
-          { name: "UTM medium", type: "Text" },
-          { name: "UTM campaign", type: "Text" },
-          { name: "Source URL", type: "Text" },
-          { name: "Marketing opt-out", type: "Checkbox" },
-          { name: "Tags", type: "Multi-select" },
-        ],
-      },
-    ],
+    /* Same eight sections, same order, same field names as the record.
+     * 6 Dec 2026 Asset OS register. Native rows stay in the list (type
+     * "Native") so the structure matches, and are dropped from the counts. */
+    folders: PROPOSED_CONTACT_SECTIONS.map((s) => ({
+      folder: s.name,
+      shownAs: s.shownAs,
+      fields: s.fields.map((f) => ({ name: f.name, type: f.type })),
+    })),
   },
   {
     id: "opportunity",
@@ -261,7 +202,11 @@ export const PROPOSED_CUSTOM_FIELD_OBJECTS: PObject[] = [
      * the 8-item onboarding checklist is STATUS-tracked (Missing/Received/
      * Verified/Rejected per item) and the §4 architecture fields are dedicated to
      * the partner (never the consumer loan fields). Commission terms stay owner-
-     * owned (Jamie/Leah); only attribution + a traceable status are modelled. */
+     * owned (Jamie/Leah); only attribution + a traceable status are modelled.
+     *
+     * Partner metrics shown on the Contact (Partner status, Partner first
+     * referral date, Partner last referral date, Partner referral count) are
+     * mirrors of this Referrer record, not a second source of truth. */
     id: "referrer",
     label: "Referrer",
     icon: "contact",
@@ -328,7 +273,7 @@ export const PROPOSED_CUSTOM_FIELD_OBJECTS: PObject[] = [
 /* Flattened Item[] for the dictionary (category = "Object · Section"). */
 export const PROPOSED_CUSTOM_FIELD_ITEMS: Item[] = PROPOSED_CUSTOM_FIELD_OBJECTS.flatMap((o) =>
   o.folders.flatMap((f) =>
-    f.fields.map((fl, i) => ({
+    f.fields.filter(isCustomField).map((fl, i) => ({
       id: `pcf-${o.id}-${f.folder}-${i}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       object: "custom_object" as const,
       name: fl.name,

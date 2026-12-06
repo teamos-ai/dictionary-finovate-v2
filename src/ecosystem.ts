@@ -93,7 +93,7 @@ const STORY: Record<ObjKey, { severity: Sev; beforeState: string; afterState: st
     beforeState:
       "Hundreds of fields — many mirrored one-way from Ambition Cloud, with broker & referrer data scattered across free-text boxes.",
     afterState:
-      "A two-track model: who a contact IS, kept separate from where they are in onboarding. ‘Relationship Type’ becomes the spine.",
+      "Eight sections on the contact: Contact, Relationships, Customer Profile, Financial Overview, Engagement, Reviews & Feedback, Preferences & Consent, Source & System.",
   },
   tag: {
     severity: "high",
@@ -210,7 +210,7 @@ export const GRAPH_NODES: GraphNode[] = [
   { id: "enquiry", zone: "Sources", tone: "source", label: "Website & Enquiry", subBefore: "new leads", subAfter: "new leads", x: 9, y: 34, onBefore: true, onAfter: true, healthBefore: "strong", healthAfter: "strong" },
   { id: "referral", zone: "Sources", tone: "source", label: "Referral Partners", subBefore: "intro deals", subAfter: "intro deals", x: 9, y: 50, onBefore: true, onAfter: true, healthBefore: "strong", healthAfter: "strong" },
   // People
-  { id: "contacts", zone: "People", tone: "people", label: "Contacts", subBefore: "192 fields · scattered", subAfter: "220 fields · two-track", x: 30, y: 22, onBefore: true, onAfter: true, healthBefore: "weak", healthAfter: "strong" },
+  { id: "contacts", zone: "People", tone: "people", label: "Contacts", subBefore: "192 fields · scattered", subAfter: "8 sections", x: 30, y: 22, onBefore: true, onAfter: true, healthBefore: "weak", healthAfter: "strong" },
   { id: "reltype", zone: "People", tone: "people", label: "Relationship Type", subBefore: "— missing —", subAfter: "the spine", x: 30, y: 44, onBefore: false, onAfter: true, isNew: true, healthBefore: "weak", healthAfter: "strong" },
   // Records
   { id: "objects", zone: "Records", tone: "records", label: "Custom Objects", subBefore: "226 fields · one-way mirror", subAfter: "mirror · read-only", x: 50, y: 20, onBefore: true, onAfter: true, healthBefore: "weak", healthAfter: "muted" },

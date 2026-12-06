@@ -57,7 +57,7 @@ export function SystemMap({
         <p className="hero-sub">
           {plane === "before"
             ? "One system, held together by a one-way data mirror and tags typed by hand. The gaps below are the pieces that don't exist yet."
-            : "An owned spine: a two-track contact model, governed tags, and purpose-built pipelines for the finance you actually write."}
+            : "An owned spine: an eight-section contact, governed tags, and purpose-built pipelines for the finance you actually write."}
         </p>
         {plane === "before" && (
           <button className="map-cta" onClick={() => setPlane("after")}>

@@ -66,7 +66,8 @@ const SOLUTIONS: Solution[] = [
     pre: "See the",
     chip: "relationship at a glance",
     post: " in each contact record.",
-    detail: "Contact · Referrer · Engagement Score · Reviews · General Info · Additional Info.",
+    detail:
+      "Contact · Relationships · Customer Profile · Financial Overview · Engagement · Reviews & Feedback · Preferences & Consent · Source & System.",
   },
   { pre: "The webinar funnel", chip: "actually built to run", post: " — not just tagged." },
   { pre: "A live cockpit with", chip: "real signal to decide on" },

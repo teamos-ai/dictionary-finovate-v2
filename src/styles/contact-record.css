@@ -146,11 +146,21 @@
 .crx-fold-name {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 13.5px;
   letter-spacing: -0.005em;
   color: var(--ink);
+}
+.crx-fold-caption {
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--muted);
 }
 .crx-fold-count {
   flex: none;

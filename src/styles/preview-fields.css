@@ -100,6 +100,23 @@
 }
 .cfp-folder-h svg { color: var(--accent-text); flex: 0 0 auto; }
 .cfp-folder-name { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cfp-folder-name.has-shown {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.cfp-folder-shown {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ink);
+}
 .cfp-folder-n { flex: 0 0 auto; color: var(--subtle); }
 
 .cfp-fields { display: flex; flex-direction: column; }
@@ -123,6 +140,12 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* Proposed labels include full register names, which need to wrap. */
+:root[data-plane="after"] .cfp-field-name {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
 }
 .cfp-field-pill { flex: 0 0 auto; }
 .cfp-field-type {

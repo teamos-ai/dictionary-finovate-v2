@@ -1,5 +1,6 @@
 import type { ObjectKey } from "./types";
 import type { ObjKey } from "./ecosystem";
+import { PROPOSED_CUSTOM_FIELD_COUNT } from "./data/proposedCustomFields";
 import { PROPOSED_WF_TOTALS } from "./data/proposedWorkflows";
 
 /** The five sticky-nav areas. Each is its own page: dictionary + a GHL preview. */
@@ -22,21 +23,21 @@ export const AREAS: Area[] = [
     label: "Contacts",
     icon: "contact",
     objectKey: "contact",
-    eyebrow: "Contacts · 6 sections",
+    eyebrow: "Contacts · 8 sections",
     eyebrowBefore: "Contacts · 192 fields today",
     title: "Your Contact",
     accentWord: "Fields",
     subBefore:
       "192 fields, mirrored one-way from Ambition Cloud.",
     subAfter:
-      "Six sections. One clean contact.",
+      "Eight sections. One clean contact.",
   },
   {
     key: "values",
     label: "Custom Fields",
     icon: "field",
     objectKey: "custom_object",
-    eyebrow: "Custom Fields · 127 governed",
+    eyebrow: `Custom Fields · ${PROPOSED_CUSTOM_FIELD_COUNT} governed`,
     eyebrowBefore: "Custom Fields · 199 across 5 objects",
     title: "Your Custom",
     accentWord: "Fields",
